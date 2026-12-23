@@ -1,0 +1,2295 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Гроші</title>
+<meta name="groshi-build" content="0.5.1-0a755d3d2c38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Гроші">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e0d">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0eb">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#0f0e0d;--card:#1a1817;--tile:#262321;--tile2:#35312d;--line:rgba(255,255,255,.08);--tx:#f7f3ee;--dim:#a49c93;--faint:#8a8279;
+--acc:#ff6b1a;--acc2:#ea4f06;--acct:#ff8a4a;--soft:rgba(255,107,26,.14);--edge:rgba(255,130,60,.36);--green:#4fd28c;--red:#ff6259;--amber:#f2b340;
+--cflat:#4f9cf7;--ccar:#ea6aa0;--cfood:#dba11c;--cspend:#9d8bf7;--ccash:#2ebfa5;--cin:#4fd28c;--cign:#8f877e;--seg:#16100b;
+--sh:0 16px 38px rgba(0,0,0,.5);--nav:rgba(31,29,27,.84);--hero1:#2b1f16;--hero2:#1b1918;--glow:rgba(255,107,26,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f5f1ec;--card:#ffffff;--tile:#f3eee8;--tile2:#e4dcd2;--line:rgba(40,25,10,.1);--tx:#1c1917;--dim:#6a6259;--faint:#766d64;
+--acct:#c2440a;--soft:rgba(255,107,26,.12);--edge:rgba(230,90,20,.4);--green:#0d7a40;--red:#c22d24;--amber:#9a6000;
+--cflat:#2f7fe0;--ccar:#d14c86;--cfood:#b47f00;--cspend:#7b66e6;--ccash:#0f9a85;--cin:#0d7a40;--cign:#8a8178;--seg:#ffffff;
+--sh:0 12px 30px rgba(70,45,20,.13);--nav:rgba(255,255,255,.88);--hero1:#ffeede;--hero2:#ffffff;--glow:rgba(255,107,26,.15)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;color:var(--tx);font:16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Roboto,Arial,sans-serif;
+background:radial-gradient(130% 380px at 50% -140px,var(--glow),transparent 70%) no-repeat,var(--bg);min-height:100vh;
+-webkit-user-select:none;user-select:none;font-variant-numeric:tabular-nums;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;touch-action:manipulation;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+button:active{opacity:.7;transform:scale(.975)}
+input{font:inherit;color:var(--tx)}
+.page{padding:calc(8px + env(safe-area-inset-top)) 16px calc(132px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ic svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dim{color:var(--dim)}.green{color:var(--green)}.red{color:var(--red)}.acc{color:var(--acct)}.amber{color:var(--amber)}
+.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m .u{font-weight:600;opacity:.5}.m .k{font-size:.72em;font-weight:600;opacity:.6}
+
+/* шапка екрана */
+.head{display:flex;align-items:center;gap:8px;margin:4px 2px 14px;min-height:56px}
+.hd{flex:1;min-width:0}
+.ttl{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.12}
+.ttl .yr{color:var(--faint);font-weight:700}
+.tsub{display:block;color:var(--dim);font-size:15px;margin-top:1px}
+button.tsub{color:var(--acct);position:relative;padding:12px 12px 12px 0;margin:-8px 0 -12px;min-height:44px}
+.step{display:flex;align-items:center;flex:none;height:46px;border-radius:23px;background:var(--card);border:1px solid var(--line)}
+.step button{width:46px;height:46px;display:flex;align-items:center;justify-content:center}
+.step i{width:1px;height:18px;background:var(--line)}
+.rb{width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;font-size:26px;font-weight:700;
+display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 18px rgba(255,107,26,.35)}
+.h1{font-size:22px;font-weight:800;letter-spacing:-.3px}.h1.wrap{line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-width:0}.hs{color:var(--dim);font-size:15px;margin-top:1px}
+
+/* головна картка місяця */
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px 18px 16px;box-shadow:var(--sh)}
+.hero{position:relative;border-radius:30px;padding:16px 18px 6px;border:1px solid var(--edge);box-shadow:var(--sh);
+background:radial-gradient(120% 110% at 0% 0%,rgba(255,107,26,.2),transparent 58%),linear-gradient(180deg,var(--hero1),var(--hero2))}
+.hero.neg{border-color:rgba(255,98,89,.4);background:radial-gradient(120% 110% at 0% 0%,rgba(255,98,89,.17),transparent 58%),linear-gradient(180deg,var(--hero2),var(--hero2))}
+.hl{display:flex;align-items:center;gap:10px;min-height:32px}
+.lbl{color:var(--dim);font-size:15px}
+.pill{background:var(--soft);border:1px solid var(--edge);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--acct);white-space:nowrap;flex:none}
+.pill.bad{background:rgba(255,98,89,.14);border-color:rgba(255,98,89,.4);color:var(--red)}
+.big{font-size:56px;font-weight:800;letter-spacing:-1.8px;line-height:1.1;margin-top:2px;white-space:nowrap}
+.big.s{font-size:44px;letter-spacing:-1.2px}
+.big .u{font-size:.62em;letter-spacing:0}
+.alloc{display:flex;gap:2px;height:26px;margin-top:14px}
+.alloc i{display:flex;align-items:center;flex:1 1 0;min-width:6px;border-radius:5px;background:var(--c);color:var(--seg);font-style:normal;font-size:12.5px;font-weight:800;padding-left:8px;overflow:hidden;white-space:nowrap}
+.alloc i:first-child{border-radius:10px 5px 5px 10px}.alloc i:last-child{border-radius:5px 10px 10px 5px}.alloc i:only-child{border-radius:10px}
+.alloc i.rest{background:linear-gradient(90deg,var(--acc),#ff8a3d);color:#1f0e02;box-shadow:0 0 18px rgba(255,107,26,.42)}
+.alloc.ghost{border:1.5px dashed var(--tile2);border-radius:10px}
+.cap{font-size:13px;color:var(--dim);margin-top:8px}
+.io{display:flex;margin-top:12px;border-top:1px solid var(--line)}
+.ioc{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 0 10px;min-height:58px}
+.ioc + .ioc{border-left:1px solid var(--line);padding-left:14px}
+.ioc .av{width:34px;height:34px}
+.ioc b{display:block;font-size:16px;font-weight:700;white-space:nowrap}
+.ioc span.l{display:block;font-size:12.5px;color:var(--dim)}
+
+/* списки */
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 6px 9px;font-size:12.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--faint)}
+.sec b{font-weight:600;letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--dim)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:3px 14px;margin-top:12px}
+.sec + .list{margin-top:0}
+.row{display:flex;width:100%;align-items:center;gap:12px;padding:7px 0;min-height:58px;position:relative}
+.row + .row:before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:var(--line)}
+.av{--c:var(--tx);width:40px;height:40px;border-radius:50%;background:var(--tile);background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.k-flat{--c:var(--cflat)}.k-car{--c:var(--ccar)}.k-food{--c:var(--cfood)}.k-spend{--c:var(--cspend)}.k-cash{--c:var(--ccash)}.k-in{--c:var(--cin)}.k-ign{--c:var(--cign)}.k-acc{--c:var(--acct)}
+.av.q{background:none;border:1.5px dashed var(--amber);color:var(--amber)}
+.mid{flex:1;min-width:0}.t1{font-size:16px;font-weight:600}.t2{font-size:13px;color:var(--dim);margin-top:2px}
+.rt{text-align:right;flex:none;max-width:50%}.a1{font-size:16px;font-weight:600;white-space:nowrap}.a2{font-size:12.5px;color:var(--dim);margin-top:2px}
+.meter{display:inline-block;vertical-align:middle;width:54px;height:5px;border-radius:3px;background:var(--tile2);margin-right:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--ccash)}.meter i.over{background:var(--red)}
+.tag{flex:none;font-size:11.5px;font-weight:600;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.empty{text-align:center;color:var(--dim);padding:36px 20px;font-size:15px;line-height:1.45}
+.day{display:flex;justify-content:space-between;gap:10px;margin:18px 6px 8px;font-size:13.5px;color:var(--dim)}
+.day + .list{margin-top:0}
+
+/* що потребує уваги */
+.todo{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tchip{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.15;white-space:nowrap}
+.tchip.hot{background:var(--soft);border-color:var(--edge)}
+.tchip .ic{color:var(--acct)}
+.start{margin-top:14px;text-align:center;padding:22px 18px 14px}
+.start .av{width:54px;height:54px;margin:0 auto 12px}
+.start p{margin:6px 0 0;color:var(--dim);font-size:15px;line-height:1.45}
+
+/* фільтри операцій */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 4px;padding:2px 16px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--dim);white-space:nowrap}
+.chip.on{background:var(--tx);color:var(--bg);border-color:transparent;font-weight:700}
+.chip .n{font-weight:500;opacity:.6}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.sum{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:14px;margin:8px 6px 2px}
+.sum b{color:var(--tx);white-space:nowrap}
+
+/* кнопки */
+.cta{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 14px;border-radius:20px;background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;
+font-size:17px;font-weight:700;margin-top:14px;box-shadow:0 8px 22px rgba(255,107,26,.3);text-align:center;text-shadow:0 1px 1px rgba(90,30,0,.25)}
+.cta.g{background:var(--tile);color:var(--tx);box-shadow:none;border:1px solid var(--line);text-shadow:none;font-weight:600}
+.lnk{display:block;width:100%;text-align:center;padding:14px 8px;min-height:48px;font-size:16px;color:var(--dim)}
+.lnk.red{color:var(--red)}
+
+/* готівка: шкала ліміту */
+.gauge{height:12px;border-radius:6px;background:var(--tile2);margin-top:14px;overflow:hidden;display:flex}
+.gauge i{display:block;height:100%;background:var(--ccash)}.gauge i.over{background:var(--red)}.gauge i.add{background:var(--acc)}
+.gauge i + i{margin-left:2px}
+.two{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--dim);margin-top:8px}
+.two b{color:var(--tx);font-weight:600}
+
+/* нижня навігація */
+#nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:5}
+#nav:before{content:"";position:absolute;left:0;right:0;bottom:0;top:-34px;background:linear-gradient(180deg,transparent,var(--bg) 62%);pointer-events:none}
+.navin{position:relative;pointer-events:auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;width:100%;max-width:430px;height:68px;padding:0 6px;border-radius:34px;
+background:var(--nav);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.nb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;min-width:0;color:var(--faint);font-size:11px;font-weight:600}
+.nb.on{color:var(--tx)}
+.nb .bd{position:absolute;top:5px;left:50%;margin-left:5px;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--card);box-sizing:content-box}
+.nb .bd.d{min-width:8px;width:8px;height:8px;padding:0;background:var(--amber);margin-left:8px;top:8px}
+.fab{justify-self:center;width:64px;height:64px;border-radius:50%;margin-top:-26px;background:linear-gradient(145deg,#ff7d2e,var(--acc2));color:#fff;display:flex;align-items:center;justify-content:center;
+border:4px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(255,107,26,.42)}
+
+/* вікна знизу */
+#sheet{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10;display:none}
+#sheet.open{display:block}
+.shade{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.62)}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:calc(94% - env(safe-area-inset-top));overflow-y:auto;background:var(--card);border-radius:32px 32px 0 0;border-top:1px solid var(--line);
+padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.sh.new{animation:up .24s cubic-bezier(.2,.8,.2,1)}
+.shade.new{animation:fade .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--tile2);margin:0 auto 12px}
+.shh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.shh .h1{flex:1;min-width:0}
+.shh .rb{width:44px;height:44px;background:var(--tile)}
+.meta{color:var(--dim);font-size:14px;margin-bottom:14px;line-height:1.4}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:18px;background:var(--tile);border:1px solid var(--line);font-size:16px;font-weight:600;min-height:60px;min-width:0;overflow:hidden}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+.opt .av{width:38px;height:38px;background:color-mix(in srgb,var(--c) 18%,var(--tile))}
+.opt small{display:block;font-size:12px;font-weight:500;color:var(--dim)}
+.amt{text-align:center;font-size:52px;font-weight:800;letter-spacing:-1.4px;margin:2px 0 0;white-space:nowrap;line-height:1.15}
+.amt .u{font-size:.62em;font-weight:600;opacity:.45;letter-spacing:0}
+.amt.z{color:var(--faint)}
+.amt.err{color:var(--red)}
+.limb{min-height:46px;margin:6px 2px 0}
+.limb .gauge{height:8px;margin-top:6px}
+.limb .two{margin-top:6px;font-size:13px}
+.fld{display:flex;gap:9px;margin:10px 0 4px}
+.inp{flex:1;min-width:0;height:48px;border-radius:24px;background:var(--tile);border:1px solid var(--line);padding:0 16px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+.inp:focus{border-color:var(--edge)}
+.inp.d{flex:none;width:176px;min-width:0;line-height:46px;text-align:left}
+.cl{font-size:13px;color:var(--dim);margin:12px 2px 8px;text-align:center}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cb{flex:1 1 auto;min-width:96px;min-height:54px;padding:0 12px;border-radius:19px;background:var(--tile);border:1px solid var(--line);font-size:16px;font-weight:700;text-align:center}
+.cb.go{background:linear-gradient(145deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(255,107,26,.28);text-shadow:0 1px 1px rgba(90,30,0,.25)}
+.cats.off .cb.go{opacity:.42;box-shadow:none}
+.cb.on{background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 0;margin:12px auto 0;max-width:312px}
+.key{justify-self:center;width:66px;height:66px;border-radius:50%;background:var(--tile);border:1px solid var(--line);font-size:26px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.key.f{background:none;border-color:transparent;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.st{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:14px 6px 12px;text-align:center}
+.st b{display:block;font-size:30px;font-weight:800;letter-spacing:-.6px}.st span{display:block;font-size:12px;color:var(--dim);line-height:1.25;margin-top:2px}
+.st.hot{background:var(--soft);border-color:var(--edge)}.st.hot b{color:var(--acct)}
+.note{font-size:14px;line-height:1.45;color:var(--dim);white-space:pre-wrap;margin:8px 2px}
+.alert{background:var(--soft);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.45;margin:12px 0;white-space:pre-wrap}
+pre{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:12px;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;margin:10px 0;-webkit-user-select:text;user-select:text}
+#toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;top:calc(14px + env(safe-area-inset-top));transform:translateY(calc(-100% - 40px - env(safe-area-inset-top)));background:var(--tile2);color:var(--tx);border:1px solid var(--line);padding:11px 18px;border-radius:22px;
+font-size:15px;font-weight:500;z-index:20;transition:transform .25s ease;box-shadow:var(--sh);max-width:88%;text-align:center;pointer-events:none}
+#toast.on{transform:none}
+#snack{position:fixed;left:14px;right:14px;bottom:calc(98px + env(safe-area-inset-bottom));max-width:430px;margin:0 auto;z-index:6;display:none;align-items:center;gap:10px;
+background:var(--tile2);border:1px solid var(--line);border-radius:20px;padding:6px 6px 6px 16px;box-shadow:var(--sh);font-size:15px;font-weight:500}
+#snack.on{display:flex;animation:up .22s ease}
+#snack span{flex:1;min-width:0;line-height:1.25}
+#snack button{flex:none;min-height:44px;padding:0 16px;border-radius:15px;background:var(--card);color:var(--acct);font-weight:700}
+.ta{display:block;width:100%;height:150px;border-radius:16px;background:var(--tile);border:1px solid var(--line);padding:12px;font:16px/1.35 ui-monospace,Menlo,monospace;color:var(--tx);outline:none;resize:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.steps{margin:18px 0 6px}
+.step2{display:flex;gap:14px;align-items:flex-start;padding:11px 0}
+.step2 .n{width:34px;height:34px;border-radius:50%;background:var(--soft);border:1px solid var(--edge);color:var(--acct);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.step2 .tx{flex:1;font-size:16px;line-height:1.4;padding-top:5px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--dim);padding:8px 2px}
+.kv b{color:var(--tx);font-weight:600;text-align:right;white-space:nowrap}.kv span{min-width:0}
+.sh h3{font-size:15px;font-weight:700;margin:22px 2px 6px}
+.strip{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--edge);font-size:13px;line-height:1.4;text-align:left}
+.boot{padding:120px 28px;text-align:center;color:var(--tx);font-size:19px;font-weight:600;line-height:1.5}
+#err{display:none;position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;z-index:30;background:#7a1d16;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.4;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+#err button{display:block;margin:10px 0 0 auto;padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600}
+@media (max-height:700px){.key{width:56px;height:56px;font-size:24px}.pad{gap:8px 0}.amt{font-size:44px}}
+@media (max-height:600px){.key{width:46px;height:46px;font-size:21px}.pad{gap:4px 0;margin-top:8px}.amt{font-size:34px}.cl{margin:8px 2px 6px}}
+.stick{position:sticky;bottom:0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--card) 12px);z-index:1}.stick .cta{margin-top:0}
+@media (max-width:389px){.opt{padding:9px 9px;gap:8px;font-size:15px}.opt .av{width:34px;height:34px}}
+@media (max-width:359px){.ttl{font-size:25px}.big{font-size:44px}.big.s{font-size:36px}.key{width:50px;height:50px;font-size:22px}.pad{gap:6px 0}.amt{font-size:40px}.cb{min-height:46px;min-width:0;flex:1 1 30%;padding:0 4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ioc{gap:8px}.ioc .av{width:28px;height:28px}.ioc + .ioc{padding-left:10px}
+.opt{padding:9px 8px;gap:7px;font-size:14px}.opt .av{width:30px;height:30px}.nb{font-size:10.5px}.navin{grid-template-columns:1fr 1fr 70px 1fr 1fr}.inp.d{width:158px;padding:0 10px}.step button,.step{height:44px}.step button{width:42px}.rb{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.sh.new,.shade.new,#snack.on{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="boot">Гроші відкриваються…<br>Якщо цей напис не зникає — закрий застосунок і відкрий знову.</div></div>
+<div id="nav"></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+<div id="snack"></div>
+<div id="err"></div>
+<script>
+// будь-яку помилку сторінки показуємо текстом на екрані, щоб її можна було переслати розробнику
+window.__errs = [];
+function showErr(t) {
+  window.__errs.push(String(t));
+  var e = document.getElementById("err");
+  if (!e) return;
+  e.textContent = "Помилка екрана (надішли цей текст розробнику):\n" + window.__errs.slice(-3).join("\n");
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = "Закрити";
+  b.addEventListener("click", function () { e.style.display = "none"; });
+  e.appendChild(b);
+  e.style.display = "block";
+}
+window.onerror = function (msg, src, line, col) { showErr(msg + " @" + line + ":" + col); return false; };
+window.addEventListener("unhandledrejection", function (e) { showErr("promise: " + (e && e.reason && e.reason.message ? e.reason.message : e && e.reason)); });
+</script>
+<script>
+(function () {
+"use strict";
+// «Гроші» — особистий фінансовий вебзастосунок для Початкового екрана iPhone.
+// ЕТАП 1: база, імпорт CSV-виписки з дедуплікацією, головний екран, готівка «+», резервна копія.
+// Дані лежать лише на телефоні (сховище цього застосунку). Сторінка нікуди нічого не надсилає:
+// у коді немає жодного мережевого запиту, а правило безпеки в заголовку сторінки їх ще й забороняє.
+
+const VERSION = "0.5.1 · етап 1";
+const DB_MARK = "groshi";
+
+const CATS = [
+  { id: "income", name: "Дохід" },
+  { id: "rent", name: "Оренда" },
+  { id: "util", name: "Комунальні" },
+  { id: "car", name: "Авто" },
+  { id: "food", name: "Їжа" },
+  { id: "spend", name: "Витрати" },
+  { id: "ignore", name: "Ігнор" },
+];
+const CAT_NAME = {};
+CATS.forEach((c) => { CAT_NAME[c.id] = c.name; });
+
+const MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+  "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+
+// MCC, які означають переказ, а не покупку (їх розмічаєш ти)
+const TRANSFER_MCC = [4829, 6012, 6536, 6537, 6538, 6540];
+// MCC зняття готівки в банкоматі/касі (готівку вносимо вручну, тому з виписки — «Ігнор»)
+const ATM_MCC = [6010, 6011];
+
+let db = null;
+let dirty = false; // є зміни в пам'яті, які ще не записані у сховище
+let dropped = 0;   // скільки нечитабельних записів знайшлось у базі під час відкриття
+// місяць на екрані; номер останнього імпорту (щоб його можна було скасувати) і місяць, який був до нього
+const ui = { month: "", batch: "", back: "" };
+
+// ───────────────────────── Дрібні помічники ─────────────────────────
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+function nowDT() {
+  const d = new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+    "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+}
+
+function monthTitle(m) { return MONTHS[parseInt(m.slice(5, 7), 10) - 1] + " " + m.slice(0, 4); }
+
+function shiftMonth(m, delta) {
+  let y = parseInt(m.slice(0, 4), 10);
+  let k = parseInt(m.slice(5, 7), 10) - 1 + delta;
+  y += Math.floor(k / 12);
+  k = ((k % 12) + 12) % 12;
+  return y + "-" + pad2(k + 1);
+}
+
+// "1 234,56" / "-150.0" / "+500" → копійки (ціле число) або null
+function parseAmount(s) {
+  if (s === null || s === undefined) return null;
+  let x = String(s).replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-").replace(/[^0-9.,+\-]/g, "");
+  if (!/[0-9]/.test(x)) return null;
+  const lc = x.lastIndexOf(",");
+  const ld = x.lastIndexOf(".");
+  if (lc >= 0 && ld >= 0) {
+    if (lc > ld) x = x.replace(/\./g, "").replace(",", ".");
+    else x = x.replace(/,/g, "");
+  } else if (lc >= 0) {
+    if (x.indexOf(",") === lc) x = x.replace(",", ".");                       // одна кома — десяткова
+    else if (/^[+\-]?\d{1,3}(,\d{3})+$/.test(x)) x = x.replace(/,/g, "");     // 1,234,567 — розділювачі тисяч
+    else return null;                                                         // «45,,50» — помилка вводу
+  }
+  const n = Number(x);
+  if (!isFinite(n)) return null;
+  return Math.round(n * 100);
+}
+
+// "31.12.2026 14:05:11" / "31.12.2026" / "2026-12-31 14:05" → "2026-12-31T14:05:11" або null
+function parseDT(s, timeStr) {
+  s = String(s === null || s === undefined ? "" : s).trim();
+  let Y, M, D, h, mi, se;
+  let m = s.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (m) {
+    D = +m[1]; M = +m[2]; Y = +m[3];
+    if (Y < 100) Y += 2000;
+    h = m[4]; mi = m[5]; se = m[6];
+  } else {
+    m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) return null;
+    Y = +m[1]; M = +m[2]; D = +m[3];
+    h = m[4]; mi = m[5]; se = m[6];
+  }
+  if (h === undefined && timeStr) {
+    const t = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (t) { h = t[1]; mi = t[2]; se = t[3]; }
+  }
+  const hh = +(h || 0), mm = +(mi || 0), ss = +(se || 0);
+  if (Y < 2000 || Y > 2100 || M < 1 || M > 12 || D < 1 || hh > 23 || mm > 59 || ss > 59) return null;
+  if (D > new Date(Y, M, 0).getDate()) return null;
+  return Y + "-" + pad2(M) + "-" + pad2(D) + "T" + pad2(hh) + ":" + pad2(mm) + ":" + pad2(ss);
+}
+
+function clean(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/\s+/g, " ").trim();
+}
+
+// ───────────────────────── База даних ─────────────────────────
+
+function newDB() {
+  return {
+    app: DB_MARK,
+    v: 1,
+    tx: [],      // операції з виписки
+    cash: [],    // ручні записи готівки
+    rules: [],   // правила отримувачів (етап 2)
+    settings: { cashLimit: 100000, cashCats: ["Транспорт", "Консьєрж", "Інше"] },
+    imports: [], // журнал імпортів
+  };
+}
+
+function fixDB(d) {
+  const z = newDB();
+  if (!Array.isArray(d.tx)) d.tx = [];
+  if (!Array.isArray(d.cash)) d.cash = [];
+  if (!Array.isArray(d.rules)) d.rules = [];
+  if (!Array.isArray(d.imports)) d.imports = [];
+  if (!d.settings || typeof d.settings !== "object") d.settings = z.settings;
+  if (!(d.settings.cashLimit > 0)) d.settings.cashLimit = z.settings.cashLimit;
+  if (!Array.isArray(d.settings.cashCats)) d.settings.cashCats = [];
+  d.settings.cashCats = d.settings.cashCats.filter((c) => typeof c === "string" && c.trim() !== "");
+  if (!d.settings.cashCats.length) d.settings.cashCats = z.settings.cashCats;
+  // Записи, які неможливо прочитати, не повинні «ламати» застосунок. Мовчки їх не викидаємо:
+  // openDB() спершу зберігає копію старих даних і повідомляє, скільки записів відкинуто.
+  const okDT = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(v);
+  const okNum = (v) => typeof v === "number" && isFinite(v);
+  const n0 = d.tx.length + d.cash.length;
+  d.tx = d.tx.filter((x) => x && typeof x === "object" && okDT(x.dt) && okNum(x.amt) && typeof x.id === "string");
+  d.cash = d.cash.filter((c) => c && typeof c === "object" && okDT(c.dt) && okNum(c.amt));
+  dropped = n0 - d.tx.length - d.cash.length;
+  d.tx.forEach((x) => {
+    if (typeof x.desc !== "string") x.desc = "";
+    if (typeof x.cat !== "string") x.cat = "";
+  });
+  d.cash.forEach((c) => {
+    if (typeof c.cat !== "string" || !c.cat) c.cat = "Інше";
+    if (typeof c.note !== "string") c.note = "";
+  });
+  const ids = {};
+  d.cash.forEach((c) => { if (typeof c.id === "string" && c.id) ids[c.id] = true; });
+  d.cash.forEach((c) => {                       // старі записи без номера отримують власний, неповторний
+    if (typeof c.id === "string" && c.id) return;
+    let id = "";
+    do { id = "c0-" + Math.floor(Math.random() * 1e9); } while (ids[id]);
+    ids[id] = true;
+    c.id = id;
+  });
+  d.imports = d.imports.filter((i) => i && typeof i === "object" && okDT(i.at));
+  return d;
+}
+
+// ───────────────────────── Розбір CSV ─────────────────────────
+
+// Символи Windows-1251 для байтів 0x80–0xBF (записані кодами, щоб копіювання тексту їх не зіпсувало)
+const CP1251_HIGH = "\u0402\u0403\u201a\u0453\u201e\u2026\u2020\u2021\u20ac\u2030\u0409\u2039\u040a\u040c\u040b\u040f\u0452\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u0098\u2122\u0459\u203a\u045a\u045c\u045b\u045f" +
+  "\u00a0\u040e\u045e\u0408\u00a4\u0490\u00a6\u00a7\u0401\u00a9\u0404\u00ab\u00ac\u00ad\u00ae\u0407\u00b0\u00b1\u0406\u0456\u0491\u00b5\u00b6\u00b7\u0451\u2116\u0454\u00bb\u0458\u0405\u0455\u0457";
+
+function bytesToText(b) {
+  const parts = [];
+  let chunk = [];
+  const push = (code) => {
+    chunk.push(code);
+    if (chunk.length >= 4096) { parts.push(String.fromCharCode.apply(null, chunk)); chunk = []; }
+  };
+  let enc = "Windows-1251";
+  if (b.length >= 2 && b[0] === 0xff && b[1] === 0xfe) {
+    enc = "UTF-16";
+    for (let i = 2; i + 1 < b.length; i += 2) push(b[i] | (b[i + 1] << 8));
+  } else {
+    for (let i = 0; i < b.length; i++) {
+      const v = b[i];
+      if (v < 0x80) push(v);
+      else if (v < 0xc0) push(CP1251_HIGH.charCodeAt(v - 0x80));
+      else push(0x0410 + (v - 0xc0));
+    }
+  }
+  if (chunk.length) parts.push(String.fromCharCode.apply(null, chunk));
+  return { text: parts.join(""), enc: enc };
+}
+
+function parseCSV(text, delim) {
+  const rows = [];
+  let row = [];
+  let cur = "";
+  let q = false;
+  const n = text.length;
+  for (let i = 0; i < n; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; } else q = false;
+      } else cur += ch;
+    } else if (ch === '"' && cur === "") q = true;
+    else if (ch === delim) { row.push(cur); cur = ""; }
+    else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += ch;
+  }
+  if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function detectDelim(text) {
+  const head = text.split("\n").slice(0, 12).join("\n");
+  let best = ",";
+  let bestScore = -1;
+  [",", ";", "\t"].forEach((d) => {
+    const counts = {};
+    parseCSV(head, d).forEach((r) => { if (r.length > 1) counts[r.length] = (counts[r.length] || 0) + 1; });
+    let score = 0;
+    Object.keys(counts).forEach((k) => { score = Math.max(score, counts[k] * Number(k)); });
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  return best;
+}
+
+// Шукає потрібні колонки за назвами в заголовку (укр / англ / рос варіанти виписки Monobank)
+function mapHeader(cells) {
+  const h = cells.map((c) => {
+    const v = clean(c).toLowerCase();
+    return v.normalize ? v.normalize("NFC") : v;
+  });
+  const used = {};
+  const find = (re) => {
+    for (let i = 0; i < h.length; i++) {
+      if (!used[i] && re.test(h[i])) { used[i] = true; return i; }
+    }
+    return -1;
+  };
+  const m = {};
+  m.date = find(/дата|date/);
+  m.time = find(/^час|^время|^time/);
+  m.mcc = find(/^[m\u043c][c\u0441][c\u0441]$/);             // MCC латиницею або кирилицею
+  m.fee = find(/ком[i\u0456]с|комис|commission|fee/);
+  m.cashback = find(/кешбек|кэшбэк|cashback/);
+  m.balance = find(/залишок|остаток|balance/);
+  m.rate = find(/курс|rate/);
+  m.opAmount = find(/сум.*операц|operation amount|amount.*operation/);
+  m.amount = find(/сум.*карт|сум.*рахун|card currency amount/);
+  if (m.amount < 0) {
+    // запасний варіант — лише якщо «сумою» може бути рівно одна колонка, інакше не вгадуємо
+    const cand = h.filter((v, i) => !used[i] && /сум|amount/.test(v)).length;
+    m.amount = cand === 1 ? find(/сум|amount/) : -1;
+  }
+  m.currency = find(/валют|currency/);
+  m.desc = find(/детал|опис|description|details|признач|назнач/);
+  return m;
+}
+
+function autoCat(x) {
+  if (x.amt === 0) return "ignore";
+  if (x.mcc && ATM_MCC.indexOf(x.mcc) >= 0) {
+    // зняття готівки (і його скасування) — «Ігнор»; внесення готівки на картку розмічаєш ти
+    return x.amt < 0 || /^скасування/i.test(x.desc) ? "ignore" : "";
+  }
+  const transfer = !x.mcc || TRANSFER_MCC.indexOf(x.mcc) >= 0;
+  if (x.amt > 0) {
+    // «Скасування. Bolt» — повернення за покупку: іде у «Витрати» з плюсом і зменшує їх.
+    // Усі інші надходження розмічаєш ти.
+    return !transfer && /^скасування/i.test(x.desc) ? "spend" : "";
+  }
+  return transfer ? "" : "spend";                             // переказ розмічаєш ти; покупка — «Витрати»
+}
+
+// Автокатегорії перераховуються під час кожного запуску (те, що ти розмітив вручну, не чіпаємо).
+function reclassify() {
+  db.tx.forEach((x) => { if (x.src === "auto") x.cat = autoCat(x); });
+  // повернення йде туди ж, куди ти вручну відніс саму покупку (Їжа, Ігнор…), а не завжди у «Витрати»
+  db.tx.forEach((x) => {
+    if (x.src !== "auto" || !(x.amt > 0) || x.cat !== "spend") return;
+    const name = x.desc.replace(/^скасування[\s.:]*/i, "").toLowerCase();
+    if (!name) return;
+    let o = null; // db.tx відсортовано від нових до старих: найближча попередня покупка, краще з такою ж сумою
+    for (let i = 0; i < db.tx.length; i++) {
+      const y = db.tx[i];
+      if (!(y.amt < 0) || y.dt > x.dt || y.desc.toLowerCase() !== name) continue;
+      if (y.amt === -x.amt) { o = y; break; }
+      if (!o) o = y;
+    }
+    if (o && o.src === "manual" && o.cat) x.cat = o.cat;
+  });
+}
+
+// Перевірка за колонкою «Залишок»: якщо між двома сусідніми операціями залишок змінився
+// не на суму операції, значить була ще операція, якої у файлі немає.
+function balanceGaps(items, breaks) {
+  // seq — рядки у порядку файлу; null = місце, де був нерозпізнаний рядок
+  const seq = [];
+  let b = 0;
+  items.forEach((x, i) => {
+    while (breaks && b < breaks.length && breaks[b] <= i) { seq.push(null); b++; }
+    seq.push(x);
+  });
+  const sec = (dt) => Date.UTC(+dt.slice(0, 4), +dt.slice(5, 7) - 1, +dt.slice(8, 10), +dt.slice(11, 13), +dt.slice(14, 16), +dt.slice(17, 19)) / 1000;
+  // операції однієї секунди можуть стояти у файлі не в тому порядку, в якому їх провів банк:
+  // у межах такої групи шукаємо порядок, за якого залишки сходяться
+  const chainRun = (run, anchor) => {
+    let best = null;
+    for (let s = 0; s < run.length && !best; s++) {
+      if (anchor !== null && run[s].bal - run[s].amt !== anchor) continue;
+      const rest = run.slice(), order = [rest.splice(s, 1)[0]];
+      while (rest.length) {
+        const cur = order[order.length - 1].bal;
+        const k = rest.findIndex((y) => y.bal - y.amt === cur);
+        if (k < 0) break;
+        order.push(rest.splice(k, 1)[0]);
+      }
+      if (!rest.length) best = order;
+    }
+    return best;
+  };
+  const untie = (list) => {
+    const out = [];
+    for (let i = 0; i < list.length;) {
+      let j = i;
+      while (list[i] && j + 1 < list.length && list[j + 1] && list[j + 1].dt === list[i].dt) j++;
+      const run = list.slice(i, j + 1);
+      if (run.length > 1 && run.length <= 8 && run.every((y) => typeof y.bal === "number")) {
+        const p = out.length ? out[out.length - 1] : null;
+        const anchor = p && typeof p.bal === "number" ? p.bal : null;
+        const o = (anchor !== null && chainRun(run, anchor)) || chainRun(run, null);
+        Array.prototype.push.apply(out, o || run);
+      } else Array.prototype.push.apply(out, run);
+      i = j + 1;
+    }
+    return out;
+  };
+  const walk = (list0) => {
+    const list = untie(list0);
+    const gaps = [];
+    let prev = null, carry = 0, broken = false, back = 0, last = null;
+    list.forEach((x) => {
+      if (!x) { broken = true; return; }
+      if (last && sec(x.dt) < sec(last.dt) - 3600) back++;       // назад більш ніж на годину (не перехід на зимовий час)
+      last = x;
+      if (typeof x.bal !== "number") { carry += x.amt; return; } // рядок без залишку: його сума переходить далі
+      if (prev) {
+        const d = x.bal - prev.bal - x.amt - carry;
+        if (d !== 0) gaps.push({ from: prev.dt, to: x.dt, amt: d, bad: broken });
+      }
+      prev = x; carry = 0; broken = false;
+    });
+    return { gaps: gaps, back: back };
+  };
+  const f = walk(seq), r = walk(seq.slice().reverse());
+  const best = f.back < r.back || (f.back === r.back && f.gaps.length < r.gaps.length) ? f : r; // за рівності — «нові зверху»
+  // рядки у файлі йдуть не за часом — перевірці не довіряємо
+  if (best.back > 0) return { gaps: [], unsorted: best.gaps.length > 0 };
+  return { gaps: best.gaps, unsorted: false };
+}
+
+// Повертає {items, bad, delim, header} або {error}
+function parseStatement(text) {
+  const delim = detectDelim(text);
+  const rows = parseCSV(text, delim);
+  let hi = -1;
+  let map = null;
+  for (let i = 0; i < rows.length && i < 20; i++) {
+    if (rows[i].some((c) => /\d\d/.test(c))) continue; // у назвах колонок не буває чисел
+    const m = mapHeader(rows[i]);
+    if (m.date >= 0 && m.amount >= 0 && m.desc >= 0) { hi = i; map = m; break; }
+  }
+  if (hi < 0 && rows.length > 1 && rows[0].length === 10 && !rows[0].some((c) => /\d\d/.test(c)) && /^(дата|date)/i.test(clean(rows[0][0]))) {
+    // Назви колонок незнайомі, але колонок 10, як у виписці Monobank. Беремо за порядком лише тоді,
+    // коли перший рядок даних справді схожий: дата, MCC, дві суми, код валюти.
+    const r = rows.slice(1).find((row) => row.some((v) => clean(v) !== "")) || [];
+    const dash = (v) => clean(v).replace(/[\u2010-\u2015\u2212]/g, "-");
+    const num = (v) => /^[-+]?\d+([.,]\d+)?$/.test(dash(v));
+    if (r.length === 10 && parseDT(r[0], null) && /^(\d{1,4}|-?)$/.test(dash(r[2])) && num(r[3]) && num(r[4]) && /^[A-Za-z]{3}$/.test(clean(r[5]))) {
+      hi = 0;
+      map = { date: 0, time: -1, desc: 1, mcc: 2, amount: 3, opAmount: 4, currency: 5, rate: 6, fee: 7, cashback: 8, balance: 9 };
+    }
+  }
+  if (hi < 0 || !map) return { error: "nohdr", delim: delim, header: null };
+  const header = rows[hi].map((c) => clean(c));
+  const ncol = rows[hi].length;
+  const items = [];
+  let bad = 0;
+  const breaks = [];
+  for (let i = hi + 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r.some((v) => clean(v) !== "")) continue;
+    // зайві непорожні клітинки = колонки з'їхали (кома чи лапки в описі) — такий рядок не беремо
+    if (r.length > ncol && r.slice(ncol).some((v) => clean(v) !== "")) { bad++; breaks.push(items.length); continue; }
+    const dt = parseDT(r[map.date], map.time >= 0 ? r[map.time] : null);
+    const amt = parseAmount(r[map.amount]);
+    if (!dt || amt === null) { bad++; breaks.push(items.length); continue; }
+    const x = { id: "", dt: dt, amt: amt, desc: clean(r[map.desc]), cat: "", src: "auto" };
+    if (map.mcc >= 0) {
+      const v = parseInt(clean(r[map.mcc]), 10);
+      if (v > 0) x.mcc = v;
+    }
+    if (map.opAmount >= 0) {
+      const v = parseAmount(r[map.opAmount]);
+      if (v !== null) x.opAmt = v;
+    }
+    if (map.currency >= 0) {
+      const v = clean(r[map.currency]);
+      if (v) x.cur = v;
+    }
+    if (map.rate >= 0) {
+      const v = Number(clean(r[map.rate]).replace(",", "."));
+      if (isFinite(v) && v > 0) x.rate = v;
+    }
+    if (map.fee >= 0) {
+      const v = parseAmount(r[map.fee]);
+      if (v) x.fee = v;
+    }
+    if (map.cashback >= 0) {
+      const v = parseAmount(r[map.cashback]);
+      if (v) x.cb = v;
+    }
+    if (map.balance >= 0) {
+      const v = parseAmount(r[map.balance]);
+      if (v !== null) x.bal = v;
+    }
+    x.cat = autoCat(x);
+    items.push(x);
+  }
+  return { items: items, bad: bad, breaks: breaks, delim: delim, header: header };
+}
+
+// Додає операції в базу. Ключ дубліката = дата+час | сума | опис.
+function mergeItems(items, batch) {
+  const have = {};
+  db.tx.forEach((x) => { have[x.id] = true; });
+  const seen = {};
+  const res = { added: 0, dup: 0, need: 0, first: "", last: "", lastNew: "", sample: null };
+  items.forEach((x) => {
+    const base = x.dt + "|" + x.amt + "|" + x.desc.toLowerCase();
+    seen[base] = (seen[base] || 0) + 1;
+    // дві справді однакові операції в одному файлі — це різні операції (#2, #3…)
+    x.id = seen[base] === 1 ? base : base + "#" + seen[base];
+    if (!res.first || x.dt < res.first) res.first = x.dt;
+    if (!res.last || x.dt > res.last) res.last = x.dt;
+    if (have[x.id]) { res.dup++; return; }
+    have[x.id] = true;
+    x.imp = batch; // номер імпорту — щоб імпорт можна було скасувати
+    db.tx.push(x);
+    res.added++;
+    if (!res.sample) res.sample = x;
+    if (!x.cat) res.need++;
+    if (!res.lastNew || x.dt > res.lastNew) res.lastNew = x.dt;
+  });
+  db.tx.sort((a, b) => (a.dt < b.dt ? 1 : a.dt > b.dt ? -1 : 0));
+  return res;
+}
+
+// Структура файлу без особистих даних: цифри → 0, літери → x.
+// Назви колонок показуємо як є (у них немає особистого), але тільки ті, які знайшов парсер.
+function maskText(s) {
+  try {
+    return s.replace(new RegExp("\\p{N}", "gu"), "0").replace(new RegExp("\\p{L}", "gu"), "x");
+  } catch (e) {
+    return s.replace(/[0-9]/g, "0").replace(/[^\x00-\x7f]/g, "x").replace(/[A-Za-z]/g, "x");
+  }
+}
+
+const HEADER_WORDS = /дат|час|врем|операц|детал|опис|сум|валют|карт|рахун|курс|ком[i\u0456]с|комис|кешбек|кэшбэк|залиш|остат|mcc|мсс|date|time|descr|detail|amount|currenc|rate|commis|fee|cashback|balance|признач|назнач|контраг|категор/i;
+
+function maskedSample(text, enc, delim, header) {
+  const lines = text.split("\n").filter((l) => l.trim() !== "").slice(0, 5);
+  let headerShown = false;
+  const out = lines.map((l, i) => {
+    let s = l.slice(0, 400);
+    // без розпізнаного заголовка лишаємо видимим щонайбільше один рядок, схожий на заголовок:
+    // у ньому немає жодної цифри, є кілька колонок і слова «дата» та «сума»
+    const looksLikeHeader = !header && !headerShown && !/[0-9]/.test(s) &&
+      s.split(delim).length >= 3 && /дата|date/i.test(s) && /сум|amount/i.test(s);
+    if (looksLikeHeader) {
+      headerShown = true;
+      // навіть у такому рядку лишаємо видимими тільки клітинки зі словами-назвами колонок
+      s = s.split(delim).map((c) => (HEADER_WORDS.test(c) ? c : maskText(c))).join(delim);
+    } else s = maskText(s);
+    return (i + 1) + ": " + s;
+  });
+  const dName = delim === "\t" ? "табуляція" : "«" + delim + "»";
+  let head = "Кодування: " + enc + ", роздільник: " + dName;
+  if (header) {
+    head += "\nКолонки: " + header.map((h) => {
+      const v = h.slice(0, 60);
+      return "[" + (HEADER_WORDS.test(v) && !/[0-9]/.test(v) && h.length <= 40 ? v : maskText(v)) + "]";
+    }).join(" ");
+  }
+  return head + "\n" + out.join("\n");
+}
+
+// ───────────────────────── Підрахунки ─────────────────────────
+
+function totals(month) {
+  const t = { income: 0, rent: 0, util: 0, car: 0, food: 0, spend: 0, cash: 0, flat: 0, left: 0, unCount: 0, unAll: 0, unIn: 0, unOut: 0 };
+  db.tx.forEach((x) => {
+    if (!x.cat) { // нерозмічені рахуємо за всі місяці, щоб жодна не загубилась
+      t.unAll++;
+      if (x.amt > 0) t.unIn += x.amt; else t.unOut -= x.amt;
+    }
+    if (x.dt.slice(0, 7) !== month) return;
+    if (!x.cat) t.unCount++;
+    else if (x.cat === "income") t.income += x.amt;
+    else if (x.cat === "rent" || x.cat === "util" || x.cat === "car" || x.cat === "food" || x.cat === "spend") t[x.cat] -= x.amt;
+  });
+  db.cash.forEach((c) => { if (c.dt.slice(0, 7) === month) t.cash += c.amt; });
+  t.flat = t.rent + t.util;
+  t.left = t.income - t.flat - t.car - t.food - t.spend - t.cash;
+  return t;
+}
+
+// ───────────────────────── Сховище на телефоні (без мережі) ─────────────────────────
+
+// Невелике сховище «ключ → значення» всередині застосунку (IndexedDB). Кожна операція має межу часу,
+// щоб застосунок ніколи не «зависав», якщо телефон тимчасово не відповідає.
+const store = (function () {
+  const NAME = "groshi", ST = "kv", WAIT = 8000;
+  let idb = null;
+
+  function openIDB() {
+    return new Promise((res, rej) => {
+      let r = null, done = false;
+      const fin = (f, v) => { if (done) return; done = true; clearTimeout(timer); f(v); };
+      const timer = setTimeout(() => fin(rej, new Error("idb timeout")), WAIT);
+      try { r = indexedDB.open(NAME, 1); } catch (e) { fin(rej, e); return; }
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(ST)) r.result.createObjectStore(ST); };
+      r.onsuccess = () => { if (done) { try { r.result.close(); } catch (e) { /* не критично */ } return; } fin(res, r.result); };
+      r.onerror = () => fin(rej, r.error || new Error("idb open"));
+      r.onblocked = () => fin(rej, new Error("idb blocked"));
+    });
+  }
+  // одна операція = одна транзакція; успіхом вважаємо лише її повне завершення
+  function tx(kind, fn) {
+    return new Promise((res, rej) => {
+      let out, t = null, done = false;
+      const fin = (f, v) => { if (done) return; done = true; clearTimeout(timer); f(v); };
+      const timer = setTimeout(() => { fin(rej, new Error("idb timeout")); try { if (t) t.abort(); } catch (e) { /* уже завершено */ } }, WAIT);
+      try { t = idb.transaction(ST, kind); } catch (e) { fin(rej, e); return; }
+      t.oncomplete = () => fin(res, out);
+      t.onerror = () => fin(rej, t.error || new Error("idb"));
+      t.onabort = () => fin(rej, t.error || new Error("idb abort"));
+      try { fn(t.objectStore(ST), (v) => { out = v; }); } catch (e) { fin(rej, e); try { t.abort(); } catch (e2) { /* уже скасовано */ } }
+    });
+  }
+  const revOf = (v) => (v && typeof v.rev === "number" ? v.rev : 0);
+
+  return {
+    async init() {
+      idb = await openIDB();
+      idb.onversionchange = () => { try { idb.close(); } catch (e) { /* уже закрито */ } };
+    },
+    get(key) { return tx("readonly", (s, done) => { const g = s.get(key); g.onsuccess = () => done(g.result); }); },
+    set(key, val) { return tx("readwrite", (s) => { s.put(val, key); }); },
+    del(key) { return tx("readwrite", (s) => { s.delete(key); }); },
+    keys() { return tx("readonly", (s, done) => { const g = s.getAllKeys(); g.onsuccess = () => done(g.result.map(String)); }); },
+    // Записує val, тільки якщо у сховищі досі лежить версія rev (ніхто інший не записав поверх). → "ok" | "conflict"
+    cas(key, rev, val) {
+      return tx("readwrite", (s, done) => {
+        const g = s.get(key);
+        g.onsuccess = () => {
+          if (revOf(g.result) !== rev) { done("conflict"); return; }
+          // якщо запис неможливий — скасовуємо всю операцію, і saveDB() чесно скаже «не збережено»
+          try { s.put(val, key); done("ok"); } catch (e) { try { s.transaction.abort(); } catch (e2) { /* уже скасовано */ } }
+        };
+      });
+    },
+  };
+})();
+
+// Якщо сховище не прийняло зміну (iPhone інколи обриває з'єднання з ним, поки застосунок у фоні),
+// зміну відкладаємо в запасне місце і дописуємо після перезапуску застосунку.
+const STASH = "groshi:stash";
+function putStash(baseRev, text) {
+  try {
+    localStorage.setItem(STASH, JSON.stringify({ baseRev: baseRev, text: text, at: nowDT() }));
+    return localStorage.getItem(STASH) !== null;
+  } catch (e) { return false; }
+}
+function getStash() {
+  try {
+    const o = JSON.parse(localStorage.getItem(STASH) || "null");
+    return o && typeof o.text === "string" && typeof o.baseRev === "number" ? o : null;
+  } catch (e) { return null; }
+}
+function rawStash() { try { return localStorage.getItem(STASH); } catch (e) { return null; } }
+function setRawStash(v) { try { if (v === null) localStorage.removeItem(STASH); else localStorage.setItem(STASH, v); } catch (e) { /* не критично */ } }
+// Помилка «сховище не відповідає»: дані на місці, лікується перезапуском сторінки.
+function storeDown(title) {
+  const e = new Error("Сховище телефона зараз не відповідає. Дані на місці, нічого не змінено.\n\nНатисни «Оновити» і спробуй ще раз.");
+  e.reload = true;
+  e.title = title || "Не вдалося";
+  return e;
+}
+function dropStash() { try { localStorage.removeItem(STASH); } catch (e) { /* нема що прибирати */ } }
+
+let rev = 0;
+let lastTried = null;        // текст останнього запису, про який невідомо, чи він дійшов        // номер версії даних у сховищі, з якої ми працюємо
+let snapDay = "";   // день, за який уже зроблено автокопію
+const stampNow = () => nowDT().replace(/[-:T]/g, "");
+const CONFLICT = "Дані змінено в іншому вікні «Грошей». Щоб нічого не затерти, цю зміну не записано. Натисни «Оновити» і повтори дію.";
+
+// Записує базу у сховище і перевіряє, що там лежить саме те, що щойно записали.
+async function saveDB() {
+  dirty = true;
+  const text = JSON.stringify(db);
+  const day = nowDT().slice(0, 10);
+  if (snapDay !== day) {
+    // раз на день лишаємо на телефоні автокопію — стан до перших сьогоднішніх змін
+    try {
+      const cur = await store.get("data");
+      if (cur && typeof cur.text === "string" && !(await store.get("snap-" + day))) await store.set("snap-" + day, cur);
+      const ks = (await store.keys()).filter((k) => /^snap-\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      while (ks.length > 7) await store.del(ks.shift());
+      snapDay = day;
+    } catch (e) { /* автокопія — додаткова страховка; сам запис важливіший */ }
+  }
+  let r = "fail", slow = false;
+  const isSlow = (e) => /timeout/.test(String(e && e.message));
+  try { r = await store.cas("data", rev, { rev: rev + 1, text: text, at: nowDT() }); } catch (e) { r = "fail"; slow = isSlow(e); }
+  if (r === "conflict" && lastTried !== null) {
+    // можливо, «поверх» записали ми самі: попередній запис не встиг відповісти вчасно, але таки дійшов
+    try {
+      const cur = await store.get("data");
+      if (cur && cur.text === lastTried && typeof cur.rev === "number") {
+        rev = cur.rev;
+        r = cur.text === text ? "same" : await store.cas("data", rev, { rev: rev + 1, text: text, at: nowDT() });
+      }
+    } catch (e) { r = "fail"; slow = isSlow(e); }
+  }
+  if (r === "conflict") {
+    const e = new Error(CONFLICT);
+    e.conflict = true;
+    throw e;
+  }
+  let ok = r === "same";
+  const base = rev;
+  if (r === "ok") {
+    rev++;
+    try {
+      const back = await store.get("data");
+      ok = !!back && back.text === text;
+    } catch (e) { ok = false; slow = isSlow(e); }
+  }
+  if (!ok) {
+    lastTried = text;
+    const kept = putStash(base, text);
+    const e = new Error(slow
+      ? "Зміна є на екрані, але ще не записана: сховище телефона довго не відповідає.\n\nНе закривай застосунок. Зачекай кілька секунд і натисни «Спробувати ще раз»."
+      : kept
+        ? "Не вдалося записати зміну: сховище телефона зараз не відповідає.\n\nЗміну відкладено. Натисни «Оновити» — застосунок перезапуститься й допише її."
+        : "Не вдалося записати зміну.\n\nНатисни «Оновити» — застосунок перезапуститься. Останню дію, можливо, доведеться повторити. Якщо це повторюється — перевір вільне місце на iPhone.");
+    e.reload = true;
+    e.retry = true;
+    e.slow = slow;
+    throw e;
+  }
+  dirty = false;
+  lastTried = null;
+  dropStash();
+}
+
+// Відкриває базу. Повертає {} | {note: {title, text}} | {problem: {...}}
+async function openDB() {
+  let cur = await store.get("data");
+  let note = null, unsaved = false;
+  let text = cur && typeof cur.text === "string" ? cur.text : null;
+  rev = cur && typeof cur.rev === "number" ? cur.rev : 0;
+  const st = getStash();
+  if (st) {
+    if (st.text === text) dropStash();                        // зміна, як виявилось, записалась
+    else if (st.baseRev === rev && !parseBackup(st.text).error) {
+      let ok = false;                                         // дописуємо зміну, яку не вдалося записати минулого разу
+      try {
+        ok = (await store.cas("data", rev, { rev: rev + 1, text: st.text, at: nowDT() })) === "ok";
+        if (ok) { const back = await store.get("data"); ok = !!back && back.text === st.text; }
+      } catch (e) { ok = false; }
+      text = st.text;
+      if (ok) {
+        rev++;
+        cur = { rev: rev, text: text };
+        dropStash();
+        note = { title: "Зміну дописано", text: "Зміну, яку не вдалося записати минулого разу, тепер записано. Нічого не загубилось." };
+      } else {
+        unsaved = true;
+        note = { title: "Зміну досі не записано", text: "Останню зміну не вдалося записати й цього разу. Вона є на екрані, застосунок пробуватиме записати її під час кожної дії.\n\nПеревір вільне місце на iPhone. Якщо не допоможе — закрий «Гроші» повністю (змахни вгору) і відкрий знову." };
+      }
+    } else {
+      dropStash();
+      note = { title: "Перевір останні записи", text: "Минулого разу одну зміну не вдалося записати, і дописати її вже неможливо. Переглянь останні записи й повтори те, чого бракує." };
+    }
+  }
+  if (text === null) { db = newDB(); return note ? { note: note } : {}; }
+  let d = null;
+  try { d = JSON.parse(text); } catch (e) { d = null; }
+  if (d && typeof d === "object" && d.app === DB_MARK) {
+    db = fixDB(d);
+    dirty = unsaved;
+    if (dropped > 0) {
+      // щось у даних не читається: перед будь-якими змінами лишаємо недоторкану копію
+      const key = "old-" + stampNow();
+      try { await store.set(key, cur || { rev: rev, text: text }); } catch (e) {
+        db = null;
+        return { problem: { kind: "fatal", text: "У базі є нечитабельні записи, а зробити її копію не вдалося. Нічого не змінено. Перевір вільне місце на iPhone і відкрий застосунок ще раз." } };
+      }
+      const n = dropped;
+      try { await saveDB(); } catch (e) { /* запишеться під час наступної зміни */ }   // щоб наступного разу не робити копію знову
+      note = { title: "У базі були нечитабельні записи", text: "Пропущено записів: " + n + ". Решта даних на місці.\n\nПовну копію попередніх даних збережено на телефоні під назвою " + key + " — надішли розробнику цю назву й кількість." + (note ? "\n\n" + note.text : "") };
+    }
+    return note ? { note: note } : {};
+  }
+  db = null;
+  return { problem: { kind: "corrupt", raw: text } };
+}
+
+// Пошкоджені дані відкладаємо вбік (нічого не видаляємо) і починаємо з порожньої бази.
+async function setAside() {
+  const cur = await store.get("data");
+  if (cur) await store.set("old-" + stampNow(), cur);
+  await store.del("data");
+  rev = 0;
+  db = newDB();
+  dirty = false;
+}
+
+// Якщо дані у сховищі змінились не з цього вікна — перечитуємо їх. → true, якщо перечитано
+async function syncFromStore() {
+  if (!db || dirty) return false;
+  const cur = await store.get("data");
+  const r = cur && typeof cur.rev === "number" ? cur.rev : 0;
+  if (r === rev) return false;
+  const res = await openDB();
+  if (res.problem) return false;
+  reclassify();
+  ui.batch = "";
+  return true;
+}
+
+// ───────────────────────── Читання файлу виписки ─────────────────────────
+
+function readBytes(file) {
+  if (file && typeof file.arrayBuffer === "function") return file.arrayBuffer().then((b) => new Uint8Array(b));
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(new Uint8Array(/** @type {ArrayBuffer} */ (fr.result)));
+    fr.onerror = () => rej(fr.error || new Error("read"));
+    fr.readAsArrayBuffer(file);
+  });
+}
+
+// Повертає {text, enc} або {error: "..."}
+async function readStatementFile(file) {
+  const name = String((file && file.name) || "").toLowerCase();
+  const notCsv = "Це не CSV. У Monobank обери формат виписки CSV і спробуй ще раз.";
+  if (/\.(xls|xlsx|pdf)$/.test(name)) return { error: notCsv };
+  if (file && file.size > 20 * 1024 * 1024) return { error: "Файл завеликий для виписки (понад 20 МБ). Обери CSV-виписку Monobank." };
+  let b = null;
+  try { b = await readBytes(file); } catch (e) { b = null; }
+  if (!b) return { error: "Не вдалося прочитати файл. Збережи виписку у «Файли» → «На iPhone» і обери її звідти." };
+  if (!b.length) return { error: "Файл порожній." };
+  const isZip = b[0] === 0x50 && b[1] === 0x4b;
+  const isXls = b[0] === 0xd0 && b[1] === 0xcf;
+  if (isZip || isXls) return { error: notCsv };
+  let text = null;
+  let enc = "UTF-8";
+  try { text = new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { text = null; }
+  if (typeof text !== "string" || !text.length) {
+    const r = bytesToText(b);
+    text = r.text;
+    enc = r.enc;
+  }
+  if (text.slice(0, 4) === "%PDF") return { error: notCsv };
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  return { text: text, enc: enc };
+}
+
+// ───────────────────────── Імпорт виписки ─────────────────────────
+
+// Повертає те, що треба показати: {imp: {...}} або {msg: {...}}.
+async function importFile(fileObj) {
+  if (!fileObj) return null;
+  const file = await readStatementFile(fileObj);
+  if (file.error) return { msg: { title: "Імпорт не вдався", text: file.error } };
+
+  const parsed = parseStatement(file.text);
+  const struct = maskedSample(file.text, file.enc, parsed.delim, parsed.header);
+  if (parsed.error) {
+    return { msg: {
+      title: "Не впізнав колонки", struct: struct,
+      text: "У файлі не знайшов колонок з датою, сумою та описом. Нічого не імпортовано.\n\nНадішли розробнику структуру файлу (без особистих даних) — він підлаштує імпорт.",
+    } };
+  }
+
+  const batch = "i" + stampNow() + "-" + Math.floor(Math.random() * 1000);
+  const r = mergeItems(parsed.items, batch);
+  reclassify();
+  const chk = balanceGaps(parsed.items, parsed.breaks);
+  const gaps = chk.gaps;
+  const imp = {
+    batch: "", total: parsed.items.length, added: r.added, dup: r.dup, bad: parsed.bad,
+    need: db.tx.filter((x) => x.imp === batch && !x.cat).length,
+    first: r.first, last: r.last, struct: struct,
+    sample: r.sample ? { dt: r.sample.dt, amt: r.sample.amt, desc: r.sample.desc.slice(0, 60) } : null,
+    gaps: gaps.slice(0, 5), gapCount: gaps.length, gapsBad: gaps.length > 0 && gaps.every((g) => g.bad), unsorted: chk.unsorted,
+  };
+  if (r.added > 0) {
+    db.imports.push({ id: batch, at: nowDT(), added: r.added, dup: r.dup });
+    if (db.imports.length > 30) db.imports = db.imports.slice(-30);
+    imp.batch = batch;      // цей імпорт можна скасувати, поки відкрите вікно з підсумком
+    ui.batch = batch;
+    ui.back = ui.month;
+    ui.month = r.lastNew.slice(0, 7);
+  }
+  if (r.added > 0 || dirty) {
+    try { await saveDB(); } catch (e) {
+      if (e && e.conflict) throw e;
+      imp.saveErr = String(e && e.message ? e.message : e);
+      imp.slow = !!(e && e.slow);
+      imp.batch = "";       // спершу треба дописати сам імпорт — скасування тут недоречне
+    }
+  }
+  return { imp: imp };
+}
+
+async function undoImport(batch) {
+  if (!batch || batch !== ui.batch) return { msg: { title: "Не скасовано", text: "Цей імпорт уже не можна скасувати." } };
+  const n = db.tx.length;
+  db.tx = db.tx.filter((x) => x.imp !== batch);
+  db.imports = db.imports.filter((i) => i.id !== batch);
+  ui.batch = "";
+  if (ui.back) ui.month = ui.back;      // повертаємось на місяць, який був на екрані до імпорту
+  reclassify();
+  await saveDB();
+  return { toast: "Імпорт скасовано, прибрано операцій: " + (n - db.tx.length) };
+}
+
+// ───────────────────────── Резервна копія ─────────────────────────
+
+function backupText() { return JSON.stringify(db); }
+function backupName() { return "groshi-kopiya-" + nowDT().slice(0, 10) + ".json"; }
+
+function daysBetween(a, b) {
+  return Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 86400000);
+}
+
+// Чи час нагадати про копію: дані є, а копії не було 30 днів (або «Пізніше» натиснуто понад 7 днів тому).
+function backupDue() {
+  if (!db.tx.length && !db.cash.length) return false;
+  const today = nowDT().slice(0, 10);
+  const s = db.settings;
+  if (okDay(s.lastExport) && daysBetween(s.lastExport, today) < 30) return false;
+  if (okDay(s.remindAt) && daysBetween(s.remindAt, today) < 7) return false;
+  return true;
+}
+
+// Розбирає текст копії, нічого не змінюючи. → {d} або {error}
+function parseBackup(text) {
+  let d = null;
+  try { d = JSON.parse(String(text || "").replace(/^\uFEFF/, "").trim()); } catch (e) { d = null; }
+  if (!d || typeof d !== "object" || d.app !== DB_MARK) return { error: "Це не копія «Грошей» або файл пошкоджений. Обери файл, який зберігав кнопкою «Зберегти копію у файл»." };
+  const keep = dropped;
+  const fixed = fixDB(d);
+  const lost = dropped;
+  dropped = keep;
+  return { d: fixed, lost: lost };
+}
+
+function countsOf(d) {
+  let last = "";
+  d.tx.forEach((x) => { if (x.dt > last) last = x.dt; });
+  d.cash.forEach((c) => { if (c.dt > last) last = c.dt; });
+  return { tx: d.tx.length, cash: d.cash.length, last: last.slice(0, 10) };
+}
+
+let pending = null;  // копія, яку запропоновано відновити (чекає на підтвердження)
+
+function peekBackup(text, label) {
+  const r = parseBackup(text);
+  if (r.error) return { msg: { title: "Не відновлено", text: r.error } };
+  pending = r.d;
+  return { restore: { label: String(label || "копія").slice(0, 80), inFile: countsOf(r.d), now: countsOf(db), lost: r.lost } };
+}
+
+async function doRestore() {
+  if (!pending) return { msg: { title: "Не відновлено", text: "Обери копію ще раз." } };
+  // поточні дані перед заміною відкладаємо на телефоні — на випадок, якщо обрано не ту копію
+  try {
+    const cur = await store.get("data");
+    if (cur) await store.set("br-" + stampNow(), cur);
+    const ks = (await store.keys()).filter((k) => /^br-\d{14}$/.test(k)).sort();
+    while (ks.length > 3) await store.del(ks.shift());     // лишаємо три останні «стани до відновлення»
+  } catch (e) {
+    if (e && e.name === "QuotaExceededError") return { msg: { title: "Не відновлено", text: "Не вдалося відкласти поточні дані, тому нічого не змінено. Перевір вільне місце на iPhone." } };
+    throw storeDown("Не відновлено");
+  }
+  const old = db;
+  db = pending;
+  pending = null;
+  reclassify();
+  const c = countsOf(db);
+  const prevMonth = ui.month;
+  const wasDirty = dirty;
+  const prevStash = rawStash(), prevTried = lastTried;
+  ui.batch = "";
+  ui.month = c.last ? c.last.slice(0, 7) : nowDT().slice(0, 7);
+  try { await saveDB(); } catch (e) {
+    db = old;                 // запис не вдався — лишаємось на попередніх даних
+    ui.month = prevMonth;
+    dirty = wasDirty;
+    setRawStash(prevStash);   // на екрані знову попередні дані: повертаємо й те, що було відкладено до цієї спроби
+    lastTried = prevTried;
+    if (e && e.conflict) throw e;
+    const e2 = new Error("Відновити не вдалося: сховище телефона зараз не відповідає. Дані лишились як були.\n\nНатисни «Оновити» і спробуй відновити ще раз.");
+    e2.reload = true;
+    throw e2;
+  }
+  return { toast: "Відновлено з копії" };
+}
+
+// Що лежить на телефоні, крім основних даних: автокопії за дні та стан до останнього відновлення.
+async function dataInfo() {
+  const out = { snaps: [], befores: [] };
+  let ks = [];
+  try { ks = await store.keys(); } catch (e) { ks = []; out.unread = true; }
+  const read = async (k) => {
+    try {
+      const v = await store.get(k);
+      const r = v && typeof v.text === "string" ? parseBackup(v.text) : null;
+      return r && r.d ? countsOf(r.d) : null;
+    } catch (e) { return null; }
+  };
+  const snaps = ks.filter((k) => /^snap-\d{4}-\d{2}-\d{2}$/.test(k)).sort().reverse();
+  for (let i = 0; i < snaps.length; i++) {
+    const c = await read(snaps[i]);
+    if (c) out.snaps.push({ key: snaps[i], day: snaps[i].slice(5), tx: c.tx, cash: c.cash });
+  }
+  const brs = ks.filter((k) => /^br-\d{14}$/.test(k)).sort().reverse();
+  for (let i = 0; i < brs.length; i++) {
+    const c = await read(brs[i]);
+    const k = brs[i];
+    if (c) out.befores.push({ key: k, at: k.slice(3, 7) + "-" + k.slice(7, 9) + "-" + k.slice(9, 11) + "T" + k.slice(11, 13) + ":" + k.slice(13, 15) + ":" + k.slice(15, 17), tx: c.tx, cash: c.cash });
+  }
+  return out;
+}
+
+// Усе, що потрібно екрану для показу обраного місяця.
+function model(extra) {
+  const m = {
+    v: VERSION, month: ui.month, title: monthTitle(ui.month), today: nowDT().slice(0, 10),
+    t: totals(ui.month), limit: db.settings.cashLimit, cashCats: db.settings.cashCats, cats: CATS,
+    // операції місяця + усі нерозмічені (за будь-який місяць), щоб жодна не загубилась
+    tx: db.tx.filter((x) => !x.cat || x.dt.slice(0, 7) === ui.month).map((x) => (
+      { id: x.id, dt: x.dt, amt: x.amt, desc: x.desc, cat: x.cat, mcc: x.mcc || 0, man: x.src === "manual" ? 1 : 0 })),
+    cash: db.cash.filter((c) => c.dt.slice(0, 7) === ui.month).map((c) => (
+      { id: c.id, dt: c.dt, amt: c.amt, cat: c.cat, note: c.note })),
+    nTx: db.tx.length, nCash: db.cash.length,
+    lastImp: db.imports.length ? db.imports[db.imports.length - 1].at.slice(0, 10) : "",
+    lastExport: okDay(db.settings.lastExport) ? db.settings.lastExport : "", backupDue: backupDue(),
+  };
+  if (extra) Object.keys(extra).forEach((k) => { m[k] = extra[k]; });
+  return m;
+}
+
+// ───────────────────────── Дії з екрана ─────────────────────────
+
+function sortCash() { db.cash.sort((x, y) => (x.dt < y.dt ? 1 : x.dt > y.dt ? -1 : 0)); }
+function okKop(v) { return typeof v === "number" && isFinite(v) && Math.floor(v) === v && v > 0 && v <= 100000000; }
+function okDay(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !!parseDT(s, null); }
+const BAD_SUM = { msg: { title: "Не зрозумів суму", text: "Введи число більше нуля, наприклад 45 або 45,50." } };
+const BAD_DAY = { msg: { title: "Не зрозумів дату", text: "Обери дату ще раз." } };
+
+// Отримує дію з екрана, змінює базу, повертає додаткові дані для показу (або null).
+async function handle(ev) {
+  if (ev.t === "month") {
+    if (ev.d === 1 || ev.d === -1) ui.month = shiftMonth(ui.month, ev.d);
+    else if (ev.to === "now") ui.month = nowDT().slice(0, 7);
+    return null;
+  }
+  if (ev.t === "cat") {
+    const x = db.tx.find((y) => y.id === ev.id);
+    if (!x) return null;
+    if (ev.cat === "auto") x.src = "auto";               // повернути автоматичну категорію
+    else if (typeof ev.cat === "string" && CATS.some((c) => c.id === ev.cat)) { x.cat = ev.cat; x.src = "manual"; }
+    else return null;
+    reclassify();
+    await saveDB();
+    return null;
+  }
+  if (ev.t === "cashAdd") {
+    if (!okKop(ev.amt)) return BAD_SUM;
+    if (ev.day && !okDay(ev.day)) return BAD_DAY;
+    const now = nowDT();
+    const dt = ev.day && ev.day !== now.slice(0, 10) ? ev.day + now.slice(10) : now;
+    const cats = db.settings.cashCats;
+    const rec = {
+      id: "c" + Date.now() + "-" + Math.floor(Math.random() * 1e6), dt: dt, amt: ev.amt,
+      cat: cats.indexOf(ev.cat) >= 0 ? ev.cat : cats[cats.length - 1], note: clean(ev.note).slice(0, 200),
+    };
+    db.cash.unshift(rec);
+    sortCash();
+    ui.month = dt.slice(0, 7);
+    await saveDB();
+    return { toast: "Записано", undo: { id: rec.id, amt: rec.amt, cat: rec.cat } };   // екран запропонує «Скасувати»
+  }
+  if (ev.t === "cashEdit") {
+    const c = db.cash.find((y) => y.id === ev.id);
+    if (!c) return null;
+    if (!okKop(ev.amt)) return BAD_SUM;
+    if (!okDay(ev.day)) return BAD_DAY;
+    c.amt = ev.amt;
+    if (db.settings.cashCats.indexOf(ev.cat) >= 0) c.cat = ev.cat;
+    if (ev.day !== c.dt.slice(0, 10)) c.dt = ev.day + c.dt.slice(10);
+    c.note = clean(ev.note).slice(0, 200);
+    sortCash();
+    const moved = c.dt.slice(0, 7) !== ui.month;
+    ui.month = c.dt.slice(0, 7);            // запис перенесли в інший місяць — показуємо той місяць
+    await saveDB();
+    return { toast: moved ? "Збережено · " + monthTitle(ui.month) : "Збережено" };
+  }
+  if (ev.t === "cashDel") {
+    const n = db.cash.length;
+    db.cash = db.cash.filter((y) => y.id !== ev.id);
+    if (db.cash.length !== n) await saveDB();
+    return { toast: "Видалено" };
+  }
+  if (ev.t === "import") return await importFile(ev.file);
+  if (ev.t === "impUndo") return await undoImport(ev.batch);
+  if (ev.t === "dataInfo") return { data: await dataInfo() };
+  if (ev.t === "exported") {               // копію збережено — запам'ятовуємо день, щоб нагадати через місяць
+    db.settings.lastExport = nowDT().slice(0, 10);
+    await saveDB();
+    return { toast: ev.quiet ? "Позначено: копію збережено" : "Готово. Перевір, що файл копії є у «Файлах»" };
+  }
+  if (ev.t === "remindLater") {
+    db.settings.remindAt = nowDT().slice(0, 10);
+    await saveDB();
+    return null;
+  }
+  if (ev.t === "restorePeek") return peekBackup(ev.text, ev.label);
+  if (ev.t === "restoreSnap") {
+    if (typeof ev.key !== "string" || !/^(snap-\d{4}-\d{2}-\d{2}|br-\d{14})$/.test(ev.key)) return null;
+    let v = null;
+    try { v = await store.get(ev.key); } catch (e) { throw storeDown("Не відновлено"); }
+    if (!v || typeof v.text !== "string") return { msg: { title: "Не відновлено", text: "Цієї копії на телефоні вже немає." } };
+    return peekBackup(v.text, ev.label);
+  }
+  if (ev.t === "restoreDo") return await doRestore();
+  if (ev.t === "retrySave") {
+    if (dirty) await saveDB();
+    return { toast: "Записано", saved: true };
+  }
+  if (ev.t === "restoreCancel") { pending = null; return null; }
+  return null;
+}
+
+// Виконує дію і повертає все для показу. Помилки не губляться: вони стають повідомленням на екрані.
+async function run(ev) {
+  let extra = null;
+  try { extra = await handle(ev); } catch (e) {
+    extra = { msg: { title: e && e.conflict ? "Дані змінено в іншому вікні" : e && e.title ? e.title : e && e.reload ? "Не записано" : "Помилка", text: String(e && e.message ? e.message : e), reload: !!(e && (e.conflict || e.reload)), retry: !!(e && e.retry), slow: !!(e && e.slow) } };
+  }
+  if (dirty && !extra) {             // є незаписане (попередній запис не вдався) — тихо пробуємо ще раз
+    try { await saveDB(); } catch (e) { /* скажемо під час наступної зміни */ }
+  }
+  return model(extra);
+}
+
+// ───────────────────────── Екран ─────────────────────────
+var M = null, tab = "home", filter = "all", sheet = null, busy = 0, toastT = null, snackT = null, sheetAt = 0;
+var skip = {}, tagNext = false, tagFrom = "";   // розмітка підряд: пропущені операції; чи відкривати наступну після вибору і звідки шукати
+var shutAt = 0;                                 // коли щойно закрилось вікно: другий дотик подвійного натискання не має «пролетіти» на екран під ним
+var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+var inBrowser = false;       // застосунок відкрито у вкладці браузера, а не з іконки
+var offline = "";            // "" — ще невідомо, "yes" — файли застосунку збережені на телефоні, "no" — ні
+var swReg = null, hadCtl = false, updReady = false;
+var touched = false;         // чи торкався користувач екрана після запуску (тоді сторінку саму не перезавантажуємо)
+var stale = false;           // головний екран треба перемалювати, щойно закриється вікно
+var curMonth = "";           // календарний місяць на момент запуску або повернення в застосунок
+var BUILD = ((document.querySelector('meta[name="groshi-build"]') || {}).content || "").split("-").pop().slice(0, 6);
+["pointerdown", "touchstart", "keydown"].forEach(function (n) { document.addEventListener(n, function () { touched = true; }, { passive: true, capture: true }); });
+var MIN = "\u2212", NB = "\u00a0", UAH = "\u20b4";
+
+var IC = {
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+  cash: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 12h.01M17.8 12h.01"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  imp: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  tag: '<path d="M3.5 11.6V5a1.5 1.5 0 0 1 1.5-1.5h6.6L20.5 12 12 20.5z"/><path d="M8 8h.01"/>',
+  left: '<path d="M14.5 6 8.5 12l6 6"/>',
+  right: '<path d="M9.5 6l6 6-6 6"/>',
+  "in": '<path d="M17 7 7 17M7 8.5V17h8.5"/>',
+  out: '<path d="M7 17 17 7M8.5 7H17v8.5"/>',
+  more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  undo: '<path d="M8.5 6.5 4.5 10.5l4 4M4.5 10.5H14a5 5 0 0 1 0 10h-3.5"/>',
+  sliders: '<path d="M4 7.5h8M16.5 7.5H20M4 16.5h3.5M12 16.5h8"/><circle cx="14.2" cy="7.5" r="2.2"/><circle cx="9.8" cy="16.5" r="2.2"/>',
+  rule: '<path d="M4 6.5h6a4 4 0 0 1 4 4v3a4 4 0 0 0 4 4h2M17.5 14.5l3 3-3 3"/><circle cx="4.5" cy="17.5" r="1.2"/>',
+  flat: '<path d="M4 20.5V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14 5v15.5M14 10h4.5A1.5 1.5 0 0 1 20 11.5v9M2.5 20.5h19M7.5 8h3M7.5 12h3M7.5 16h3"/>',
+  bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+  car: '<path d="M4 16.5v-3.2l1.7-4.6A2 2 0 0 1 7.6 7.4h8.8a2 2 0 0 1 1.9 1.3l1.7 4.6v3.2M3.5 13.3h17"/><circle cx="7.5" cy="16.8" r="1.9"/><circle cx="16.5" cy="16.8" r="1.9"/><path d="M9.4 16.8h5.2"/>',
+  food: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21v-8M17 13h-3v-3c0-3 1-5.5 3-7z"/>',
+  card: '<rect x="3" y="5" width="18" height="14" rx="2.8"/><path d="M3 10h18M7 15h3"/>',
+  ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+  q: '<path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.5c-.8.5-1.3 1.1-1.3 2.1M12 17.4h.01"/>',
+  trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/>',
+  back: '<path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12z"/><path d="M12.5 9.8l4.4 4.4M16.9 9.8l-4.4 4.4"/>',
+  ok: '<path d="M5 12.5 9.5 17 19 7.5"/>',
+  x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  warn: '<path d="M12 4.5 2.8 19.5h18.4zM12 10.5v4.2M12 17.2h.01"/>',
+  save: '<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  box: '<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5zM4 8.5l8 4.5 8-4.5M12 13v7"/>'
+};
+var CAT_IC = { income: "in", rent: "flat", util: "bolt", car: "car", food: "food", spend: "card", ignore: "ban" };
+
+function $(id) { return document.getElementById(id); }
+function h(tag, a) {
+  var e = document.createElement(tag), k, i;
+  if (a) for (k in a) {
+    if (k === "cls") e.className = a[k];
+    else if (k === "on") e.addEventListener("click", a[k]);
+    else if (k === "html") e.innerHTML = a[k];
+    else if (k === "text") e.textContent = a[k];
+    else if (k === "style") e.style.cssText = a[k];
+    else e.setAttribute(k, a[k]);
+  }
+  for (i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c) {
+  if (c === null || c === undefined || c === false || c === "") return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; }
+  e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+}
+function ic(name, size) {
+  var s = size || 22;
+  return h("span", { cls: "ic", html: '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '">' + (IC[name] || IC.q) + "</svg>" });
+}
+function btn(cls, kids, fn, label) {
+  var b = h("button", { cls: cls, type: "button", on: fn }, kids);
+  if (label) b.setAttribute("aria-label", label);
+  return b;
+}
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+// копійки → "12 345 ₴"; o.kop — з копійками, o.plus — зі знаком «+»
+function money(kop, o) {
+  o = o || {};
+  var a = Math.abs(kop);
+  var whole = o.kop ? Math.floor(a / 100) : Math.round(a / 100);
+  var frac = o.kop ? a % 100 : 0;
+  var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+  if (frac) s += "," + pad2(frac);
+  var zero = whole === 0 && frac === 0;
+  return (zero ? "" : (kop < 0 ? MIN : (o.plus ? "+" : ""))) + s + NB + UAH;
+}
+function dateUA(dt) { return dt.slice(8, 10) + "." + dt.slice(5, 7) + "." + dt.slice(0, 4); }
+function dtShort(dt) { return dt.slice(8, 10) + "." + dt.slice(5, 7) + " " + dt.slice(11, 16); }
+function catName(id) {
+  if (!id) return "не розмічено";
+  for (var i = 0; i < M.cats.length; i++) if (M.cats[i].id === id) return M.cats[i].name;
+  return id;
+}
+
+// ── дії: екран викликає логіку напряму; мережі тут немає ──
+function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function act(o) {
+  var n = Date.now();
+  if (!db) return false;
+  if (busy) { if (n - busy > 1500) toast("Зачекай, ще записую попередню дію…"); return false; }   // нічого не «зберігаємо» мовчки двічі
+  busy = n;
+  run(o).then(function (m) { if (busy === n) busy = 0; render(m); }, function (e) { if (busy === n) busy = 0; showErr("дія: " + (e && e.message ? e.message : e)); });
+  setTimeout(function () {       // дія не завершилась за пів хвилини — не лишаємо екран «заблокованим»
+    if (busy !== n) return;
+    busy = 0;
+    openSheet({ k: "msg", d: { title: "Застосунок не відповідає", text: "Остання дія не завершилась. Натисни «Оновити» — застосунок перезапуститься. Якщо дія не записалась, повтори її.", reload: true } });
+  }, 30000);
+  return true;
+}
+// дія, яку не можна загубити (обраний файл): якщо застосунок на мить зайнятий — пробуємо ще кілька разів
+function actSoon(o, tries) {
+  if (act(o)) return;
+  if (tries <= 0) { toast("Не встиг — натисни ще раз"); return; }
+  setTimeout(function () { actSoon(o, tries - 1); }, 150);
+}
+document.addEventListener("touchstart", function () {}, { passive: true });   // щоб кнопки «натискались» на вигляд
+function render(m) {
+  try {
+    M = m;
+    if (m.saved && sheet && sheet.k === "imp" && sheet.d.saveErr) { sheet.d.saveErr = ""; drawSheet(true); }   // імпорт дописано
+    if (m.imp) openSheet({ k: "imp", d: m.imp });
+    else if (m.msg) openSheet({ k: "msg", d: m.msg });
+    else if (m.restore) openSheet({ k: "restore", d: m.restore });
+    else if (m.data) openSheet({ k: "data", d: m.data });
+    if (m.undo) snack("Записано: " + money(m.undo.amt, { kop: true }) + " · " + m.undo.cat, function () { actSoon({ t: "cashDel", id: m.undo.id }, 20); });
+    else if (m.toast) toast(m.toast);
+    if (tagNext) {                       // розмітка підряд: після вибору одразу відкриваємо наступну нерозмічену
+      tagNext = false;
+      var nx = !sheet && tab === "ops" && filter === "none" ? nextUntagged(tagFrom) : null;
+      if (nx) openSheet({ k: "cat", d: nx, q: true }); else skip = {};
+    }
+    draw();
+  } catch (e) { showErr("render: " + (e && e.stack ? e.stack : e)); }
+}
+
+// ── файли: вибір (виписка, копія), збереження копії, буфер обміну ──
+function pickFile(accept, cb) {
+  var old = $("pick"); if (old && old.parentNode) old.parentNode.removeChild(old);
+  var inp = document.createElement("input");
+  inp.type = "file"; inp.id = "pick"; if (accept) inp.accept = accept;
+  inp.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
+  inp.addEventListener("change", function () {
+    var f = inp.files && inp.files[0];
+    if (inp.parentNode) inp.parentNode.removeChild(inp);
+    if (f) cb(f);
+  });
+  document.body.appendChild(inp);       // поле має бути в документі, інакше iPhone може не повідомити про вибір
+  inp.click();
+}
+function pickStatement(any) {
+  pickFile(any ? "" : ".csv,text/csv,text/comma-separated-values", function (f) { actSoon({ t: "import", file: f }, 20); });
+}
+function readText(file, cb) {
+  var fr = new FileReader();
+  fr.onload = function () { cb(String(fr.result || "")); };
+  fr.onerror = function () { cb(null); };
+  fr.readAsText(file);
+}
+function pickBackup() {
+  pickFile(".json,application/json,text/plain", function (f) {
+    if (f.size > 50 * 1024 * 1024) { openSheet({ k: "msg", d: { title: "Не відновлено", text: "Файл завеликий для копії «Грошей»." } }); return; }
+    readText(f, function (t) {
+      if (t === null) { openSheet({ k: "msg", d: { title: "Не відновлено", text: "Не вдалося прочитати файл." } }); return; }
+      actSoon({ t: "restorePeek", text: t, label: f.name }, 20);
+    });
+  });
+}
+function legacyCopy(t) {
+  var ok = false, ta = document.createElement("textarea");
+  ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:0;top:0;width:10px;height:10px;opacity:0;font-size:16px";
+  document.body.appendChild(ta);
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, t.length); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(t, okMsg, then) {
+  var fin = function (ok) { toast(ok ? okMsg : "Не вдалося скопіювати — виділи текст і скопіюй вручну"); if (ok && then) then(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { fin(true); }, function () { fin(legacyCopy(t)); });
+  } else fin(legacyCopy(t));
+}
+function downloadBackup() {
+  var a = document.createElement("a"), url = URL.createObjectURL(new Blob([backupText()], { type: "application/json" }));
+  a.href = url; a.download = backupName(); a.style.display = "none";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 60000);
+}
+// «Зберегти копію»: системне вікно «Поділитися» → «Зберегти у Файли». Якщо телефон так не вміє — запасні способи.
+function exportBackup() {
+  var file = null;
+  try { file = new File([backupText()], backupName(), { type: "application/json" }); } catch (e) { file = null; }
+  var can = false;
+  try { can = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { can = false; }
+  if (!can) { openSheet({ k: "export", d: {} }); return; }
+  navigator.share({ files: [file] }).then(function () {
+    closeSheet(); actSoon({ t: "exported" }, 20);
+  }, function (e) {
+    if (e && e.name === "AbortError") toast("Копію не збережено");
+    else openSheet({ k: "export", d: {} });
+  });
+}
+
+function toast(t) {
+  var e = $("toast"); e.textContent = t; e.className = "on";
+  clearTimeout(toastT); toastT = setTimeout(function () { e.className = ""; }, 2200);
+}
+// Плашка над навігацією з кнопкою «Скасувати» — після запису готівки одним дотиком
+function snack(text, fn) {
+  var e = $("snack"); e.textContent = "";
+  add(e, h("span", { text: text }));
+  add(e, btn("", "Скасувати", function () { shutAt = Date.now(); hideSnack(); fn(); }));
+  e.className = "on";
+  clearTimeout(snackT); snackT = setTimeout(hideSnack, 6000);
+}
+function hideSnack() { clearTimeout(snackT); $("snack").className = ""; }
+function go(t, f) { tab = t; if (f !== undefined) filter = f; skip = {}; draw(); window.scrollTo(0, 0); }
+function draw() {
+  var app = $("app"); app.textContent = "";
+  if (!M) return;
+  app.appendChild(tab === "ops" ? pageOps() : tab === "cash" ? pageCash() : tab === "more" ? pageMore() : pageHome());
+  Array.prototype.forEach.call(app.querySelectorAll(".alloc i"), function (s) { if (s.scrollWidth > s.clientWidth) s.textContent = ""; });
+  var on = tab === "ops" ? app.querySelector(".chip.on") : null;
+  if (on) {
+    var row = on.parentNode, r = on.getBoundingClientRect(), w = row.clientWidth;
+    if (r.right > w - 12 || r.left < 0) row.scrollLeft += r.left - (w - r.width) / 2;
+  }
+  var nav = $("nav"); nav.textContent = "";
+  var nb = function (id, icon, label, mark) {
+    return btn("nb" + (tab === id ? " on" : ""), [ic(icon, 24), label, mark], function () { go(id, id === "ops" ? "all" : undefined); }, label);
+  };
+  nav.appendChild(h("div", { cls: "navin" },
+    nb("home", "home", "Огляд", null),
+    nb("ops", "list", "Операції", M.t.unAll ? h("span", { cls: "bd", text: M.t.unAll > 99 ? "99+" : String(M.t.unAll) }) : null),
+    btn("fab", ic("plus", 30), function () { cashSheet(null); }, "Додати готівку"),
+    nb("cash", "cash", "Готівка", null),
+    nb("more", "more", "Ще", M.backupDue || updReady || offline === "no" ? h("span", { cls: "bd d" }) : null)));
+}
+// сума як елемент: знак «₴» і копійки — тихіші за число
+function moneyEl(kop, o) {
+  var s = money(kop, o), i = s.lastIndexOf(NB), body = s.slice(0, i), c = body.indexOf(",");
+  return h("span", { cls: "m" }, c < 0 ? body : [body.slice(0, c), h("span", { cls: "k", text: body.slice(c) })], h("span", { cls: "u", text: NB + UAH }));
+}
+function plural(n, one, few, many) {
+  var a = n % 10, b = n % 100;
+  return n + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
+}
+function share(sum, income) {
+  if (!(income > 0) || !(sum > 0)) return "";
+  var r = sum / income * 100;
+  return r < 1 ? "<1%" : Math.round(r) + "%";
+}
+function stepper() {
+  return h("div", { cls: "step" },
+    btn("", ic("left"), function () { act({ t: "month", d: -1 }); }, "Попередній місяць"), h("i"),
+    btn("", ic("right"), function () { act({ t: "month", d: 1 }); }, "Наступний місяць"));
+}
+// Шапка екрана. Без назви — це «Огляд»: заголовком стає сам місяць.
+function head(title, extra) {
+  var a = M.title.split(" "), other = M.month !== M.today.slice(0, 7);
+  var back = other ? btn("tsub", "до поточного місяця", function () { act({ t: "month", to: "now" }); }) : null;
+  return h("div", { cls: "head" },
+    h("div", { cls: "hd" },
+      title ? h("div", { cls: "ttl el", text: title }) : h("div", { cls: "ttl el" }, a[0] + " ", h("span", { cls: "yr", text: a[1] || "" })),
+      title ? h("div", { cls: "tsub el", text: M.title }) : null, back),
+    extra, stepper());
+}
+function strips(p) {
+  if (inBrowser) add(p, btn("strip", "Це вкладка браузера: дані тут можуть зникнути. Користуйся «Грошима» з іконки на Початковому екрані — натисни, щоб побачити як.", function () { openSheet({ k: "install", d: {} }); }));
+  if (updReady) add(p, btn("strip", "Є нова версія «Грошей». Натисни, щоб оновити.", function () { window.location.reload(); }));
+}
+
+// ───────── Огляд ─────────
+var DIRS = [["flat", "flat", "Квартира"], ["car", "car", "Авто"], ["food", "food", "Їжа"], ["spend", "card", "Витрати"], ["cash", "cash", "Готівка"]];
+// Одна смуга на весь дохід: що лишилось (помаранчеве) і куди розійшлась решта
+function allocBar(t, spent) {
+  var parts = [], total = Math.max(t.income, spent);
+  if (!(total > 0)) return h("div", { cls: "alloc ghost" });
+  if (t.left > 0) parts.push(["rest", t.left, "Лишилось"]);
+  DIRS.forEach(function (d) { if (t[d[0]] > 0) parts.push(["k-" + d[0], t[d[0]], d[2]]); });
+  var bar = h("div", { cls: "alloc" });
+  parts.forEach(function (x) {
+    var r = x[1] / total * 100, sh = share(x[1], t.income), lab = sh && r >= 8.5 ? sh : "";
+    var seg = h("i", { cls: x[0], style: "flex-grow:" + Math.max(r, 0.5).toFixed(2), title: x[2] + (sh ? " " + sh : "") }, lab);
+    if (x[0] !== "rest") seg.style.setProperty("--c", "var(--c" + x[0].slice(2) + ")");
+    add(bar, seg);
+  });
+  return bar;
+}
+function pageHome() {
+  var t = M.t, p = h("div", { cls: "page" }), cur = M.month === M.today.slice(0, 7);
+  strips(p);
+  add(p, head(null));
+  var spent = t.flat + t.car + t.food + t.spend + t.cash, leftTxt = money(t.left);
+  var over = t.left < 0 && t.income > 0;      // перевитрата — лише коли дохід уже є; без доходу мінус не «кричить»
+  var hero = h("div", { cls: "hero" + (over ? " neg" : "") },
+    h("div", { cls: "hl" },
+      h("div", { cls: "lbl", style: "flex:1", text: "Лишилось на життя" }),
+      over ? h("div", { cls: "pill bad", text: "перевитрата" }) : t.income > 0 ? h("div", { cls: "pill", text: Math.round(t.left / t.income * 100) + "% доходу" }) : null),
+    h("div", { cls: "big" + (leftTxt.length > 9 ? " s" : "") + (over ? " red" : "") }, moneyEl(t.left)),
+    allocBar(t, spent),
+    over ? h("div", { cls: "cap red", text: "Розійшлось на " + money(-t.left) + " більше, ніж прийшло" }) :
+      t.left < 0 ? h("div", { cls: "cap", text: "Доходу за цей місяць ще немає" + (t.unAll ? " — можливо, він серед нерозмічених" : "") }) : null,
+    h("div", { cls: "io" },
+      btn("ioc", [h("div", { cls: "av k-in" }, ic("in", 18)), h("div", { cls: "mid" }, h("span", { cls: "l", text: "Прийшло" }), h("b", { cls: "el" }, moneyEl(t.income)))],
+        function () { go("ops", "income"); }),
+      btn("ioc", [h("div", { cls: "av k-acc" }, ic("out", 18)), h("div", { cls: "mid" }, h("span", { cls: "l", text: "Розійшлось" }), h("b", { cls: "el" }, moneyEl(spent)))],
+        function () { go("ops", "all"); })));
+  add(p, hero);
+  if (t.unAll > 0 || M.backupDue) {      // що потребує уваги — одразу під головною карткою; зникає, коли зроблено
+    add(p, h("div", { cls: "todo" },
+      t.unAll > 0 ? btn("tchip hot", [ic("tag", 21), h("span", { text: "Не розмічено: " + t.unAll })], function () { go("ops", "none"); }) : null,
+      M.backupDue ? btn("tchip", [ic("save", 21), h("span", { text: "Зберегти копію" })], function () { go("more"); }) : null));
+  }
+
+  if (!M.nTx) {
+    add(p, h("div", { cls: "card start" },
+      h("div", { cls: "av k-acc" }, ic("imp", 26)),
+      h("div", { cls: "h1", text: "Почни з виписки" }),
+      h("p", { text: "Збережи CSV-виписку Monobank у «Файли», потім натисни кнопку нижче й обери цей файл." }),
+      btn("cta", [ic("imp", 22), "Обрати файл виписки"], function () { pickStatement(false); }),
+      btn("lnk", "Маю резервну копію — відновити", function () { act({ t: "dataInfo" }); })));
+  }
+  if (M.nTx || t.cash > 0) {
+    var part = function (now, past, v) {      // «оренда 18 000 ₴» · «оренда — ще ні» · «оренди не було»
+      return h("div", { cls: "el" }, v > 0 ? now + " " + money(v) : cur ? [now + " — ", h("span", { cls: "amber", text: "ще ні" })] : past + " не було");
+    };
+    var nSpend = M.tx.filter(function (x) { return x.cat === "spend" && x.dt.slice(0, 7) === M.month; }).length;
+    var rest = M.limit - Math.round(t.cash / 100) * 100, fill = M.limit > 0 ? Math.min(100, t.cash / M.limit * 100) : 0;
+    var subs = {
+      flat: [part("оренда", "оренди", t.rent), part("комунальні", "комунальних", t.util)],
+      car: "накопичення",
+      food: "переказ на їжу",
+      spend: nSpend ? plural(nSpend, "покупка", "покупки", "покупок") + " карткою" : "покупки карткою",
+      cash: rest >= 0 ? [h("span", { cls: "meter" }, h("i", { style: "width:" + fill.toFixed(1) + "%" })), "ще " + money(rest) + " до ліміту"]
+        : h("span", { cls: "red", text: "понад ліміт на " + money(-rest) })
+    };
+    var list = h("div", { cls: "list" });
+    DIRS.forEach(function (d) {
+      add(list, btn("row", [
+        h("div", { cls: "av k-" + d[0] }, ic(d[1], 21)),
+        h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: d[2] }), h("div", { cls: "t2" + (d[0] === "flat" || d[0] === "cash" ? "" : " el") }, subs[d[0]])),
+        h("div", { cls: "rt" }, h("div", { cls: "a1" }, moneyEl(t[d[0]])), h("div", { cls: "a2", text: share(t[d[0]], t.income) || NB }))],
+        function () { if (d[0] === "cash") go("cash"); else go("ops", d[0]); }, d[2]));
+    });
+    add(p, h("div", { cls: "sec" }, "Куди пішов дохід", t.income > 0 ? h("b", { text: "частка доходу" }) : null));
+    add(p, list);
+  }
+  return p;
+}
+
+// ───────── Операції ─────────
+var MON_G = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+var WDAY = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п'ятниця", "субота"];
+function dayTitle(day) {
+  var y = +day.slice(0, 4), m = +day.slice(5, 7), d = +day.slice(8, 10), w = new Date(y, m - 1, d).getDay();
+  if (day === M.today) return "Сьогодні, " + d + " " + MON_G[m - 1];
+  return d + " " + MON_G[m - 1] + (String(y) !== M.today.slice(0, 4) ? " " + y : "") + ", " + WDAY[w];
+}
+var CAT_K = { income: "in", rent: "flat", util: "flat", car: "car", food: "food", spend: "spend", ignore: "ign" };
+function inFilter(x, f) {
+  if (f === "none") return !x.cat;                     // нерозмічені — за всі місяці
+  if (x.dt.slice(0, 7) !== M.month) return false;
+  if (f === "all") return true;
+  if (f === "flat") return x.cat === "rent" || x.cat === "util";
+  return x.cat === f;
+}
+// Наступна нерозмічена: спершу далі вниз списком від щойно розміченої (from — її дата), потім з початку
+function nextUntagged(from) {
+  var first = null;
+  for (var i = 0; i < M.tx.length; i++) {
+    var x = M.tx[i];
+    if (x.cat || skip[x.id]) continue;
+    if (!first) first = x;
+    if (!from || x.dt <= from) return x;
+  }
+  return first;
+}
+function pageOps() {
+  var p = h("div", { cls: "page" });
+  strips(p);
+  add(p, head("Операції", btn("rb", ic("imp"), function () { pickStatement(false); }, "Імпорт виписки")));
+  var defs = [["all", "Усі", ""], ["none", "Не розмічено", "amber"], ["income", "Дохід", "cin"], ["flat", "Квартира", "cflat"],
+    ["car", "Авто", "ccar"], ["food", "Їжа", "cfood"], ["spend", "Витрати", "cspend"], ["ignore", "Ігнор", "cign"]];
+  var chips = h("div", { cls: "chips" });
+  defs.forEach(function (d) {
+    var dot = d[2] && (d[0] !== "none" || M.t.unAll) ? h("span", { cls: "dot", style: "--c:var(--" + d[2] + ")" }) : null;
+    add(chips, btn("chip" + (filter === d[0] ? " on" : ""), [dot, d[1], d[0] === "none" && M.t.unAll ? h("span", { cls: "n", text: String(M.t.unAll) }) : null], function () {
+      var c = document.querySelector(".chips"), x = c ? c.scrollLeft : 0;
+      filter = d[0]; skip = {}; draw();
+      c = document.querySelector(".chips"); if (c) c.scrollLeft = x;
+    }));
+  });
+  add(p, chips);
+  var items = M.tx.filter(function (x) { return inFilter(x, filter); });
+  var sum = 0; items.forEach(function (x) { sum += x.amt; });
+  add(p, h("div", { cls: "sum" },
+    h("span", { text: (filter === "none" ? "усі місяці" : M.title) + " · операцій: " + items.length }),
+    h("b", { text: money(sum, { plus: true, kop: true }) })));
+  if (!items.length) add(p, h("div", { cls: "empty", text: filter === "none" ? "Усе розмічено. Так тримати." : !M.nTx ? "Операцій ще немає. Додай виписку — кнопка нижче." : "Тут поки порожньо" }));
+  var day = "", box = null, tot = null, daySum = 0;
+  items.forEach(function (x) {
+    var d = x.dt.slice(0, 10);
+    if (d !== day) {
+      day = d; daySum = 0;
+      tot = h("span", null);
+      add(p, h("div", { cls: "day" }, h("span", { text: dayTitle(d) }), tot));
+      box = h("div", { cls: "list" }); add(p, box);
+    }
+    daySum += x.amt; tot.textContent = money(daySum, { plus: true, kop: true });
+    add(box, btn("row", [
+      h("div", { cls: "av" + (x.cat ? " k-" + (CAT_K[x.cat] || "ign") : " q") }, ic(x.cat ? (CAT_IC[x.cat] || "q") : "q", 21)),
+      h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: x.desc || "(без опису)" }),
+        h("div", { cls: "t2 el" }, x.dt.slice(11, 16) + " · ", x.cat ? catName(x.cat) : h("span", { cls: "amber", text: "не розмічено" }))),
+      h("div", { cls: "rt" }, h("div", { cls: "a1" + (x.amt > 0 ? " green" : "") }, moneyEl(x.amt, { kop: true, plus: true })))],
+      function () { openSheet({ k: "cat", d: x, q: filter === "none" }); }));
+  });
+  add(p, h("div", { cls: "sec" }, "Виписка"));
+  add(p, h("div", { cls: "list" },
+    btn("row", [
+      h("div", { cls: "av k-acc" }, ic("imp", 21)),
+      h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: "Додати виписку" }),
+        h("div", { cls: "t2 el", text: M.lastImp ? "остання виписка: " + dateUA(M.lastImp) : "CSV-файл Monobank із «Файлів»" })),
+      h("div", { cls: "rt dim" }, ic("right", 20))], function () { pickStatement(false); })));
+  return p;
+}
+
+// ───────── Готівка ─────────
+function pageCash() {
+  var p = h("div", { cls: "page" }), cur = M.month === M.today.slice(0, 7);
+  strips(p);
+  add(p, head("Готівка"));
+  var sum = 0; M.cash.forEach(function (c) { sum += c.amt; });
+  var lim = M.limit, rest = lim - Math.round(sum / 100) * 100, f = lim > 0 ? Math.min(100, sum / lim * 100) : 0;
+  var days = cur ? new Date(+M.month.slice(0, 4), +M.month.slice(5, 7), 0).getDate() - (+M.today.slice(8, 10)) + 1 : 0;
+  add(p, h("div", { cls: "hero" + (rest < 0 ? " neg" : "") , style: "padding-bottom:16px" },
+    h("div", { cls: "hl" }, h("div", { cls: "lbl", style: "flex:1", text: "Готівкою витрачено" }),
+      rest < 0 ? h("div", { cls: "pill bad", text: "понад ліміт" }) : null),
+    h("div", { cls: "big s" + (rest < 0 ? " red" : "") }, moneyEl(sum)),
+    h("div", { cls: "gauge" }, sum > 0 ? h("i", { cls: rest < 0 ? "over" : "", style: "width:" + f.toFixed(1) + "%" }) : null),
+    h("div", { cls: "two" },
+      h("span", null, "ліміт на місяць ", h("b", { text: money(lim) })),
+      h("span", { cls: rest < 0 ? "red" : "" }, rest >= 0 ? ["лишилось ", h("b", { text: money(rest) })] : "понад ліміт на " + money(-rest))),
+    cur && rest > 0 && days > 1 ? h("div", { cls: "cap", text: "До кінця місяця " + plural(days, "день", "дні", "днів") + " — це близько " + money(Math.floor(rest / days / 100) * 100) + " на день" }) : null));
+  add(p, h("div", { cls: "sec" }, "Записи", h("b", { text: String(M.cash.length) })));
+  if (!M.cash.length) add(p, h("div", { cls: "empty", text: "За цей місяць записів немає.\nНатисни «+» унизу, щоб додати." , style: "white-space:pre-line" }));
+  else {
+    var box = h("div", { cls: "list" });
+    M.cash.forEach(function (c) {
+      add(box, btn("row", [
+        h("div", { cls: "av k-cash" }, ic("cash", 21)),
+        h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: c.cat }), h("div", { cls: "t2 el", text: (c.dt.slice(0, 10) === M.today ? "сьогодні" : dateUA(c.dt)) + (c.note ? " · " + c.note : "") })),
+        h("div", { cls: "rt" }, h("div", { cls: "a1" }, moneyEl(c.amt, { kop: true })))],
+        function () { cashSheet(c); }));
+    });
+    add(p, box);
+  }
+  return p;
+}
+
+// ───────── Ще: копія даних, виписка, налаштування, про застосунок ─────────
+function pageMore() {
+  var p = h("div", { cls: "page" });
+  strips(p);
+  add(p, h("div", { cls: "head" }, h("div", { cls: "hd" }, h("div", { cls: "ttl", text: "Ще" }))));
+  var due = M.backupDue;
+  add(p, h("div", { cls: "card", style: due ? "border-color:var(--edge);background:radial-gradient(120% 110% at 0% 0%,rgba(255,107,26,.16),transparent 60%),var(--card)" : "" },
+    h("div", { cls: "h1", text: due ? "Час зберегти копію даних" : "Резервна копія" }),
+    h("div", { cls: "note", style: "margin:6px 0 8px", text: "Усі дані лежать тільки в цьому застосунку на iPhone. Якщо видалити іконку «Гроші» — дані зникнуть разом з нею. Тому раз на місяць зберігай копію у «Файли»." }),
+    h("div", { cls: "kv" }, h("span", { text: "Остання копія" }), h("b", { text: M.lastExport ? dateUA(M.lastExport) : "ще не було" })),
+    h("div", { cls: "kv" }, h("span", { text: "Операцій з виписок" }), h("b", { text: String(M.nTx) })),
+    h("div", { cls: "kv" }, h("span", { text: "Записів готівки" }), h("b", { text: String(M.nCash) })),
+    btn("cta", [ic("save", 22), "Зберегти копію у файл"], exportBackup),
+    h("div", { cls: "note", style: "text-align:center;margin-top:10px", text: "У вікні, що відкриється, обери «Зберегти у Файли»." }),
+    due ? btn("lnk", "Нагадати за тиждень", function () { act({ t: "remindLater" }); }) : null));
+
+  var row = function (kind, icon, title, sub, fn, tag) {
+    return btn("row", [
+      h("div", { cls: "av" + (kind ? " k-" + kind : "") }, ic(icon, 21)),
+      h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: title }), sub ? h("div", { cls: "t2 el", text: sub }) : null),
+      tag ? h("span", { cls: "tag", text: tag }) : h("div", { cls: "rt dim" }, ic("right", 20))], fn);
+  };
+  var later = function () { toast("Це налаштування з'явиться пізніше"); };
+  add(p, h("div", { cls: "sec" }, "Дані"));
+  add(p, h("div", { cls: "list" },
+    row("acc", "imp", "Додати виписку", M.lastImp ? "остання виписка: " + dateUA(M.lastImp) : "CSV-файл Monobank із «Файлів»", function () { pickStatement(false); }),
+    row("", "undo", "Відновити з копії", "з файлу, тексту або автокопії", function () { act({ t: "dataInfo" }); })));
+  add(p, h("div", { cls: "sec" }, "Налаштування"));
+  add(p, h("div", { cls: "list", style: "opacity:.75" },
+    row("", "sliders", "Ліміт готівки", money(M.limit) + " на місяць", later, "згодом"),
+    row("", "rule", "Правила для переказів", "кому переказ — той напрямок", later, "згодом")));
+  add(p, h("div", { cls: "sec" }, "Застосунок"));
+  add(p, h("div", { cls: "list", style: "padding-top:8px;padding-bottom:6px" },
+    h("div", { cls: "kv" }, h("span", { text: "Версія" }), h("b", { text: "Гроші " + M.v + (BUILD ? " (" + BUILD + ")" : "") })),
+    h("div", { cls: "kv" }, h("span", { text: "Без інтернету" }), h("b", { cls: offline === "no" ? "amber" : "", text: offline === "yes" ? "працює" : offline === "no" ? "ще ні — відкрий раз з інтернетом" : "перевіряю…" })),
+    h("div", { cls: "kv" }, h("span", { text: "Відкрито" }), h("b", { text: inBrowser ? "у вкладці браузера" : "з іконки" })),
+    h("div", { cls: "kv" }, h("span", { text: "Дані" }), h("b", { text: "лише на цьому iPhone" }))));
+  add(p, btn("lnk", updReady ? "Є нова версія — оновити зараз" : "Перевірити оновлення", checkUpdate));
+  add(p, btn("lnk", "Файл виписки не обирається? Показати всі файли", function () { pickStatement(true); }));
+  return p;
+}
+
+// ───────── Вікна знизу ─────────
+function openSheet(s) { sheet = s; drawSheet(); }
+["app", "nav", "snack"].forEach(function (id) {
+  $(id).addEventListener("click", function (e) { if (Date.now() - shutAt < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+});
+function closeSheet() {
+  if (sheet) shutAt = Date.now();
+  if (sheet && sheet.k === "cat" && !tagNext) skip = {};      // чергу розмітки закрито — пропущені знову в черзі
+  sheet = null; drawSheet(); if (stale && M) { stale = false; try { draw(); } catch (e) { showErr("draw: " + e); } }
+}
+// другий дотик подвійного натискання не повинен «прилетіти» у вікно, яке щойно відкрилось під пальцем
+$("sheet").addEventListener("click", function (e) { if (Date.now() - sheetAt < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+function drawSheet(keep) {
+  var root = $("sheet"), old = root.querySelector(".sh"), top = keep && old ? old.scrollTop : 0;
+  sheetAt = Date.now();
+  root.textContent = "";
+  document.body.style.overflow = sheet ? "hidden" : "";
+  if (!sheet) { root.className = ""; return; }
+  root.className = "open";
+  var modal = sheet.k === "imp" || sheet.k === "restore" || sheet.k === "corrupt" || sheet.k === "fatal";   // закриваються лише кнопкою
+  var shade = h("div", { cls: "shade", on: function () {
+    if (modal) return;
+    // у вікні готівки вже щось введено — дотик повз вікно не повинен це мовчки стерти (закриває лише ✕)
+    if (sheet.k === "cash" && (sheet.d.id || sheet.d.s || sheet.d.note)) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return; }
+    closeSheet();
+  } });
+  shade.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+  if (!keep) shade.className = "shade new";
+  add(root, shade);
+  var box = h("div", { cls: "sh" + (keep ? "" : " new") }, h("div", { cls: "grab" }));
+  if (sheet.k === "cat") sheetCat(box, sheet.d);
+  else if (sheet.k === "cash") sheetCash(box, sheet.d);
+  else if (sheet.k === "imp") sheetImp(box, sheet.d);
+  else if (sheet.k === "struct") sheetStruct(box, sheet.d);
+  else if (sheet.k === "data") sheetData(box, sheet.d);
+  else if (sheet.k === "export") sheetExport(box, sheet.d);
+  else if (sheet.k === "restore") sheetRestore(box, sheet.d);
+  else if (sheet.k === "paste") sheetPaste(box, sheet.d);
+  else if (sheet.k === "install") sheetInstall(box, sheet.d);
+  else if (sheet.k === "corrupt") sheetCorrupt(box, sheet.d);
+  else if (sheet.k === "fatal") sheetFatal(box, sheet.d);
+  else sheetMsg(box, sheet.d);
+  add(root, box);
+  box.scrollTop = top;
+}
+function sheetHead(box, title, canClose, wrap) {
+  add(box, h("div", { cls: "shh" }, h("div", { cls: "h1 " + (wrap ? "wrap" : "el"), text: title }),
+    canClose === false ? null : btn("rb", ic("x"), closeSheet, "Закрити")));
+}
+
+function sheetCat(box, x) {
+  var q = !!sheet.q;
+  sheetHead(box, x.desc || "Операція", true, true);       // довгу назву показуємо повністю: за нею й обирають напрямок
+  add(box, h("div", { cls: "meta", text: dateUA(x.dt) + " " + x.dt.slice(11, 16) + " · " + money(x.amt, { kop: true, plus: true }) +
+    (x.cat ? " · зараз: " + catName(x.cat) : "") }));
+  var g = h("div", { cls: "grid2" });
+  M.cats.forEach(function (c) {
+    add(g, btn("opt" + (x.cat === c.id ? " on" : ""), [h("div", { cls: "av k-" + (CAT_K[c.id] || "ign") }, ic(CAT_IC[c.id] || "q", 20)),
+      h("div", { cls: "el" }, c.name, c.id === "ignore" ? h("small", { text: "не рахувати" }) : null)],
+      function () { if (act({ t: "cat", id: x.id, cat: c.id })) { tagNext = q; tagFrom = x.dt; closeSheet(); } }));
+  });
+  add(box, g);
+  if (x.man) add(box, btn("lnk", "Повернути автоматичну категорію", function () { if (act({ t: "cat", id: x.id, cat: "auto" })) closeSheet(); }));
+  if (q && M.t.unAll > 1) {
+    add(box, btn("lnk", "Пропустити · ще не розмічено: " + (M.t.unAll - 1), function () {
+      skip[x.id] = 1;
+      var nx = nextUntagged(x.dt);
+      if (nx) openSheet({ k: "cat", d: nx, q: true }); else closeSheet();
+    }));
+  }
+}
+
+// Готівка: сума → категорія одним дотиком → збережено. c — запис для зміни або null для нового.
+function cashSheet(c) {
+  hideSnack();
+  openSheet({ k: "cash", d: {
+    id: c ? c.id : "", s: c ? kopToStr(c.amt) : "", cat: c ? c.cat : "", day: c ? c.dt.slice(0, 10) : todayStr(),
+    note: c ? c.note : "", del: 0, o: c ? c.amt : 0, od: c ? c.dt.slice(0, 7) : "" } });
+}
+function kopToStr(k) { var w = Math.floor(k / 100), f = k % 100; return String(w) + (f ? "," + pad2(f) : ""); }
+function strToKop(s) {
+  if (!s) return 0;
+  var a = s.split(","), w = parseInt(a[0] || "0", 10), f = a[1] ? parseInt((a[1] + "0").slice(0, 2), 10) : 0;
+  return w * 100 + f;
+}
+function sheetCash(box, d) {
+  var edit = !!d.id;
+  sheetHead(box, edit ? "Запис готівки" : "Витрата готівкою");
+  var amt = h("div", { cls: "amt" }), limb = h("div", { cls: "limb" }), cats = h("div", { cls: "cats" });
+  // шкала ліміту: уже витрачено за місяць + цей запис
+  var showLim = function () {
+    limb.textContent = "";
+    if (d.day.slice(0, 7) !== M.month || !(M.limit > 0)) return;
+    var base = M.t.cash - (edit && d.od === M.month ? d.o : 0), now = strToKop(d.s), rest = M.limit - Math.round((base + now) / 100) * 100;
+    var a = Math.min(100, base / M.limit * 100), b = Math.min(100 - a, now / M.limit * 100);
+    add(limb, h("div", { cls: "gauge" }, base > 0 ? h("i", { cls: base > M.limit ? "over" : "", style: "width:" + a.toFixed(1) + "%" }) : null,
+      now > 0 && b > 0 ? h("i", { cls: "add", style: "width:" + b.toFixed(1) + "%" }) : null));
+    add(limb, h("div", { cls: "two" }, h("span", { text: "уже " + money(base) + " з " + money(M.limit) }),
+      h("span", { cls: rest < 0 ? "red" : "" }, rest >= 0 ? ["лишиться ", h("b", { text: money(rest) })] : "понад ліміт на " + money(-rest))));
+  };
+  var showAmt = function () {
+    var a = d.s.split(","), w = (a[0] || "0").replace(/\B(?=(\d{3})+(?!\d))/g, NB), on = strToKop(d.s) > 0;
+    amt.textContent = "";
+    add(amt, [w + (a.length > 1 ? "," + a[1] : ""), h("span", { cls: "u", text: NB + UAH })]);
+    amt.className = "amt" + (on ? "" : " z");
+    cats.className = "cats" + (on || edit ? "" : " off");
+    showLim();
+  };
+  add(box, amt);
+  add(box, limb);
+  var day = h("input", { cls: "inp d", type: "date", value: d.day, max: "2100-12-31", min: "2000-01-01", "aria-label": "Дата" });
+  day.addEventListener("change", function () { d.day = day.value; showLim(); });
+  var note = h("input", { cls: "inp", type: "text", value: d.note, placeholder: "Коментар", maxlength: "120", autocomplete: "off", "aria-label": "Коментар" });
+  note.addEventListener("input", function () { d.note = note.value; });
+  note.setAttribute("enterkeyhint", "done");
+  note.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); note.blur(); } });
+  add(box, h("div", { cls: "fld" }, day, note));
+
+  var save = function (cat) {
+    var kop = strToKop(d.s);
+    if (!(kop > 0)) { amt.className = "amt err"; toast("Спершу введи суму"); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.day)) { toast("Обери дату"); return; }
+    var ev = edit ? { t: "cashEdit", id: d.id } : { t: "cashAdd" };
+    ev.amt = kop; ev.cat = cat; ev.day = d.day; ev.note = d.note;
+    if (act(ev)) closeSheet();
+  };
+  var pad = h("div", { cls: "pad" });
+  var press = function (k) {
+    var s = d.s;
+    if (k === "<") s = s.slice(0, -1);
+    else if (k === ",") { if (s.indexOf(",") < 0) s = (s || "0") + ","; }
+    else {
+      var a = s.split(",");
+      if (a.length > 1) { if (a[1].length < 2) s += k; }
+      else if (s === "0") s = k;
+      else if (s.length < 6) s += k;
+    }
+    d.s = s; showAmt();
+  };
+  ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "<"].forEach(function (k) {
+    add(pad, btn("key" + (k === "<" || k === "," ? " f" : ""), k === "<" ? ic("back", 28) : k, function () { press(k); }, k === "<" ? "Стерти" : k));
+  });
+  add(box, pad);
+
+  add(box, h("div", { cls: "cl", text: edit ? "Категорія" : "Категорія — натисни, і запис збережеться" }));
+  var list = M.cashCats.slice();
+  if (edit && d.cat && list.indexOf(d.cat) < 0) list.push(d.cat);
+  var drawCats = function () {
+    cats.textContent = "";
+    list.forEach(function (name) {
+      add(cats, btn("cb" + (edit ? (d.cat === name ? " on" : "") : " go"), name, function () {
+        if (edit) { d.cat = name; drawCats(); } else save(name);
+      }));
+    });
+  };
+  drawCats();
+  add(box, cats);
+  showAmt();
+  if (edit) {
+    add(box, h("div", { cls: "stick" }, btn("cta", [ic("ok", 22), "Зберегти"], function () { save(d.cat); })));   // на низькому екрані кнопка лишається на видноті
+    add(box, btn("lnk red", d.del ? "Натисни ще раз, щоб видалити назавжди" : "Видалити запис", function () {
+      if (!d.del) { d.del = 1; drawSheet(true); return; }
+      if (act({ t: "cashDel", id: d.id })) closeSheet();
+    }));
+  }
+}
+
+function sheetImp(box, r) {
+  sheetHead(box, r.total ? "Імпорт завершено" : "У файлі немає операцій", false);
+  add(box, h("div", { cls: "stats" },
+    h("div", { cls: "st" }, h("b", { text: String(r.added) }), h("span", { text: "нових транзакцій" })),
+    h("div", { cls: "st" }, h("b", { text: String(r.dup) }), h("span", { text: "пропущено дублікатів" })),
+    h("div", { cls: "st" + (r.need ? " hot" : "") }, h("b", { text: String(r.need) }), h("span", { text: "потребують розмітки" }))));
+  var t = "";
+  if (r.first) t += "Період у файлі: " + dateUA(r.first) + " – " + dateUA(r.last);
+  if (r.sample) t += "\nПриклад операції: " + dateUA(r.sample.dt) + " · " + money(r.sample.amt, { kop: true, plus: true }) + " · " + r.sample.desc;
+  if (r.bad) t += "\nНе розпізнано рядків (не додано): " + r.bad;
+  if (t) add(box, h("div", { cls: "note", text: t.replace(/^\n/, "") }));
+  if (r.saveErr) {
+    add(box, h("div", { cls: "alert", text: r.saveErr }));
+    var again = btn(r.slow ? "cta" : "lnk", "Спробувати ще раз", function () { act({ t: "retrySave" }); });
+    var reload = btn(r.slow ? "lnk" : "cta", r.slow ? "Оновити застосунок" : "Оновити", function () { window.location.reload(); });
+    add(box, r.slow ? again : reload); add(box, r.slow ? reload : again);
+    return;
+  }
+  if (r.unsorted) add(box, h("div", { cls: "note", text: "Перевірку залишків пропущено: рядки у файлі йдуть не за часом." }));
+  if (r.gapCount) {
+    var g = "Залишок змінився не на суму операції (місць: " + r.gapCount + ") — схоже, у файлі бракує операцій:";
+    r.gaps.forEach(function (x) {
+      g += "\n• між " + dtShort(x.from) + " і " + dtShort(x.to) + ": " + money(x.amt, { kop: true, plus: true }) + (x.bad ? " (тут нерозпізнаний рядок)" : "");
+    });
+    if (r.gapCount > r.gaps.length) g += "\n• …";
+    g += r.gapsBad ? "\nЦі суми не додано — перевір нерозпізнані рядки." : "\nЇх немає у виписці, тому в суми вони не потрапили.";
+    add(box, h("div", { cls: "alert", text: g }));
+  }
+  var done = function () { closeSheet(); if (r.added) go("home"); };
+  if (r.need > 0) {            // є що розмічати — це головна кнопка, і вона одразу відкриває першу операцію
+    add(box, btn("cta", [ic("tag", 22), "Розмітити зараз"], function () {
+      closeSheet(); go("ops", "none");
+      var nx = nextUntagged();
+      if (nx) openSheet({ k: "cat", d: nx, q: true });
+    }));
+    add(box, btn("cta g", [ic("ok", 22), "Готово"], done));
+  } else add(box, btn("cta", [ic("ok", 22), "Готово"], done));
+  add(box, btn("lnk", "Структура файлу (без особистих даних)", function () { openSheet({ k: "struct", d: { text: r.struct, back: sheet } }); }));
+  if (r.batch) {
+    add(box, btn("lnk red", r.del ? "Натисни ще раз — усі операції цього імпорту зникнуть" : "Скасувати цей імпорт", function () {
+      if (!r.del) { r.del = 1; drawSheet(true); return; }
+      if (act({ t: "impUndo", batch: r.batch })) closeSheet();
+    }));
+  }
+}
+function sheetStruct(box, d) {
+  var back = function () { if (d.back) openSheet(d.back); else closeSheet(); };
+  add(box, h("div", { cls: "shh" }, h("div", { cls: "h1 el", text: "Структура файлу" }), btn("rb", ic("x"), back, "Закрити")));
+  add(box, h("div", { cls: "note", text: "Літери замінено на x, цифри на 0. Переглянь, що тут немає нічого особистого, і надішли розробнику." }));
+  add(box, h("pre", { text: d.text }));
+  add(box, btn("cta", "Скопіювати", function () { copyText(d.text, "Скопійовано — встав цей текст у чат"); }));
+  add(box, btn("lnk", "Назад", back));
+}
+function sheetMsg(box, m) {
+  sheetHead(box, m.title || "Повідомлення");
+  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: m.text || "" }));
+  if (m.struct) add(box, btn("cta g", "Показати структуру файлу", function () { openSheet({ k: "struct", d: { text: m.struct, back: null } }); }));
+  var again = function () { closeSheet(); actSoon({ t: "retrySave" }, 20); };
+  var reload = function () { window.location.reload(); };
+  if (m.retry && m.slow) { add(box, btn("cta", "Спробувати ще раз", again)); add(box, btn("lnk", "Оновити застосунок", reload)); }
+  else if (m.reload) { add(box, btn("cta", "Оновити", reload)); if (m.retry) add(box, btn("lnk", "Спробувати ще раз", again)); }
+  else add(box, btn("cta", "OK", closeSheet));
+}
+
+// ───────── Відновлення з копії: файл, текст, автокопії на телефоні ─────────
+function sheetData(box, d) {
+  sheetHead(box, "Відновити з копії");
+  add(box, h("div", { cls: "note", text: "Обери, звідки відновити дані. Перед заміною застосунок покаже, що лежить у копії, і спитає ще раз." }));
+  add(box, btn("cta", [ic("imp", 22), "Відновити з файлу копії"], pickBackup));
+  add(box, btn("lnk", "Відновити з тексту копії", function () { openSheet({ k: "paste", d: { text: "", back: sheet } }); }));
+  if (d.snaps.length || d.befores.length) {
+    add(box, h("h3", { text: "Автокопії на цьому iPhone" }));
+    add(box, h("div", { cls: "note", text: "Застосунок сам лишає стан на початок кожного з останніх днів, коли щось змінювалось, і стан перед кожним відновленням. Це страховка від помилки, а не заміна копії у «Файлах»." }));
+    var rows = h("div", null);
+    var one = function (key, title, c) {
+      add(rows, btn("row", [
+        h("div", { cls: "av" }, ic("clock", 21)),
+        h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: title }), h("div", { cls: "t2 el", text: "операцій: " + c.tx + " · готівка: " + c.cash })),
+        h("div", { cls: "rt dim" }, ic("right", 20))], function () { act({ t: "restoreSnap", key: key, label: title }); }));
+    };
+    d.befores.forEach(function (b) { one(b.key, dtShort(b.at) + " · до відновлення", b); });
+    d.snaps.forEach(function (s) { one(s.key, "На початок дня " + dateUA(s.day), s); });
+    add(box, rows);
+  }
+  if (d.unread) {
+    add(box, h("h3", { text: "Автокопії на цьому iPhone" }));
+    add(box, h("div", { cls: "note", text: "Зараз не вдалося прочитати список автокопій: сховище телефона не відповідає. Самі копії на місці." }));
+    add(box, btn("lnk", "Оновити застосунок", function () { window.location.reload(); }));
+  }
+}
+function sheetExport(box) {
+  sheetHead(box, "Зберегти копію");
+  add(box, h("div", { cls: "note", text: "Цей iPhone не дав одразу передати файл у «Файли». Запасний спосіб — зберегти копію текстом." }));
+  add(box, btn("cta", "Скопіювати текст копії", function () { copyText(backupText(), "Скопійовано — тепер встав у нову нотатку"); }));
+  add(box, h("div", { cls: "note", text: "1. Натисни «Скопіювати текст копії».\n2. Відкрий «Нотатки», створи нову нотатку і встав текст.\n3. Повернись сюди й натисни «Я зберіг копію».\n\nЩоб відновити: скопіюй текст із нотатки й обери «Відновити з тексту копії»." }));
+  if (!standalone) add(box, btn("cta g", "Завантажити файлом", downloadBackup));
+  add(box, btn("cta g", "Я зберіг копію", function () { if (act({ t: "exported", quiet: 1 })) closeSheet(); }));
+  add(box, btn("lnk", "Закрити", closeSheet));
+}
+function sheetRestore(box, r) {
+  sheetHead(box, "Відновити з копії?", false);
+  add(box, h("div", { cls: "kv" }, h("span", { text: "Копія" }), h("b", { cls: "el", text: r.label })));
+  add(box, h("div", { cls: "kv" }, h("span", { text: "У копії" }), h("b", { text: "операцій: " + r.inFile.tx + " · готівка: " + r.inFile.cash })));
+  add(box, h("div", { cls: "kv" }, h("span", { text: "Останній запис у копії" }), h("b", { text: r.inFile.last ? dateUA(r.inFile.last) : "немає" })));
+  add(box, h("div", { cls: "kv" }, h("span", { text: "Зараз у застосунку" }), h("b", { text: "операцій: " + r.now.tx + " · готівка: " + r.now.cash })));
+  if (r.lost) add(box, h("div", { cls: "alert", text: "У копії є нечитабельні записи (" + r.lost + ") — їх буде пропущено." }));
+  add(box, h("div", { cls: "alert", text: "Усі теперішні дані буде замінено даними з копії. Теперішній стан залишиться на телефоні серед автокопій — «До відновлення»." }));
+  add(box, btn("cta", r.sure ? "Натисни ще раз — дані буде замінено" : "Замінити дані копією", function () {
+    if (!r.sure) { r.sure = 1; drawSheet(true); return; }
+    if (act({ t: "restoreDo" })) { closeSheet(); go("home"); }
+  }));
+  add(box, btn("lnk", "Скасувати", function () { if (act({ t: "restoreCancel" })) closeSheet(); }));
+}
+function sheetPaste(box, d) {
+  var back = function () { if (d.back) openSheet(d.back); else closeSheet(); };
+  add(box, h("div", { cls: "shh" }, h("div", { cls: "h1 el", text: "Текст копії" }), btn("rb", ic("x"), back, "Закрити")));
+  add(box, h("div", { cls: "note", text: "Встав сюди текст копії, який раніше скопіював кнопкою «Скопіювати текст копії»." }));
+  var ta = h("textarea", { cls: "ta", placeholder: "Встав текст копії сюди", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Текст копії" });
+  ta.value = d.text;
+  ta.addEventListener("input", function () { d.text = ta.value; });
+  add(box, ta);
+  add(box, btn("cta", "Далі", function () {
+    if (!d.text.trim()) { toast("Спершу встав текст копії"); return; }
+    act({ t: "restorePeek", text: d.text, label: "текст копії" });
+  }));
+  add(box, btn("lnk", "Назад", back));
+}
+function installSteps() {
+  var st = function (n, t) { return h("div", { cls: "step2" }, h("div", { cls: "n", text: String(n) }), h("div", { cls: "tx", text: t })); };
+  return h("div", { cls: "steps" },
+    st(1, "Відкрий цю сторінку в Safari."),
+    st(2, "Натисни внизу екрана кнопку з квадратом і стрілкою вгору."),
+    st(3, "Прокрути список униз, обери «На Початковий екран» і натисни «Додати»."),
+    st(4, "Закрий Safari і відкривай «Гроші» з нової іконки. Перший раз — з інтернетом, далі він не потрібен."));
+}
+function sheetInstall(box) {
+  sheetHead(box, "Як додати іконку");
+  add(box, installSteps());
+  add(box, h("div", { cls: "note", text: "Дані застосунку з іконки і дані цієї вкладки — окремі. Усе веди в застосунку з іконки." }));
+  add(box, btn("cta", "Зрозуміло", closeSheet));
+}
+function sheetCorrupt(box, d) {
+  sheetHead(box, "Проблема з базою", false);
+  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: "Збережені дані пошкоджені й не читаються.\n\nМожу відкласти їх убік (нічого не видалю) і почати з порожньої бази. Якщо маєш резервну копію — потім віднови з неї." }));
+  if (d.raw) add(box, btn("cta g", "Скопіювати пошкоджені дані", function () { copyText(d.raw, "Скопійовано — збережи текст у нотатку"); }));
+  add(box, btn("cta", d.sure ? "Натисни ще раз, щоб почати з порожньої" : "Відкласти й почати з порожньої", function () {
+    if (!d.sure) { d.sure = 1; drawSheet(true); return; }
+    setAside().then(function () { closeSheet(); startApp({}); }, function () {
+      openSheet({ k: "fatal", d: { title: "Не вдалося", text: "Не вдалося відкласти дані. Нічого не змінено. Закрий застосунок і відкрий знову." } });
+    });
+  }));
+}
+function sheetFatal(box, d) {
+  sheetHead(box, d.title || "Застосунок не може працювати", false);
+  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: d.text || "" }));
+  add(box, btn("cta", "Спробувати ще раз", function () { window.location.reload(); }));
+}
+
+// ───────── Сторінка «додай на Початковий екран» (коли відкрито у браузері) ─────────
+function pageInstall() {
+  var app = $("app"); app.textContent = "";
+  var p = h("div", { cls: "page" },
+    h("div", { cls: "head", style: "gap:12px" }, h("div", { cls: "logo" }, UAH),
+      h("div", { cls: "hd" }, h("div", { cls: "h1", text: "Гроші" }), h("div", { cls: "hs", text: "залишився один крок" }))),
+    h("div", { cls: "card" },
+      h("div", { cls: "h1", text: "Додай «Гроші» на Початковий екран" }),
+      installSteps(),
+      h("div", { cls: "note", text: "Так застосунок відкривається з іконки, на весь екран і без інтернету, а дані надійно лежать на iPhone." })),
+    btn("lnk", "Продовжити у браузері (лише щоб подивитись)", function () {
+      try { window.sessionStorage.setItem("groshi-browser", "1"); } catch (e) { /* не критично */ }
+      inBrowser = true; boot();
+    }));
+  app.appendChild(p);
+}
+
+// ───────── Оновлення і робота без інтернету ─────────
+function setOffline(v) {
+  if (offline === v) return;
+  offline = v;
+  if (!M) return;
+  if (sheet) { stale = true; if (sheet.k === "data") drawSheet(true); return; }
+  try { draw(); } catch (e) { /* намалюється пізніше */ }
+}
+function watchWorker(w) {
+  if (!w) return;
+  w.addEventListener("statechange", function () {
+    if (w.state === "redundant" && !navigator.serviceWorker.controller) setOffline("no");   // файли застосунку не вдалося зберегти
+  });
+}
+function initSW() {
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(window.location.protocol)) { setOffline("no"); return; }
+  hadCtl = !!navigator.serviceWorker.controller;
+  if (hadCtl) setOffline("yes");
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    setOffline("yes");
+    if (!hadCtl) { hadCtl = true; return; }      // перше встановлення — це не оновлення
+    var last = 0;
+    try { last = +window.sessionStorage.getItem("groshi-upd") || 0; } catch (e) { last = 0; }
+    if (!touched && !sheet && !busy && !dirty && Date.now() - last > 15000) {
+      try { window.sessionStorage.setItem("groshi-upd", String(Date.now())); } catch (e) { /* не критично */ }
+      window.location.reload();                  // нова версія вже на телефоні, а користувач ще нічого не робив — показуємо її
+      return;
+    }
+    updReady = true;                             // інакше не заважаємо: пропонуємо оновитись смужкою вгорі
+    toast("Нову версію завантажено");
+    if (sheet) { stale = true; if (sheet.k === "data") drawSheet(true); } else if (M) draw();
+  });
+  registerSW().then(function () {
+    navigator.serviceWorker.ready.then(function () { if (navigator.serviceWorker.controller) setOffline("yes"); });
+    setTimeout(function () { if (!navigator.serviceWorker.controller) setOffline("no"); }, 20000);
+  }, function () { setOffline("no"); });
+}
+function swOK() { return "serviceWorker" in navigator && /^https?:$/.test(window.location.protocol); }
+function registerSW() {
+  return navigator.serviceWorker.register("sw.js").then(function (reg) {
+    if (reg !== swReg) reg.addEventListener("updatefound", function () { watchWorker(reg.installing); });
+    swReg = reg;
+    watchWorker(reg.installing);
+    return reg;
+  });
+}
+// файли застосунку ще не збережені на телефоні (перша спроба не вдалась) — пробуємо знову
+function retryInstall(say) {
+  if (say) toast("Завантажую файли застосунку…");
+  registerSW().then(function (reg) {
+    var w = reg.installing || reg.waiting;
+    if (w && say) w.addEventListener("statechange", function () {
+      if (w.state === "redundant") toast("Не вдалося завантажити — спробуй пізніше");
+      else if (w.state === "activated") toast("Готово: застосунок працює без інтернету");
+    });
+  }, function () { if (say) toast(navigator.onLine === false ? "Немає інтернету — перевір пізніше" : "Не вдалося завантажити — спробуй пізніше"); });
+}
+function checkUpdate() {
+  if (updReady) { window.location.reload(); return; }
+  if (!swOK()) { toast("Оновлення недоступні в цьому режимі"); return; }
+  if (!swReg || (!swReg.active && !swReg.installing && !swReg.waiting)) { retryInstall(true); return; }
+  toast("Перевіряю…");
+  swReg.update().then(function () {
+    if (updReady) return;
+    var w = swReg.installing || swReg.waiting;
+    if (!w) { toast("У тебе найновіша версія"); return; }
+    toast("Завантажую нову версію…");
+    w.addEventListener("statechange", function () {
+      if (w.state === "redundant" && !updReady) toast("Нову версію не вдалося завантажити — спробуй пізніше");
+    });
+  }, function () {
+    if (navigator.onLine === false) toast("Немає інтернету — перевір пізніше");
+    else if (!navigator.serviceWorker.controller) retryInstall(true);
+    else toast("Не вдалося перевірити — спробуй пізніше");
+  });
+}
+
+// ───────── Запуск ─────────
+function startApp(res) {
+  reclassify();
+  curMonth = nowDT().slice(0, 7);
+  ui.month = curMonth;
+  render(model(res && res.note ? { msg: res.note } : null));
+}
+function boot() {
+  store.init().then(function () { return openDB(); }).then(function (res) {
+    if (res.problem) {
+      if (res.problem.kind === "corrupt") openSheet({ k: "corrupt", d: res.problem });
+      else openSheet({ k: "fatal", d: res.problem });
+      return;
+    }
+    startApp(res);
+    // просимо телефон не чистити сховище застосунку самостійно (запит нічого нікуди не надсилає)
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(function () {}, function () {}); } catch (e) { /* не критично */ }
+  }).then(null, function (e) {
+    var why = "Сховище з даними зараз не відкрилось. Дані на місці, нічого не змінено.\n\nНатисни «Спробувати ще раз». Якщо не допоможе — закрий «Гроші» повністю (змахни застосунок угору) і відкрий знову.\n\nЯкщо відкриваєш у приватній вкладці браузера — відкрий «Гроші» з іконки на Початковому екрані.";
+    openSheet({ k: "fatal", d: { title: "Дані не відкрились", text: why } });
+  });
+}
+window.__groshi = { idle: function () { return !busy; } };   // лише для автоматичних перевірок: чи завершено попередню дію
+var bypass = false;
+try { bypass = window.sessionStorage.getItem("groshi-browser") === "1"; } catch (e) { bypass = false; }
+initSW();
+if (standalone) boot();
+else if (bypass) { inBrowser = true; boot(); }
+else pageInstall();
+
+// застосунок повернувся на екран: перевіряємо сховище, підтягуємо свіжі дані, помічаємо новий місяць
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState !== "visible") return;
+  if (offline === "no" && swOK() && !navigator.serviceWorker.controller) retryInstall(false);
+  if (!db || busy || sheet) return;
+  var nowM = nowDT().slice(0, 7), moved = false;
+  if (nowM !== curMonth) {                       // настав новий місяць, поки застосунок був згорнутий
+    if (ui.month === curMonth) { ui.month = nowM; moved = true; }
+    curMonth = nowM;
+  }
+  var n = Date.now();
+  busy = n;
+  syncFromStore().then(function (changed) {
+    if (busy === n) busy = 0;
+    if (changed || moved) render(model(null));
+  }, function () {
+    if (busy === n) busy = 0;
+    // iPhone обірвав з'єднання зі сховищем, поки застосунок був у фоні: лікується лише перезапуском сторінки
+    if (!dirty && !sheet) window.location.reload();
+    else if (moved) render(model(null));
+  });
+});
+})();
+</script>
+</body>
+</html>
