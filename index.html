@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Гроші</title>
-<meta name="groshi-build" content="0.6.0-a298e0fb47b1">
+<meta name="groshi-build" content="0.7.0-72ec32564856">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Гроші">
@@ -61,7 +61,7 @@ input{font:inherit;color:var(--tx)}
 .dim{color:var(--dim)}.green{color:var(--pos)}.red{color:var(--red)}.acc{color:var(--brand)}.amber{color:var(--warn);font-weight:600}
 .el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .two{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
-.m .u{font-weight:500;opacity:.7}[data-theme=light] .m .u{opacity:.92}.hero .m .u,[data-theme=light] .hero .m .u{opacity:.84}.m .k{font-size:.76em;font-weight:600;opacity:.8}
+.m .u{font-weight:500;opacity:.7}[data-theme=light] .m .u{opacity:.92}.hero .m .u,[data-theme=light] .hero .m .u{opacity:.84}.m .k{font-size:.76em;font-weight:600;opacity:.8}[data-theme=light] .m .k{opacity:.92}
 
 /* шапка екрана */
 .head{display:flex;align-items:center;gap:8px;margin:4px 4px 12px;min-height:56px}
@@ -225,8 +225,8 @@ padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margi
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
 .opt{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 9px;border-radius:20px;background:var(--tile);border:1.5px solid var(--line2);box-shadow:var(--btnsh);font-size:16px;font-weight:600;letter-spacing:-.012em;min-height:58px;min-width:0;overflow:hidden}
 .opt.on{border-color:var(--brand);background:linear-gradient(0deg,var(--bsoft),var(--bsoft)),var(--tile)}
-.opt.on:before{content:"";position:absolute;right:7px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--brand)}
-.opt.on:after{content:"";position:absolute;right:12.5px;top:9px;width:4px;height:8px;border:solid var(--onb);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opt.on .av:after{content:"";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--tile)}
+.opt.on .av:before{content:"";position:absolute;right:-.5px;top:-3.5px;width:4px;height:8px;border:solid var(--onb);border-width:0 2px 2px 0;transform:rotate(45deg);z-index:1}
 .opt .av{width:40px;height:40px;border-radius:14px}
 .opt small{display:block;font-size:12.5px;font-weight:400;color:var(--dim);letter-spacing:0}
 .amt{text-align:center;font-size:52px;font-weight:700;letter-spacing:-.03em;margin:2px 0 0;white-space:nowrap;line-height:1.15}
@@ -274,7 +274,7 @@ background:var(--tx);color:var(--bg);border-radius:20px;padding:6px 6px 6px 16px
 .step2 .n{width:34px;height:34px;border-radius:50%;background:var(--bsoft);box-shadow:0 0 0 1px var(--bline) inset;color:var(--brand);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .step2 .tx{flex:1;font-size:16px;line-height:1.4;padding-top:5px}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;line-height:1.35;color:var(--dim);padding:8px 2px}
-.kv b{color:var(--tx);font-weight:600;text-align:right;white-space:nowrap}.kv span{min-width:0}
+.kv b{flex:none;max-width:80%;color:var(--tx);font-weight:600;text-align:right}.kv span{min-width:0}
 .kv b.w{white-space:normal;max-width:46%}
 .list .kv{padding-left:16px;padding-right:16px}
 .sh h3{font-size:17px;font-weight:700;letter-spacing:-.015em;margin:22px 2px 6px}
@@ -300,25 +300,64 @@ background:var(--tx);color:var(--bg);border-radius:20px;padding:6px 6px 6px 16px
 .wh .t{min-width:0}
 .wh .t b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
 .wh .t span{display:block;font-size:13px;color:var(--dim);margin-top:1px}
-.wh .all{flex:none;display:flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 15px;border-radius:22px;background:var(--card);border:1px solid var(--wline);color:var(--warn);font-size:14px;font-weight:700;white-space:nowrap}
+.wh .all{flex:none;align-self:flex-start;display:flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 15px;border-radius:22px;background:var(--card);border:1px solid var(--wline);color:var(--warn);font-size:14px;font-weight:700;white-space:nowrap}
 .gb{height:5px;border-radius:3px;background:var(--tile2);margin-top:8px;overflow:hidden}
 .gb i{display:block;height:100%;border-radius:3px;background:var(--cm)}
 .rules .row .t2 b{color:var(--tx);font-weight:600}
 .more{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));height:46px;margin:-46px -16px 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(2px + env(safe-area-inset-bottom));color:var(--dim);
 background:linear-gradient(to bottom,transparent,var(--card) 70%);pointer-events:none;opacity:0;transition:opacity .15s ease;z-index:2}
 .more.on{opacity:1}
+/* 0.7.0: щоб легше згадати переказ («Коли це було»), групи витрат чипами, нижній ряд черги */
+.tip2{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--bsoft);font-size:14px;line-height:1.35;margin:0 0 12px;overflow-wrap:anywhere}
+.tip2 .ic{color:var(--brand)}
+.lab{font-size:13.5px;font-weight:600;color:var(--dim);margin:0 2px 7px}
+.lab.g{margin-top:16px}
+.labr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 7px}
+.labr .lab{margin:0}
+.labr button{flex:none;display:flex;align-items:center;gap:2px;min-height:44px;margin:-13px -6px -13px 0;padding:0 6px;color:var(--brand);font-size:13.5px;font-weight:600}
+.whn{border-radius:18px;background:var(--tile);border:1px solid var(--line);padding:1px 12px;margin:0 0 14px}
+.wo{padding:7px 0}
+.wo + .wo{border-top:1px solid var(--line)}
+.wo .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px}
+.wo .l b{flex:none;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.wo .l b.green{color:var(--pos)}
+.wo .n{font-size:12.5px;line-height:1.35;color:var(--dim);margin-top:1px;overflow-wrap:anywhere}
+.gcs{display:flex;flex-wrap:wrap;gap:8px}
+.gcs:after{content:"";flex:20 1 0}
+.gc{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;max-width:100%;min-height:44px;padding:5px 12px 5px 10px;border-radius:15px;background:var(--tile);border:1px solid var(--line2);font-size:14.5px;font-weight:600;letter-spacing:-.005em;line-height:1.15;overflow-wrap:anywhere}
+.gc .ic{color:var(--c,var(--dim))}
+.gc.on{border-color:var(--brand);background:linear-gradient(0deg,var(--bsoft),var(--bsoft)),var(--tile);box-shadow:0 0 0 .5px var(--brand) inset}
+.gc.x{flex-grow:0;background:none;border-style:dashed;border-color:var(--bline);color:var(--brand);padding-left:12px}
+.gc.x .ic{color:var(--brand)}
+.gc.ro{flex:0 1 auto;min-height:36px;font-weight:500;font-size:14px;border-color:var(--line)}
+.gcs .fld{flex:1 1 100%;width:100%;min-width:0;margin:2px 0 0}
+.fld .cb{flex:none;min-width:0;min-height:48px;border-radius:24px;padding:0 18px}
+.qf{position:sticky;bottom:0;margin:18px -16px 0;padding:10px 16px 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 60px 0 var(--card);z-index:2}
+.qf:before{content:"";position:absolute;left:0;right:0;top:-19px;height:18px;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none}
+.qbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.qb{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:5px 8px;border-radius:17px;background:var(--tile);border:1.5px solid var(--line2);box-shadow:var(--btnsh);font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center}
+.qb .ic{color:var(--dim)}
+.qf .lnk{padding:11px 8px 3px;min-height:44px}
+.lnk.sm{font-size:14.5px}
+.lnk.warm{color:var(--warn)}
+.t2.sm{font-size:12.5px;line-height:16px;margin-top:4px}
+.row.fold{min-height:48px;justify-content:center;gap:4px;color:var(--brand);font-size:15px;font-weight:600;padding-top:4px;padding-bottom:4px}
+.row.own{min-height:56px}
 .boot{padding:120px 28px;text-align:center;color:var(--tx);font-size:19px;font-weight:600;line-height:1.5}
 #err{display:none;position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;z-index:30;background:#7a1d16;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.4;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
 #err button{display:block;margin:10px 0 0 auto;padding:12px 16px;min-height:44px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600}
-@media (max-height:700px){.key{width:56px;height:56px;font-size:24px}.pad{gap:8px 0}.amt{font-size:44px}}
+@media (max-height:700px){.key{width:48px;height:48px;font-size:22px}.pad{gap:5px 0;margin-top:8px}.amt{font-size:44px}}
 @media (max-height:600px){.opt{min-height:50px}.opt .av{width:34px;height:34px;border-radius:12px}.sh .meta{margin-bottom:8px}.sh .hint,.sh .now{margin-bottom:8px}.exs{margin-bottom:10px}.key{width:46px;height:46px;font-size:21px}.pad{gap:4px 0;margin-top:8px}.amt{font-size:34px}.cl{margin:7px 2px 6px}
-.sh .lnk{padding:11px 8px;min-height:44px}.shh{margin-bottom:4px}.grab{margin-bottom:8px}.seg button{min-height:44px}}
-.stick{position:sticky;bottom:0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--card) 12px);z-index:1}.stick .cta{margin-top:0}
+.sh .lnk{padding:11px 8px;min-height:44px}.shh{margin-bottom:4px}.grab{margin-bottom:8px}.seg button{min-height:44px}
+.tip2{margin-bottom:8px;padding:7px 10px}.whn{margin-bottom:10px}.wo{padding:6px 0}.qb{min-height:44px}.qf{padding-top:8px;margin-top:14px}.qf .lnk{padding:10px 8px 2px}.lab.g{margin-top:12px}}
+.stick{position:sticky;bottom:0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--card) 12px);box-shadow:0 34px 0 var(--card);z-index:1}.stick .cta{margin-top:0}.stick ~ .lnk{position:relative;z-index:2}
 @media (max-width:389px){.opt{padding:8px 8px;gap:8px;font-size:15px;letter-spacing:-.1px}.opt .av{width:34px;height:34px;border-radius:12px}.tchip{font-size:14.5px;padding:6px 10px;gap:6px}}
-@media (max-width:359px){.ttl{font-size:25px}.h1{font-size:21px}.key{width:50px;height:50px;font-size:22px}.pad{gap:6px 0}.amt{font-size:40px}.big.flat{font-size:38px}.cb{min-height:46px;min-width:0;flex:1 1 30%;padding:0 4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:359px){.row .t2.el{white-space:normal}.ttl{font-size:25px}.h1{font-size:21px}.key{width:50px;height:50px;font-size:22px}.pad{gap:6px 0}.amt{font-size:40px}.big.flat{font-size:38px}.cb{min-height:46px;min-width:0;flex:1 1 30%;padding:0 4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wh .t b{font-size:16.5px}.wh .t span{font-size:12.5px}.wh{padding-left:14px;padding-right:10px}.wh .all{padding:0 6px 0 12px;font-size:13.5px}
 .ioc{gap:8px;padding-left:10px}.ioc .av{width:28px;height:28px}.ioc b{font-size:15.5px}.lbl{font-size:13.5px}.hero{padding-left:14px;padding-right:14px}
 .opt{padding:8px 6px;gap:6px;font-size:13.5px;letter-spacing:-.2px}.opt .av{width:28px;height:28px;border-radius:10px}.nb{font-size:10.5px}.navin{grid-template-columns:1fr 1fr 70px 1fr 1fr}.inp.d{width:158px;padding:0 10px}.step button,.step{height:44px}.step button{width:44px}.head{gap:6px}.rb{width:44px;height:44px}
-.row{gap:10px;padding-left:12px;padding-right:12px}.row + .row:before{left:66px}.sec{font-size:17.5px}.t1,.a1{font-size:15.5px}.wh .t b{font-size:16.5px}.seg.th button{padding:6px 9px;font-size:13.5px}}
+.row{gap:10px;padding-left:12px;padding-right:12px}.row + .row:before{left:66px}.sec{font-size:17.5px}.t1,.a1{font-size:15.5px}.wh .t b{font-size:16.5px}.seg.th button{padding:6px 9px;font-size:13.5px}.row.theme .av{display:none}.row.theme{padding-left:16px}
+.gc{font-size:14px;padding:5px 10px 5px 8px;gap:5px}.gc.x{padding-left:10px}.qb{font-size:14.5px;gap:5px}.wo .l{font-size:14px}.gcs{gap:7px}}
 @media (prefers-reduced-motion:reduce){.sh.new,.shade.new,#snack.on{animation:none}button{transition:none}}
 </style>
 </head>
@@ -355,7 +394,7 @@ window.addEventListener("unhandledrejection", function (e) { showErr("promise: "
 // Дані лежать лише на телефоні (сховище цього застосунку). Сторінка нікуди нічого не надсилає:
 // у коді немає жодного мережевого запиту, а правило безпеки в заголовку сторінки їх ще й забороняє.
 
-const VERSION = "0.6.0 · етап 2";
+const VERSION = "0.7.0 · етап 2";
 const DB_MARK = "groshi";
 
 const CATS = [
@@ -477,6 +516,7 @@ function fixDB(d) {
   if (!d.settings || typeof d.settings !== "object") d.settings = z.settings;
   if (!(d.settings.cashLimit > 0)) d.settings.cashLimit = z.settings.cashLimit;
   if (d.settings.theme !== "light") d.settings.theme = "dark";   // вигляд: темний (звичайний) або світлий
+  d.settings.subs = Array.isArray(d.settings.subs) ? d.settings.subs.map(cleanSub).filter((n, i, a) => n && a.indexOf(n) === i).slice(0, 40) : [];
   if (!Array.isArray(d.settings.cashCats)) d.settings.cashCats = [];
   d.settings.cashCats = d.settings.cashCats.filter((c) => typeof c === "string" && c.trim() !== "");
   if (!d.settings.cashCats.length) d.settings.cashCats = z.settings.cashCats;
@@ -485,13 +525,26 @@ function fixDB(d) {
   const okDT = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(v);
   const okNum = (v) => typeof v === "number" && isFinite(v);
   const n0 = d.tx.length + d.cash.length;
-  d.tx = d.tx.filter((x) => x && typeof x === "object" && okDT(x.dt) && okNum(x.amt) && typeof x.id === "string");
+  const realDT = (v) => okDT(v) && +v.slice(5, 7) >= 1 && +v.slice(5, 7) <= 12 && +v.slice(8, 10) >= 1 && +v.slice(8, 10) <= 31 && +v.slice(11, 13) <= 23;
+  const seenId = {};
+  d.tx = d.tx.filter((x) => {
+    if (!(x && typeof x === "object" && realDT(x.dt) && okNum(x.amt) && typeof x.id === "string") || seenId[x.id]) return false;
+    seenId[x.id] = true;
+    return true;
+  });
+  d.tx.forEach((x) => {
+    x.amt = Math.round(x.amt);
+    const m = parseInt(x.mcc, 10);
+    if (m > 0) x.mcc = m; else delete x.mcc;
+  });
+  d.tx.sort((a, b) => (a.dt < b.dt ? 1 : a.dt > b.dt ? -1 : 0));
   d.cash = d.cash.filter((c) => c && typeof c === "object" && okDT(c.dt) && okNum(c.amt));
   dropped = n0 - d.tx.length - d.cash.length;
   d.tx.forEach((x) => {
     if (typeof x.desc !== "string") x.desc = "";
     if (typeof x.cat !== "string" || (x.cat && !CATS.some((c) => c.id === x.cat))) x.cat = "";   // невідома категорія → вирішиться заново
     x.src = x.src === "manual" && x.cat ? "manual" : "auto";
+    if (x.src === "manual" && x.cat === "spend" && cleanSub(x.sub)) x.sub = cleanSub(x.sub); else delete x.sub;
   });
   d.cash.forEach((c) => {
     if (typeof c.cat !== "string" || !c.cat) c.cat = "Інше";
@@ -511,6 +564,8 @@ function fixDB(d) {
     if (!r || typeof r !== "object" || typeof r.k !== "string" || !/^[a-z]:./.test(r.k) || !CATS.some((c) => c.id === r.cat) || seenRule[r.k]) return false;
     seenRule[r.k] = true;
     if (typeof r.name !== "string" || !r.name) r.name = r.k.slice(2);
+    r.sub = r.cat === "spend" ? cleanSub(r.sub) : "";
+    if (!r.sub) delete r.sub;
     return true;
   });
   d.imports = d.imports.filter((i) => i && typeof i === "object" && okDT(i.at));
@@ -619,12 +674,13 @@ function mapHeader(cells) {
 // own (інша своя картка), atm, bank (кешбек, відсотки), person (переказ людині), gen (загальний опис без імені:
 // за ним можуть бути різні люди, тому рішення — для кожної операції окремо), shop (покупка).
 const OWN_CARDS = [
-  [/доларов/, "fx", "Доларова картка"], [/євров/, "fx", "Єврова картка"], [/валютн/, "fx", "Валютна картка"],
-  [/чорн|black/, "own", "Чорна картка"], [/біл|white/, "own", "Біла картка"], [/залізн|iron/, "own", "Залізна картка"],
-  [/платинов|platinum/, "own", "Платинова картка"], [/кредитн/, "own", "Кредитна картка"], [/дитяч/, "own", "Дитяча картка"],
-  [/гривнев/, "own", "Гривнева картка"], [/(^|\s)(сво|власн)/, "own", "Своя картка"],
-];
-const GENERIC = /^(переказ( коштів)?|поповнення( картки| рахунку)?|переказ (на|з) (картк\S*|рахун\S*)|(з|зі|із|на) (картк[иу]|рахун\S*)|від)$/;
+  ["доларов", "fx", "Доларова картка"], ["євров", "fx", "Єврова картка"], ["валютн", "fx", "Валютна картка"],
+  ["чорн|black", "own", "Чорна картка"], ["біл|white", "own", "Біла картка"], ["залізн|iron", "own", "Залізна картка"],
+  ["платинов|platinum", "own", "Платинова картка"], ["кредитн", "own", "Кредитна картка"],
+  ["гривнев", "own", "Гривнева картка"], ["сво|власн", "own", "Своя картка"],
+].map((c) => [new RegExp("^(з|зі|із|на)\\s+(" + c[0] + ")\\S*\\s+(картк\\S*|рахун\\S*)$"), c[1], c[2]]);
+// Описи без імені: за ними можуть бути різні люди, тому рішення — для кожної операції окремо
+const GENERIC = /^(від|((переказ|поповнення|зарахування|оплата|платіж)(\s+(на|з|із|за|від|коштів|переказу|картк\S*|рахун\S*|реквізит\S*|іншого|іншому|банку|банк|клієнта|клієнту|visa|mastercard))*)|((з|зі|із|на)\s+(картк[иу]|рахун\S*)))$/;
 function party(x) {
   const d = x.desc;
   const low = d.toLowerCase();
@@ -637,14 +693,12 @@ function party(x) {
   if (transfer) {
     // банка — лише коли опис саме про банку: «Поповнення «Назва»», «…зняття банки «Назва»», «З банки «Назва»»
     const jar = /«([^»]+)»/.exec(d);
-    if (jar && clean(jar[1]) && (/^поповнення\s*«/.test(low) || /зняття\s+банки\s*«/.test(low) || /^((на|з|із)\s+)?банк[аиу]\s*«/.test(low))) {
+    if (jar && clean(jar[1]) && (/^поповнення(\s+банки)?\s*«/.test(low) || /зняття(\s+з)?\s+банки\s*«/.test(low) || /^((часткове|повне)\s+)?зняття\s*«/.test(low) || /^((на|з|із)\s+)?банк[аиу]\s*«/.test(low))) {
       return { k: "j:" + clean(jar[1]).toLowerCase(), name: "Банка «" + clean(jar[1]) + "»", kind: "jar" };
     }
-    if (/рахун\S*\s+фоп([^а-яіїєґ]|$)/.test(low)) return { k: "o:fop", name: "Мій ФОП", kind: "fop" };
-    if (/^(з|зі|із|на)\s/.test(low) && /картк[иу]|рахун/.test(low) && low.split(" ").length <= 5) {
-      for (let i = 0; i < OWN_CARDS.length; i++) {
-        if (OWN_CARDS[i][0].test(low)) return { k: OWN_CARDS[i][1] === "fx" ? "o:fx" : "o:" + OWN_CARDS[i][2].toLowerCase(), name: OWN_CARDS[i][2], kind: OWN_CARDS[i][1] };
-      }
+    if (/рахун\S*\s+фоп$/.test(low)) return { k: "o:fop", name: "Мій ФОП", kind: "fop" };
+    for (let i = 0; i < OWN_CARDS.length; i++) {
+      if (OWN_CARDS[i][0].test(low)) return { k: OWN_CARDS[i][1] === "fx" ? "o:fx" : "o:" + OWN_CARDS[i][2].toLowerCase(), name: OWN_CARDS[i][2], kind: OWN_CARDS[i][1] };
     }
     if (/кешбек|відсотк/.test(low)) return { k: "b:" + low, name: d, kind: "bank" };
     const name = clean(d.replace(/^від\s*:\s*/i, ""));
@@ -665,23 +719,58 @@ function jarCat(key) {
 }
 
 // Групи витрат за кодом продавця (MCC). Порядок = порядок показу.
-const SUBS = ["Продукти", "Кафе", "Транспорт", "Підписки", "Здоров'я", "Одяг", "Розваги", "Перекази", "Інше"];
+const SUBS = ["Продукти", "Кафе", "Таксі", "Транспорт", "Авто і пальне", "Підписки", "Зв'язок", "Здоров'я", "Краса", "Одяг",
+  "Дім", "Техніка", "Розваги", "Подорожі", "Спорт", "Навчання", "Діти", "Тварини", "Подарунки", "Донати", "Послуги",
+  "Борги", "Перекази", "Не пам'ятаю", "Інше"];
+const SUB_UNKNOWN = "Не пам'ятаю";
 const SUB_MCC = {
-  "Продукти": [5411, 5412, 5422, 5441, 5451, 5462, 5499, 5921, 5300, 5331, 5399],
+  "Продукти": [5411, 5412, 5422, 5441, 5451, 5462, 5499, 5921, 5300, 5331],
   "Кафе": [5811, 5812, 5813, 5814],
-  "Транспорт": [4011, 4111, 4112, 4121, 4131, 4411, 4511, 4582, 4784, 4789, 5013, 5511, 5521, 5531, 5532, 5533, 5541, 5542, 5983, 7512, 7523, 7531, 7534, 7535, 7538, 7542, 7549],
-  "Підписки": [4812, 4814, 4816, 4899, 5734, 5815, 5817, 5818, 5968, 7372, 7399],
-  "Здоров'я": [5122, 5912, 5975, 5976, 5977, 7230, 7297, 7298, 8011, 8021, 8031, 8041, 8042, 8043, 8049, 8050, 8062, 8071, 8099],
-  "Одяг": [5137, 5139, 5311, 5611, 5621, 5631, 5641, 5651, 5655, 5661, 5681, 5691, 5697, 5698, 5699, 5931, 5941, 5948, 5949],
-  "Розваги": [4722, 5733, 5735, 5816, 5942, 5945, 5946, 7011, 7832, 7841, 7922, 7929, 7932, 7933, 7941, 7991, 7992, 7993, 7994, 7996, 7997, 7998, 7999],
+  "Таксі": [4121],
+  "Транспорт": [4011, 4111, 4131, 4784, 4789],
+  "Авто і пальне": [5013, 5511, 5521, 5531, 5532, 5533, 5541, 5542, 5983, 7523, 7531, 7534, 7535, 7538, 7542, 7549],
+  "Підписки": [4899, 5734, 5815, 5817, 5818, 5968, 7372],
+  "Зв'язок": [4812, 4814, 4816],
+  "Здоров'я": [5122, 5912, 5975, 5976, 8011, 8021, 8031, 8041, 8042, 8043, 8049, 8050, 8062, 8071, 8099],
+  "Краса": [5977, 7230, 7297, 7298],
+  "Одяг": [5137, 5139, 5311, 5611, 5621, 5631, 5651, 5661, 5681, 5691, 5697, 5698, 5699, 5931, 5948, 5949],
+  "Дім": [5039, 5072, 5200, 5211, 5231, 5251, 5261, 5399, 5712, 5713, 5714, 5718, 5719, 7210, 7211, 7216, 7217, 7349],
+  "Техніка": [5045, 5722, 5732, 5946],
+  "Розваги": [5733, 5735, 5816, 5942, 7832, 7841, 7922, 7929, 7932, 7933, 7991, 7992, 7993, 7994, 7996, 7998, 7999],
+  "Подорожі": [4112, 4411, 4511, 4582, 4722, 7011, 7512],
+  "Спорт": [5655, 5940, 5941, 7941, 7997],
+  "Навчання": [5192, 5943, 8211, 8220, 8241, 8244, 8249, 8299],
+  "Діти": [5641, 5945, 8351],
+  "Тварини": [742, 5995],
+  "Подарунки": [5094, 5193, 5944, 5947, 5992],
+  "Донати": [8398, 8641, 8661],
+  "Послуги": [4214, 4215, 7221, 7251, 7299, 7399, 7699, 8111, 8999, 9222, 9311, 9399],
 };
 const SUB_OF = {};
 SUBS.forEach((n) => { (SUB_MCC[n] || []).forEach((m) => { SUB_OF[m] = n; }); });
 // Група для операції у «Витратах»: покупка — за кодом продавця; переказ, який ти відніс у «Витрати» — «Перекази»
-function subName(x) { return party(x).kind === "shop" ? subOf(x) : "Перекази"; }
+// Сильніше за це: група, яку ти обрав для цієї операції (x.sub) або для всіх операцій отримувача (правило).
+let ruleSub = {};
+function subName(x) {
+  if (x.src === "manual" && x.sub) return x.sub;
+  const p = party(x);
+  if (x.src !== "manual" && ruleSub[p.k]) return ruleSub[p.k];
+  return p.kind === "shop" ? subOf(x) : "Перекази";
+}
+function cleanSub(v) { return typeof v === "string" ? clean(v).slice(0, 24) : ""; }
+// Усі групи для вибору: вбудовані + твої власні; «Інше» завжди наприкінці.
+function allSubs() {
+  const own = (db.settings.subs || []).filter((n) => SUBS.indexOf(n) < 0);
+  return SUBS.slice(0, -1).concat(own, ["Інше"]);
+}
+// Нову назву групи запам'ятовуємо як твою власну
+function keepSub(name) {
+  if (!name || SUBS.indexOf(name) >= 0) return;
+  if (!Array.isArray(db.settings.subs)) db.settings.subs = [];
+  if (db.settings.subs.indexOf(name) < 0) db.settings.subs.push(name);
+}
 function subOf(x) {
-  if (x.mcc >= 3000 && x.mcc <= 3350) return "Транспорт";   // авіакомпанії та прокат авто
-  if (x.mcc >= 3351 && x.mcc <= 3999) return "Розваги";     // готелі
+  if (x.mcc >= 3000 && x.mcc <= 3999) return "Подорожі";    // авіакомпанії, прокат авто, готелі
   return SUB_OF[x.mcc] || "Інше";
 }
 
@@ -690,7 +779,12 @@ let ruleOf = {}; // ключ → категорія; перебудовуєть�
 // поповнення банки-конверта не рахуємо — інакше ті самі гроші потрапили б у напрямок двічі.
 const ENVELOPE = ["rent", "util", "food"];
 let direct = {};
-const CAT_ACC = { rent: "оренду", util: "комунальні", food: "їжу", spend: "витрати" };
+const CAT_ACC = { rent: "оренду", util: "комунальні", food: "їжу" };
+// чи є сама оплата цього напрямку в місяці операції або в наступному (гроші відкладають до оплати)
+function paidDirect(c, dt) {
+  const mo = dt.slice(0, 7);
+  return !!(direct[c] && (direct[c][mo] || direct[c][shiftMonth(mo, 1)]));
+}
 
 // Напрямок, у який іде банка (твоє правило або за назвою)
 function jarDir(p) { return ruleOf[p.k] || jarCat(p.k); }
@@ -703,14 +797,16 @@ function autoCat(x) {
   if (p.kind === "jar") {
     const c = jarDir(p);
     if (c === "ignore") return { cat: "ignore", why: "ти вирішив не рахувати цю банку" };
-    if (c === "save" || c === "car" || c === "income") {
-      // накопичення: поповнення додає, зняття зменшує назбиране
+    if (c === "save" || c === "car" || c === "income" || c === "spend") {
+      // накопичення: поповнення додає, зняття зменшує назбиране. Банка у «Витратах» — так само:
+      // те, що ти потім купив за зняті гроші, порахується як покупка, тож зняття має зменшити «Витрати».
+      if (c === "spend") return { cat: c, why: x.amt < 0 ? "гроші відкладено в банку на витрати" : "знято з банки: покупки за ці гроші рахуються окремо" };
       return { cat: c, why: x.amt < 0 ? "гроші відкладено в банку" : "знято з банки: накопичене зменшилось" };
     }
     // банка-«конверт» (оренда, комунальні, їжа): рахуємо один раз
     const what = CAT_ACC[c] || "це";
     if (x.amt > 0) return { cat: "ignore", why: "ти забрав гроші з банки, щоб заплатити: " + what + " вже пораховано" };
-    if (direct[c]) return { cat: "ignore", why: "гроші відкладено в банку; " + what + " рахую за самою оплатою, щоб не подвоїти" };
+    if (!mine && paidDirect(c, x.dt)) return { cat: "ignore", why: "гроші відкладено в банку; " + what + " рахую за самою оплатою, щоб не подвоїти" };
     return { cat: c, why: "гроші відкладено в банку на " + what };
   }
   if (mine) return { cat: mine, why: "ти так вирішив для всіх операцій: " + p.name };
@@ -727,18 +823,26 @@ function autoCat(x) {
   return { cat: "spend", why: x.amt > 0 ? "повернення за покупку" : "покупка карткою" };
 }
 
+// Скільки поповнень банок-«конвертів» зараз пораховано (щоб помітити й пояснити, коли їх перестали рахувати)
+function envJars() {
+  const n = {};
+  db.tx.forEach((x) => { if (ENVELOPE.indexOf(x.cat) >= 0 && x.src === "auto" && party(x).kind === "jar") n[x.cat] = (n[x.cat] || 0) + 1; });
+  return n;
+}
+
 // Автокатегорії перераховуються під час кожного запуску і після кожної зміни правил
 // (те, що ти розмітив вручну для однієї операції, не чіпаємо).
 function reclassify() {
   ruleOf = {};
-  db.rules.forEach((r) => { ruleOf[r.k] = r.cat; });
+  ruleSub = {};
+  db.rules.forEach((r) => { ruleOf[r.k] = r.cat; if (r.cat === "spend" && r.sub) ruleSub[r.k] = r.sub; });
   direct = {};
   db.tx.forEach((x) => { if (x.src === "auto") x.cat = autoCat(x).cat; });
   // чи є сама оплата (не банка) в напрямках-«конвертах»
   const d2 = {};
   let any = false;
   db.tx.forEach((x) => {
-    if (ENVELOPE.indexOf(x.cat) >= 0 && x.amt < 0 && !d2[x.cat] && party(x).kind !== "jar") { d2[x.cat] = true; any = true; }
+    if (ENVELOPE.indexOf(x.cat) >= 0 && x.amt < 0 && party(x).kind !== "jar") { (d2[x.cat] || (d2[x.cat] = {}))[x.dt.slice(0, 7)] = true; any = true; }
   });
   if (any) {
     direct = d2;
@@ -986,31 +1090,68 @@ function totals(month) {
   db.cash.forEach((c) => { if (c.dt.slice(0, 7) === month) t.cash += c.amt; });
   t.flat = t.rent + t.util;
   t.left = t.income - t.flat - t.car - t.food - t.spend - t.save - t.cash;
-  SUBS.forEach((n) => { if (sub[n]) t.subs.push({ name: n, sum: sub[n] }); });   // групи «Витрат» за місяць
+  Object.keys(sub).forEach((n) => { if (sub[n]) t.subs.push({ name: n, sum: sub[n] }); });   // групи «Витрат» за місяць
   t.subs.sort((a, b) => b.sum - a.sum);
   return t;
 }
 
 // Отримувачі, для яких ще немає рішення (за всі місяці), найбільші суми зверху.
+// Щоб легше згадати, хто це: останні операції (ops), що ще було того ж дня (near), і підказка про закономірність (hint).
 function pendingParties() {
   const map = {};
+  const byDay = {};
+  db.tx.forEach((x) => { const d = x.dt.slice(0, 10); (byDay[d] || (byDay[d] = [])).push(x); });
   db.tx.forEach((x) => {
     if (x.cat) return;
     const p = party(x);
-    const g = map[p.k] || (map[p.k] = { k: p.k, name: p.name, kind: p.kind, n: 0, out: 0, inc: 0, last: "", ids: [] });
+    const g = map[p.k] || (map[p.k] = { k: p.k, name: p.name, kind: p.kind, n: 0, out: 0, inc: 0, nOut: 0, nIn: 0, last: "", first: "", ids: [], ops: [], all: [] });
     g.n++;
-    if (x.amt < 0) g.out -= x.amt; else g.inc += x.amt;
+    if (x.amt < 0) { g.out -= x.amt; g.nOut++; } else { g.inc += x.amt; g.nIn++; }
     if (x.dt > g.last) g.last = x.dt;
+    if (!g.first || x.dt < g.first) g.first = x.dt;
     if (g.ids.length < 3) g.ids.push(x.id);
+    g.all.push(x);
   });
-  return Object.keys(map).map((k) => map[k]).sort((a, b) => (b.out + b.inc) - (a.out + a.inc) || (a.k < b.k ? -1 : 1));
+  return Object.keys(map).map((k) => {
+    const g = map[k];
+    // db.tx іде від нових до старих — отже й тут найновіші перші
+    g.ops = g.all.slice(0, 8).map((x) => {
+      const near = (byDay[x.dt.slice(0, 10)] || []).filter((y) => y !== x && y.cat && y.cat !== "ignore" && party(y).kind === "shop")
+        .sort((p, q) => Math.abs(q.amt) - Math.abs(p.amt)).slice(0, 2).map((y) => ({ desc: y.desc.slice(0, 40), amt: y.amt }));
+      return { id: x.id, dt: x.dt, amt: x.amt, near: near };
+    });
+    g.hint = partyHint(g);
+    delete g.all;
+    return g;
+  }).sort((a, b) => (b.out + b.inc) - (a.out + a.inc) || (a.k < b.k ? -1 : 1));
+}
+
+// Коротка підказка про закономірність у переказах одній людині (лише факти, без здогадок про категорію)
+function partyHint(g) {
+  const outs = g.all.filter((x) => x.amt < 0);
+  const months = {};
+  outs.forEach((x) => { months[x.dt.slice(0, 7)] = (months[x.dt.slice(0, 7)] || 0) + 1; });
+  const nm = Object.keys(months).length;
+  if (g.kind === "gen") return "За таким описом можуть бути різні люди.";
+  if (g.nIn && g.nOut) return "Гроші ходять в обидва боки — так буває зі спільними витратами або боргом.";
+  if (outs.length >= 3 && nm >= 3) {
+    const v = outs.map((x) => -x.amt).sort((p, q) => p - q);
+    const med = v[Math.floor(v.length / 2)];
+    if (v.every((a) => Math.abs(a - med) <= med * 0.1) && outs.length <= nm + 1) return "Щомісяця приблизно однакова сума — схоже на регулярний платіж.";
+    return "Перекази в " + nm + " різних місяцях.";
+  }
+  const top = Object.keys(months).reduce((m, k) => Math.max(m, months[k]), 0);
+  if (top >= 4) return "Часті перекази: до " + top + " на місяць.";
+  if (g.n === 1) return g.nIn ? "Одне надходження." : "Один переказ.";
+  if (!g.nOut) return "Лише надходження від цієї людини.";
+  return "";
 }
 
 // Твої правила з кількістю операцій, до яких кожне застосовано.
 function rulesList() {
   const n = {};
   db.tx.forEach((x) => { if (x.src === "auto") { const k = party(x).k; n[k] = (n[k] || 0) + 1; } });
-  return db.rules.map((r) => ({ k: r.k, name: r.name, cat: r.cat, n: n[r.k] || 0 }));
+  return db.rules.map((r) => ({ k: r.k, name: r.name, cat: r.cat, sub: r.sub || "", n: n[r.k] || 0 }));
 }
 
 // ───────────────────────── Сховище на телефоні (без мережі) ─────────────────────────
@@ -1482,7 +1623,7 @@ function model(extra) {
       txView(x))),
     cash: db.cash.filter((c) => c.dt.slice(0, 7) === ui.month).map((c) => (
       { id: c.id, dt: c.dt, amt: c.amt, cat: c.cat, note: c.note })),
-    parties: pendingParties(), rules: rulesList(),
+    parties: pendingParties(), rules: rulesList(), subs: allSubs(),
     theme: db.settings.theme === "light" ? "light" : "dark",
     nTx: db.tx.length, nCash: db.cash.length,
     lastImp: db.imports.length ? db.imports[db.imports.length - 1].at.slice(0, 10) : "",
@@ -1510,8 +1651,12 @@ async function handle(ev) {
   if (ev.t === "cat") {
     const x = db.tx.find((y) => y.id === ev.id);
     if (!x) return null;
-    if (ev.cat === "auto") x.src = "auto";               // повернути автоматичну категорію
-    else if (typeof ev.cat === "string" && CATS.some((c) => c.id === ev.cat)) { x.cat = ev.cat; x.src = "manual"; }
+    if (ev.cat === "auto") { x.src = "auto"; delete x.sub; }   // повернути автоматичну категорію
+    else if (typeof ev.cat === "string" && CATS.some((c) => c.id === ev.cat)) {
+      x.cat = ev.cat; x.src = "manual";
+      const sub = ev.cat === "spend" ? cleanSub(ev.sub) : "";       // група витрат саме для цієї операції
+      if (sub) { x.sub = sub; keepSub(sub); } else delete x.sub;
+    }
     else return null;
     reclassify();
     await saveDB();
@@ -1526,7 +1671,11 @@ async function handle(ev) {
       // загальний опис («Переказ на картку»): за ним різні люди, тому рішення лише для цієї операції
       const one = db.tx.find((x) => x.id === ev.k.slice(2));
       if (!one) return null;
-      if (ev.cat === "del") one.src = "auto"; else { one.cat = ev.cat; one.src = "manual"; }
+      const gsub = ev.cat === "spend" ? cleanSub(ev.sub) : "";
+      if (ev.cat === "del") { one.src = "auto"; delete one.sub; } else {
+        one.cat = ev.cat; one.src = "manual";
+        if (gsub) { one.sub = gsub; keepSub(gsub); } else delete one.sub;
+      }
       reclassify();
       await saveDB();
       return { toast: ev.cat === "del" ? "Повернуто" : "Збережено: " + CAT_NAME[ev.cat], ruled: { k: ev.k, n: 1 } };
@@ -1534,27 +1683,53 @@ async function handle(ev) {
     const had = db.rules.find((r) => r.k === ev.k);
     const hit = db.tx.find((x) => party(x).k === ev.k);
     const name = hit ? party(hit).name : had ? had.name : ev.k.slice(2);
-    const jarsBefore = db.tx.filter((x) => x.cat && ENVELOPE.indexOf(x.cat) >= 0 && party(x).kind === "jar").length;
     if (ev.cat === "del") {
       if (!had) return null;
       db.rules = db.rules.filter((r) => r.k !== ev.k);
     } else {
-      if (had) { had.cat = ev.cat; had.name = name; } else db.rules.push({ k: ev.k, cat: ev.cat, name: name });
-      if (ev.all) db.tx.forEach((x) => { if (x.src === "manual" && party(x).k === ev.k) x.src = "auto"; });
+      const rsub = ev.cat === "spend" ? cleanSub(ev.sub) : "";      // група витрат для всіх операцій цього отримувача
+      const rule = had || { k: ev.k, cat: ev.cat, name: name };
+      rule.cat = ev.cat; rule.name = name;
+      if (rsub) { rule.sub = rsub; keepSub(rsub); } else delete rule.sub;
+      if (!had) db.rules.push(rule);
+      if (ev.all) db.tx.forEach((x) => { if (x.src === "manual" && party(x).k === ev.k) { x.src = "auto"; delete x.sub; } });
     }
     reclassify();
     await saveDB();
     const n = db.tx.filter((x) => x.src === "auto" && party(x).k === ev.k).length;
-    const jarsAfter = db.tx.filter((x) => x.cat && ENVELOPE.indexOf(x.cat) >= 0 && party(x).kind === "jar").length;
-    const res = { toast: ev.cat === "del" ? "Правило видалено" : name + " → " + CAT_NAME[ev.cat] + " · " + opsWord(n), ruled: { k: ev.k, n: n } };
-    // щойно з'явилась сама оплата (оренда, комунальні, їжа) — поповнення банки на це більше не рахуємо, і кажемо про це
-    if (jarsAfter < jarsBefore && CAT_ACC[ev.cat]) res.note = "Тепер " + CAT_ACC[ev.cat] + " рахую за цими оплатами. Поповнення банки на " + CAT_ACC[ev.cat] + " більше не рахую, щоб не порахувати двічі.";
+    const rs = ev.cat === "spend" ? cleanSub(ev.sub) : "";
+    const res = { toast: ev.cat === "del" ? "Правило видалено" : name + " → " + (rs || CAT_NAME[ev.cat]) + " · " + opsWord(n), ruled: { k: ev.k, n: n } };
     return res;
   }
   if (ev.t === "theme") {
     db.settings.theme = ev.v === "light" ? "light" : "dark";
     await saveDB();
     return null;
+  }
+  if (ev.t === "ruleRest") {
+    // «Не пам'ятаю» одразу для всіх, хто лишився без рішення: гроші потрапляють у «Витрати» окремою групою,
+    // нічого не зависає, а змінити можна будь-коли (для людини — в «Правилах», для операції — торком по ній)
+    const pp = pendingParties();
+    let n = 0;
+    pp.forEach((g) => {
+      if (g.kind === "gen" || g.kind === "atm" || g.kind === "bank") {
+        db.tx.forEach((x) => { if (!x.cat && party(x).k === g.k) { x.cat = "spend"; x.src = "manual"; x.sub = SUB_UNKNOWN; n++; } });
+      } else if (!db.rules.some((r) => r.k === g.k)) {
+        db.rules.push({ k: g.k, cat: "spend", name: g.name, sub: SUB_UNKNOWN });
+        n += g.n;
+      }
+    });
+    if (!n) return null;
+    reclassify();
+    await saveDB();
+    return { toast: "Позначено «Не пам'ятаю»: " + opsWord(n), ruled: { k: "", n: n } };
+  }
+  if (ev.t === "subAdd") {             // власна група витрат
+    const name = cleanSub(ev.name);
+    if (!name) return { msg: { title: "Порожня назва", text: "Напиши назву групи, наприклад «Ремонт»." } };
+    keepSub(name);
+    await saveDB();
+    return { subAdded: name };
   }
   if (ev.t === "cashAdd") {
     if (!okKop(ev.amt)) return BAD_SUM;
@@ -1626,7 +1801,19 @@ async function handle(ev) {
 // Виконує дію і повертає все для показу. Помилки не губляться: вони стають повідомленням на екрані.
 async function run(ev) {
   let extra = null;
-  try { extra = await handle(ev); } catch (e) {
+  const jars0 = db ? envJars() : {};
+  try {
+    extra = await handle(ev);
+    // якщо після цієї дії поповнення банки-«конверта» перестали рахуватись — кажемо про це простими словами
+    const jars1 = db ? envJars() : {};
+    const lost = ENVELOPE.filter((c) => (jars1[c] || 0) < (jars0[c] || 0));
+    if (lost.length && ev.t !== "impUndo" && ev.t !== "restoreDo") {
+      const what = lost.map((c) => CAT_ACC[c]).join(" і ");
+      const note = "Тепер " + what + " рахую за самою оплатою. Поповнення банки на " + what + " поруч із цією оплатою більше не рахую, щоб не порахувати двічі. Якщо це не так — торкнись поповнення банки в «Операціях» і обери напрямок сам.";
+      if (!extra) extra = {};
+      if (extra.imp) extra.imp.note = note; else extra.note = note;
+    }
+  } catch (e) {
     extra = { msg: { title: e && e.conflict ? "Дані змінено в іншому вікні" : e && e.title ? e.title : e && e.reload ? "Не записано" : "Помилка", text: String(e && e.message ? e.message : e), reload: !!(e && (e.conflict || e.reload)), retry: !!(e && e.retry), slow: !!(e && e.slow) } };
   }
   if (dirty && !extra) {             // є незаписане (попередній запис не вдався) — тихо пробуємо ще раз
@@ -1641,6 +1828,7 @@ var skipQ = {}, qNext = false, qPos = 0, qKey = "";   // черга «Розкл
 var ruleSent = false;                           // щойно надіслано рішення для отримувача: чекаємо підтвердження, що його записано
 var lastW = 0;                                  // ширина екрана, для якої намальовано дугу на «Огляді»
 var subF = "";                                  // «Операції»: показати лише одну групу витрат («Продукти», «Кафе»…)
+var subsOpen = false;                           // «Огляд»: чи розгорнуто всі групи в картці «Куди пішли витрати»
 var shutAt = 0;                                 // коли щойно закрилось вікно: другий дотик подвійного натискання не має «пролетіти» на екран під ним
 var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
 var inBrowser = false;       // застосунок відкрито у вкладці браузера, а не з іконки
@@ -1675,6 +1863,7 @@ var IC = {
   card: '<rect x="3" y="5" width="18" height="14" rx="2.8"/><path d="M3 10h18M7 15h3"/>',
   ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
   q: '<path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.5c-.8.5-1.3 1.1-1.3 2.1M12 17.4h.01"/>',
+  qc: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.5 2.1c-.7.4-1.2 1-1.2 1.8M12 16.5h.01"/>',
   trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/>',
   back: '<path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12z"/><path d="M12.5 9.8l4.4 4.4M16.9 9.8l-4.4 4.4"/>',
   ok: '<path d="M5 12.5 9.5 17 19 7.5"/>',
@@ -1697,10 +1886,31 @@ var IC = {
   moon: '<path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/>',
   sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   down: '<path d="M6 9.5l6 6 6-6"/>',
-  send: '<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>'
+  up: '<path d="M6 14.5l6-6 6 6"/>',
+  send: '<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',
+  bulb: '<path d="M9.3 17h5.4M10.2 20h3.6M9.3 17c0-1.4-.5-2.1-1.3-2.9a5.8 5.8 0 1 1 8 0c-.8.8-1.3 1.5-1.3 2.9"/>',
+  taxi: '<path d="M4 17.5v-3.2l1.7-4.6a2 2 0 0 1 1.9-1.3h8.8a2 2 0 0 1 1.9 1.3l1.7 4.6v3.2M3.5 14.3h17M10 8.4V5.8h4v2.6"/><circle cx="7.5" cy="17.8" r="1.9"/><circle cx="16.5" cy="17.8" r="1.9"/><path d="M9.4 17.8h5.2"/>',
+  fuel: '<path d="M5.5 20V6.2a1.7 1.7 0 0 1 1.7-1.7h5.1A1.7 1.7 0 0 1 14 6.2V20M4 20h11.5M8 8h3.5v3H8zM14 12.5h1.3a1.5 1.5 0 0 1 1.5 1.5v2.3a1.4 1.4 0 0 0 2.8 0V9.3L17.3 7"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/>',
+  spark: '<path d="M11 4.5c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6zM18.5 15.5v4M16.5 17.5h4"/>',
+  sofa: '<path d="M6.5 11V8.5A2.5 2.5 0 0 1 9 6h6a2.5 2.5 0 0 1 2.5 2.5V11M4 13a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4zM6.5 18v1.8M17.5 18v1.8"/>',
+  laptop: '<rect x="4.5" y="5.5" width="15" height="10" rx="1.8"/><path d="M2.5 19h19"/>',
+  bag: '<rect x="4" y="8" width="16" height="11.5" rx="2.2"/><path d="M9 8V5.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 5.8V8M4 13h16"/>',
+  gym: '<path d="M7.5 7.5v9M4.5 9.8v4.4M16.5 7.5v9M19.5 9.8v4.4M7.5 12h9"/>',
+  book: '<path d="M12 6.5C10 5 7.5 4.6 4.5 5v13c3-.4 5.5 0 7.5 1.5 2-1.5 4.5-1.9 7.5-1.5V5c-3-.4-5.5 0-7.5 1.5zM12 6.5v13"/>',
+  kid: '<ellipse cx="12" cy="9.3" rx="4.8" ry="5.6"/><path d="M12 14.9v1.3M12 16.2c-1.7 1.4 1.7 2.5 0 4.3"/>',
+  paw: '<circle cx="6.3" cy="11.3" r="1.5"/><circle cx="9.7" cy="7.3" r="1.5"/><circle cx="14.3" cy="7.3" r="1.5"/><circle cx="17.7" cy="11.3" r="1.5"/><path d="M12 12.3c-2.4 0-4.5 2.3-4.5 4.3 0 1.3 1 2 2.2 2 .9 0 1.5-.4 2.3-.4s1.4.4 2.3.4c1.2 0 2.2-.7 2.2-2 0-2-2.1-4.3-4.5-4.3z"/>',
+  gift: '<rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v6.5h13V13M12 9v10.5M12 9c-1.2-3-5-3.5-5-1.2C7 9 9.5 9 12 9zM12 9c1.2-3 5-3.5 5-1.2C17 9 14.5 9 12 9z"/>',
+  give: '<path d="M12 10.5s-3.5-2.1-3.5-4.7a2 2 0 0 1 3.5-1.2 2 2 0 0 1 3.5 1.2c0 2.6-3.5 4.7-3.5 4.7zM4 14h3.2l3 1.5h3a1.3 1.3 0 0 1 0 2.6h-2.7M4 19.5h9.7l5.7-3.3a1.3 1.3 0 0 0-1.3-2.3l-3.1 1.5"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.7-.7-2.3z"/>',
+  swap: '<path d="M4 9h13M13.5 5.5 17 9l-3.5 3.5M20 15H7M10.5 11.5 7 15l3.5 3.5"/>'
 };
 var CAT_IC = { income: "in", rent: "flat", util: "bolt", car: "car", food: "food", spend: "card", save: "jar", ignore: "ban" };
-var SUB_IC = { "Продукти": "cart", "Кафе": "cup", "Транспорт": "bus", "Підписки": "loop", "Здоров'я": "heart", "Одяг": "shirt", "Розваги": "star", "Перекази": "send", "Інше": "dots" };
+var SUB_IC = { "Продукти": "cart", "Кафе": "cup", "Таксі": "taxi", "Транспорт": "bus", "Авто і пальне": "fuel", "Підписки": "loop", "Зв'язок": "phone", "Здоров'я": "heart", "Краса": "spark", "Одяг": "shirt",
+  "Дім": "sofa", "Техніка": "laptop", "Розваги": "star", "Подорожі": "bag", "Спорт": "gym", "Навчання": "book", "Діти": "kid", "Тварини": "paw", "Подарунки": "gift", "Донати": "give", "Послуги": "tool",
+  "Борги": "swap", "Перекази": "send", "Не пам'ятаю": "qc", "Інше": "dots" };
+function subIc(name) { return SUB_IC[name] || "tag"; }      // власна група користувача — «ярлик»
+function subK(name) { return name === SUB_UNKNOWN ? "ign" : "spend"; }      // «Не пам'ятаю» — приглушений знак питання
 
 function $(id) { return document.getElementById(id); }
 // Вигляд: темний (звичайний) або світлий. Від теми телефона не залежить; до відкриття бази — завжди темний.
@@ -1791,7 +2001,9 @@ function render(m) {
     else if (m.data) openSheet({ k: "data", d: m.data });
     if (m.undo) snack("Записано: " + money(m.undo.amt, { kop: true }) + " · " + m.undo.cat, function () { actSoon({ t: "cashDel", id: m.undo.id }, 20); });
     else if (m.toast) toast(m.toast);
-    if (sheet && sheet.k === "rules") drawSheet(true);      // список правил показує свіжі дані
+    else if (m.subAdded) toast("Додано групу «" + m.subAdded + "»");
+    if (m.subAdded && sheet && sheet.k === "subs") sheet.d.name = "";
+    if (sheet && (sheet.k === "rules" || sheet.k === "subs")) drawSheet(true);      // списки правил і груп показують свіжі дані
     if (failed) {                        // рішення не записалось — не кажемо «Збережено» і не йдемо далі чергою
       delete skipQ[qKey];
       if (!sheet) toast("Не вдалося зберегти. Спробуй ще раз або обери «Лише ця»");
@@ -1897,6 +2109,10 @@ function draw() {
   app.appendChild(tab === "ops" ? pageOps() : tab === "cash" ? pageCash() : tab === "more" ? pageMore() : pageHome());
   lastW = window.innerWidth;
   Array.prototype.forEach.call(app.querySelectorAll(".dial"), drawDial);      // дугу малюємо під справжню ширину екрана
+  // назва місяця на вузькому екрані має вміститись поруч зі стрілками
+  Array.prototype.forEach.call(app.querySelectorAll(".ttl"), function (e) {
+    for (var f = parseFloat(getComputedStyle(e).fontSize) - 1; cut(e) && f >= 19; f -= 1) e.style.fontSize = f + "px";
+  });
   // великі суми в «Прийшло» / «Розійшлось» не обрізаємо, а зменшуємо літери, доки число не вміститься
   Array.prototype.forEach.call(app.querySelectorAll(".ioc b"), function (e) {
     for (var f = parseFloat(getComputedStyle(e).fontSize) - 0.5; cut(e) && f >= 11; f -= 0.5) e.style.fontSize = f + "px";
@@ -1952,6 +2168,7 @@ function strips(p) {
 }
 
 // ───────── Огляд ─────────
+var MAX_SUBS = 7;      // скільки груп витрат видно на «Огляді» одразу
 var DIRS = [["flat", "flat", "Квартира"], ["car", "car", "Авто"], ["food", "food", "Їжа"], ["spend", "card", "Витрати"], ["save", "jar", "Накопичення"], ["cash", "cash", "Готівка"]];
 function plus(v) { return v > 0 ? v : 0; }
 // Дуга на «Огляді»: кремова частина — те, що лишилось; далі напрямки в порядку списку (нульові не малюємо).
@@ -1971,6 +2188,7 @@ function drawDial(d) {
   var arcH = sw + R * (1 - Math.cos(half)), len = 2 * half * R, gap = 2.5 / len, min = 7 / len;
   var pt = function (u) { var q = (2 * u - 1) * half; return (cx + R * Math.sin(q)).toFixed(2) + " " + (cy - R * Math.cos(q)).toFixed(2); };
   var seg = function (cls, u0, u1, extra) { return '<path class="' + cls + '"' + (extra || "") + ' d="M' + pt(u0) + "A" + R.toFixed(2) + " " + R.toFixed(2) + " 0 0 1 " + pt(u1) + '"/>'; };
+  var lbl = d.querySelector(".lbl"), big = d.querySelector(".big"), num = big.querySelector(".m"), pill = d.querySelector(".pill");
   var body = "", label = [];
   if (!parts.length) body = seg("g-track", 0, 1);
   else {
@@ -1993,8 +2211,13 @@ function drawDial(d) {
       u += fr[i] + gap;
     });
   }
-  var lbl = d.querySelector(".lbl"), big = d.querySelector(".big"), num = big.querySelector(".m"), pill = d.querySelector(".pill");
-  var lblTop = Math.round(12 + w * 0.064), numMax = Math.min(54, Math.round(w * 0.165)), numTop = lblTop + 24;
+  var ri = R - sw / 2 - 8;      // усе, що всередині дуги, тримається на 8 px від її смуги
+  var lblTop = Math.round(12 + w * 0.064), numMax = Math.min(54, Math.round(w * 0.165));
+  // підпис теж не має торкатись дуги: на вузькому екрані опускаємо його, доки верхні кути не відійдуть від смуги
+  var lr = document.createRange(); lr.selectNodeContents(lbl);
+  var lw = lr.getBoundingClientRect().width / 2 + 2;
+  if (lw < ri) lblTop = Math.max(lblTop, Math.ceil(cy - Math.sqrt(ri * ri - lw * lw)));
+  var numTop = lblTop + 24;
   var H = Math.max(Math.ceil(arcH), numTop + numMax + (pill ? 36 : 4));
   d.style.height = H + "px";
   d.querySelector(".arc").innerHTML = '<svg width="' + w + '" height="' + Math.ceil(arcH) + '" viewBox="0 0 ' + w + " " + Math.ceil(arcH) + '" role="img" aria-label="' + (label.length ? "Куди пішов дохід: " + label.join(", ") : "Розподілу ще немає") +
@@ -2003,7 +2226,6 @@ function drawDial(d) {
   big.style.top = numTop + "px"; big.style.height = numMax + "px";
   if (pill) pill.style.top = (numTop + numMax + 8) + "px";
   // число має вміститись усередині дуги за будь-якої суми: зменшуємо літери, доки його верхні кути не відійдуть від смуги
-  var ri = R - sw / 2 - 8;
   for (var f = numMax; f >= 18; f--) {
     big.style.fontSize = f + "px";
     var tw = num.getBoundingClientRect().width, dy = cy - (numTop + (numMax - f) / 2);
@@ -2044,13 +2266,13 @@ function pageHome() {
       h("div", { cls: "av k-acc" }, ic("imp", 26)),
       h("div", { cls: "h1", text: "Почни з виписки" }),
       h("p", { text: "Збережи CSV-виписку Monobank у «Файли», потім натисни кнопку нижче й обери цей файл." }),
-      h("p", { text: "Розкладати нічого не треба: дохід, оренду, накопичення й покупки застосунок розпізнає сам. Спитає лише про перекази людям: що це — їжа, оренда чи щось інше." }),
+      h("p", { text: "Розкладати нічого не треба: дохід, оренду, накопичення й покупки застосунок розпізнає сам. Спитає лише про перекази людям: що це — їжа, оренда чи щось інше. А якщо якийсь переказ не згадаєш — там є кнопка «Не пам'ятаю»." }),
       btn("cta", [ic("imp", 22), "Обрати файл виписки"], function () { pickStatement(false); }),
       btn("lnk", "Маю резервну копію — відновити", function () { act({ t: "dataInfo" }); })));
   }
   if (M.nTx || t.cash > 0) {
     var part = function (now, past, v) {      // «оренда 18 000 ₴» · «оренда — ще ні» · «оренди не було»
-      return h("div", { cls: "el" }, v > 0 ? now + " " + money(v) : cur ? [now + " — ", h("span", { cls: "amber", text: "ще ні" })] : past + " не було");
+      return h("div", null, v > 0 ? now + " " + money(v) : cur ? [now + " — ", h("span", { cls: "amber nw", text: "ще ні" })] : past + " не було");      // на вузькому екрані переноситься, а не обрізається
     };
     // «N покупок карткою» — лише справжні покупки: без повернень і без переказів, які ти відніс у «Витрати»
     var nSpend = M.tx.filter(function (x) { return x.cat === "spend" && x.kind === "shop" && x.amt < 0 && x.dt.slice(0, 7) === M.month; }).length;
@@ -2080,15 +2302,26 @@ function pageHome() {
     add(p, list);
     var groups = t.subs.filter(function (g) { return g.sum > 0; });      // групи «Витрат»: продукти, кафе, транспорт…
     if (groups.length) {
-      var gl = h("div", { cls: "list" }), base = 0;
-      groups.forEach(function (g) { base += g.sum; });      // частку й смужку рахуємо від суми показаних груп — тоді разом виходить 100%
-      groups.forEach(function (g) {
+      var gl = h("div", { cls: "list" }), base = 0, vis = groups, hid = [];
+      groups.forEach(function (g) { base += g.sum; });      // частку й смужку рахуємо від суми всіх груп — тоді разом виходить 100%
+      // груп може бути багато: показуємо найбільші, решту — за «Ще N груп». «Не пам'ятаю» не ховаємо: це рядок, який варто уточнити
+      if (groups.length > MAX_SUBS && !subsOpen) {
+        vis = groups.slice(0, MAX_SUBS); hid = groups.slice(MAX_SUBS);
+        for (var gi = 0; gi < hid.length; gi++) if (hid[gi].name === SUB_UNKNOWN) { hid.unshift(vis.pop()); vis.push(hid.splice(gi + 1, 1)[0]); break; }
+      }
+      vis.forEach(function (g) {
+        var unk = g.name === SUB_UNKNOWN;
         add(gl, btn("row", [
-          h("div", { cls: "av k-spend" }, ic(SUB_IC[g.name] || "dots", 22)),
-          h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: g.name }), h("div", { cls: "gb k-spend" }, h("i", { style: "width:" + (g.sum / base * 100).toFixed(1) + "%" }))),
+          h("div", { cls: "av k-" + subK(g.name) }, ic(subIc(g.name), 22)),
+          h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: g.name }), h("div", { cls: "gb k-" + subK(g.name) }, h("i", { style: "width:" + (g.sum / base * 100).toFixed(1) + "%" })),
+            unk ? h("div", { cls: "t2 sm", text: "можна уточнити" }) : null),
           h("div", { cls: "rt" }, h("div", { cls: "a1" }, moneyEl(g.sum)), h("div", { cls: "a2", text: share(g.sum, base) || NB }))],
           function () { go("ops", "spend", g.name); }, g.name));
       });
+      // розгортання на місці; другий дотик подвійного натискання не має відкрити групу, що з'явилась під пальцем
+      var fold = function (open) { return function () { var y = window.scrollY; subsOpen = open; shutAt = Date.now(); draw(); window.scrollTo(0, y); }; };
+      if (hid.length) add(gl, btn("row fold", ["Ще " + plural(hid.length, "група", "групи", "груп"), ic("down", 18)], fold(true)));
+      else if (groups.length > MAX_SUBS) add(gl, btn("row fold", ["Згорнути", ic("up", 18)], fold(false)));
       add(p, h("div", { cls: "sec" }, "Куди пішли витрати", h("b", { text: "частка витрат" })));
       add(p, gl);
     }
@@ -2143,34 +2376,137 @@ function catGrid(cur, pick) {
   });
   return g;
 }
+var WD_S = ["нд", "пн", "вт", "ср", "чт", "пт", "сб"];
+// «пт, 12 грудня · 18:40» — коли була операція (рік — лише якщо він не поточний)
+function opWhen(dt) {
+  var y = +dt.slice(0, 4), m = +dt.slice(5, 7), d = +dt.slice(8, 10);
+  return WD_S[new Date(y, m - 1, d).getDay()] + ", " + d + " " + MON_G[m - 1] + (String(y) !== M.today.slice(0, 4) ? " " + y : "") + " · " + dt.slice(11, 16);
+}
+// Групи витрат чипами: спершу найуживаніші, решта — за «Усі групи»; наприкінці «Своя» (поле назви → одразу застосувати).
+// o.cur — чинна група (виділена); o.shop — це покупка, а не переказ; o.unk — показати й «Не пам'ятаю»; o.st — стан аркуша; o.pick(name)
+var SUB_TOP = ["Подарунки", "Послуги", "Борги", "Перекази", "Здоров'я", "Краса", "Дім", "Розваги", "Подорожі"];
+var SUB_TOP_SHOP = ["Продукти", "Кафе", "Подарунки", "Дім", "Здоров'я", "Одяг", "Техніка", "Розваги", "Діти"];
+function ownSubs() { return M.subs.filter(function (n) { return SUBS.indexOf(n) < 0; }); }
+function subChips(o) {
+  var wrap = h("div", { cls: "gcs k-spend" }), st = o.st;
+  var paint = function (focus) {
+    wrap.textContent = "";
+    var all = M.subs.filter(function (n) { return n !== SUB_UNKNOWN; });
+    var first = (o.shop ? SUB_TOP_SHOP : SUB_TOP).filter(function (n) { return all.indexOf(n) >= 0; });
+    ownSubs().forEach(function (n) { if (first.indexOf(n) < 0) first.push(n); });      // твої власні групи — завжди на видноті
+    if (o.cur && o.cur !== SUB_UNKNOWN && first.indexOf(o.cur) < 0) first.push(o.cur);
+    var rest = all.filter(function (n) { return first.indexOf(n) < 0; });
+    var chip = function (n) {
+      var b = btn("gc" + (o.cur === n ? " on" : "") + (n === SUB_UNKNOWN ? " k-ign" : ""), [ic(subIc(n), 17), h("span", { text: n })], function () { o.pick(n); });
+      b.setAttribute("aria-pressed", o.cur === n ? "true" : "false");
+      return b;
+    };
+    (st.allg ? first.concat(rest) : first).forEach(function (n) { add(wrap, chip(n)); });
+    if (o.unk) add(wrap, chip(SUB_UNKNOWN));
+    // чипи зсуваються під пальцем — другий дотик подвійного натискання не повинен нічого обрати (sheetAt)
+    if (!st.allg && rest.length) add(wrap, btn("gc x", ["Усі групи", ic("down", 16)], function () { st.allg = 1; sheetAt = Date.now(); paint(false); }));
+    if (!st.own) { add(wrap, btn("gc x", [ic("plus", 16), "Своя"], function () { st.own = 1; sheetAt = Date.now(); paint(true); }, "Своя група")); return; }
+    var inp = h("input", { cls: "inp", type: "text", value: st.name || "", placeholder: "Назва своєї групи", maxlength: "24", autocomplete: "off", "aria-label": "Назва своєї групи" });
+    var done = function () {
+      var name = inp.value.replace(/\s+/g, " ").trim().slice(0, 24), low = name.toLowerCase();
+      if (!name) { toast("Напиши назву групи"); return; }
+      M.subs.forEach(function (n) { if (n.toLowerCase() === low) name = n; });      // така група вже є — беремо її
+      o.pick(name);
+    };
+    inp.setAttribute("enterkeyhint", "done");
+    inp.addEventListener("input", function () { st.name = inp.value; });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); done(); } });
+    add(wrap, h("div", { cls: "fld" }, inp, btn("cb go", "Готово", done)));
+    if (focus) { try { inp.focus(); inp.scrollIntoView({ block: "nearest" }); } catch (e) { /* не критично */ } }
+  };
+  paint(false);
+  return wrap;
+}
+// Напрямок і (для «Витрат») група. «Витрати» не зберігаються одним дотиком: спершу видно групи, збереження — торком по групі.
+// o.cur(), o.sub() — чинні напрямок і група; o.pick(cat, sub); o.st — стан аркуша; o.shop — це покупка
+function dirPicker(o) {
+  var wrap = h("div", null), st = o.st;
+  var paint = function (show) {
+    wrap.textContent = "";
+    var cur = o.cur(), spend = !!st.sp || cur === "spend";
+    add(wrap, catGrid(st.sp ? "spend" : cur, function (cat) {
+      if (cat !== "spend") { o.pick(cat, ""); return; }
+      if (!spend) { st.sp = 1; sheetAt = Date.now(); }
+      paint(true);
+    }));
+    if (spend) {
+      add(wrap, h("div", { cls: "lab g", text: cur === "spend" ? "Група витрат" : "Яка це витрата? Обери групу — і збережеться" }));
+      var chips = subChips({ cur: cur === "spend" ? o.sub() : "", shop: o.shop, unk: true, st: st, pick: function (n) { o.pick("spend", n); } });
+      add(wrap, chips);
+      if (show) { try { chips.scrollIntoView({ block: "nearest" }); } catch (e) { /* не критично */ } }
+    }
+    if (wrap.parentNode) fitOpts(wrap);
+  };
+  paint(false);
+  return { el: wrap, paint: paint };
+}
+var QDIRS = ["food", "rent", "util", "car", "save", "income"];      // головні напрямки для переказу; звичайна витрата — групами нижче
 function sheetWho(box, pp) {
-  var i0 = Math.max(0, partyIndex(pp.k)), others = M.parties.length - 1, gen = pp.kind === "gen", man = pp.kind === "person";
+  var s = sheet, i0 = Math.max(0, partyIndex(pp.k)), others = M.parties.length - 1, gen = pp.kind === "gen", man = pp.kind === "person", ops = pp.ops || [];
   sheetHead(box, pp.name, true, true, whoAv(pp, false));
   var parts = [h("b", { text: plural(pp.n, "операція", "операції", "операцій") })];
   if (pp.out) parts.push(" · надіслано ", h("b", { text: money(pp.out, { kop: true }) }));
   if (pp.inc) parts.push(" · отримано ", h("b", { text: money(pp.inc, { kop: true }) }));
   add(box, h("div", { cls: "meta" }, parts));
+  // підказка про закономірність — щоб легше згадати, хто це (не помилка й не попередження)
+  if (pp.hint) add(box, h("div", { cls: "tip2" }, ic("bulb", 18), h("span", { text: pp.hint })));
+  if (ops.length) {      // «Коли це було»: останні операції з днем тижня, часом і тим, що ще купували того дня
+    var moreB = h("span", null), wl = h("div", { cls: "whn" });
+    add(box, h("div", { cls: "labr" }, h("div", { cls: "lab", text: "Коли це було" }), moreB));
+    var drawOps = function () {
+      wl.textContent = "";
+      var n = s.ops ? ops.length : Math.min(4, ops.length);
+      ops.slice(0, n).forEach(function (o) {
+        add(wl, h("div", { cls: "wo" },
+          h("div", { cls: "l" }, h("span", { text: opWhen(o.dt) }), h("b", { cls: o.amt > 0 ? "green" : "", text: money(o.amt, { kop: true, plus: true }) })),
+          o.near && o.near.length ? h("div", { cls: "n", text: "того дня ще: " + o.near.map(function (y) { return y.desc + " " + money(y.amt, { plus: true }); }).join(", ") }) : null));
+      });
+      moreB.textContent = "";
+      if (n < ops.length) add(moreB, btn("", ["Показати ще " + (ops.length - n), ic("down", 16)], function () { s.ops = 1; drawOps(); }));
+      else if (pp.n > ops.length) add(wl, h("div", { cls: "wo" }, h("div", { cls: "n", style: "margin:0", text: "…і ще " + plural(pp.n - ops.length, "давніша операція", "давніші операції", "давніших операцій") })));
+    };
+    drawOps();
+    add(box, wl);
+  }
   // чітке питання і що саме станеться після відповіді
   add(box, h("div", { cls: "ask", text: gen ? "Що це за переказ?" : man ? "Що це за перекази?" : "Що це за операції?" }));
-  add(box, h("div", { cls: "hint", text: gen ? "За таким описом можуть бути різні люди — обери для цієї операції."
+  add(box, h("div", { cls: "hint", text: gen ? "Рішення буде лише для цієї операції."
     : man ? "Обери один раз — усі перекази цій людині, і майбутні теж, підуть туди." : "Обери один раз — усі такі операції, і майбутні теж, підуть туди." }));
-  var exs = h("div", { cls: "exs" });
-  pp.ids.forEach(function (id) {
-    var x = M.tx.filter(function (y) { return y.id === id; })[0];
-    if (x) add(exs, h("span", { cls: "ex" }, dayShort(x.dt) + " · ", h("b", { cls: x.amt > 0 ? "green" : "", text: money(x.amt, { kop: true, plus: true }) })));
+  var decide = function (cat, sub) {
+    var ev = { t: "rule", k: pp.k, cat: cat, all: true };
+    if (sub) ev.sub = sub;
+    if (act(ev)) { qNext = true; ruleSent = true; qKey = pp.k; qPos = i0; skipQ[pp.k] = 1; closeSheet(); }
+  };
+  var g = h("div", { cls: "grid2" });
+  QDIRS.forEach(function (id) {
+    add(g, btn("opt", [h("div", { cls: "av k-" + CAT_K[id] }, ic(CAT_IC[id], 20)), h("div", { cls: "el", text: catName(id) })], function () { decide(id, ""); }));
   });
-  add(box, exs);
-  add(box, catGrid("", function (cat) {
-    if (act({ t: "rule", k: pp.k, cat: cat, all: true })) { qNext = true; ruleSent = true; qKey = pp.k; qPos = i0; skipQ[pp.k] = 1; closeSheet(); }
-  }));
-  if (others > 0) {
-    add(box, btn("lnk", ["Пропустити", h("span", { cls: "d", text: " · ще без рішення: " + others })], function () {
+  add(box, g);
+  add(box, h("div", { cls: "lab g", text: "Або звичайна витрата на…" }));
+  add(box, subChips({ cur: "", shop: false, unk: false, st: s, pick: function (name) { decide("spend", name); } }));
+  add(box, h("div", { cls: "cl", style: "margin-top:14px", text: "«Не пам'ятаю» — гроші все одно пораховано у «Витратах» окремим рядком. Уточниш, коли згадаєш." }));
+  if (others >= 2) {      // одразу для всіх, хто лишився без рішення — у два дотики, як видалення
+    add(box, btn("lnk sm" + (s.rest ? " warm" : " dim"), s.rest ? "Натисни ще раз — усі, хто без рішення (" + M.parties.length + "), стануть «Не пам'ятаю»" : "Усім, хто лишився, — «Не пам'ятаю»", function () {
+      if (!s.rest) { s.rest = 1; drawSheet(true); return; }
+      if (act({ t: "ruleRest" })) { ruleSent = true; closeSheet(); }
+    }));
+  }
+  // нижній ряд завжди на видноті: «Не пам'ятаю», «Не рахувати» і «Пропустити»
+  add(box, h("div", { cls: "qf" },
+    h("div", { cls: "qbs" },
+      btn("qb", [ic("qc", 20), "Не пам'ятаю"], function () { decide("spend", SUB_UNKNOWN); }),
+      btn("qb", [ic("ban", 20), "Не рахувати"], function () { decide("ignore", ""); })),
+    others > 0 ? btn("lnk", ["Пропустити", h("span", { cls: "d", text: " · ще без рішення: " + others })], function () {
       skipQ[pp.k] = 1; qPos = i0 + 1;
       var nx = nextParty();
       if (nx) openSheet({ k: "who", d: nx });
       else { closeSheet(); toast("Без рішення ще: " + M.parties.length); }
-    }));
-  }
+    }) : null));
 }
 
 // ───────── Операції ─────────
@@ -2210,7 +2546,7 @@ function pageOps() {
     add(chips, btn("chip" + (filter === d[0] && !subF ? " on" : ""), [mark, d[1]], function () { pick(d[0]); }));
   });
   add(p, chips);
-  if (M.parties.length) {      // перекази, про які знаєш лише ти: одне рішення на отримувача (блок — під фільтрами)
+  if (M.parties.length && !subF && (filter === "all" || filter === "none")) {      // перекази, про які знаєш лише ти: одне рішення на отримувача (блок — під фільтрами)
     var wl = h("div", { cls: "list who" }, h("div", { cls: "wh" },
       h("div", { cls: "t" }, h("b", { text: "Розкласти перекази" }), h("span", { text: "одне рішення на кожного" })),
       btn("all", ["Усі (" + M.parties.length + ")", ic("right", 18)], function () { openQueue(0); })));
@@ -2227,6 +2563,7 @@ function pageOps() {
   add(p, h("div", { cls: "sum" },
     h("span", { text: (filter === "none" ? "усі місяці" : subF ? subF : M.title) + " · операцій: " + items.length }),
     h("b", { cls: sum > 0 ? "green" : "", text: money(sum, { plus: true, kop: true }) })));
+  if (subF === SUB_UNKNOWN && items.length) add(p, h("div", { cls: "note", style: "margin:6px 6px 0", text: "Згадав, що це було? Торкнись операції й обери групу." }));
   if (!items.length) add(p, h("div", { cls: "empty", text: filter === "none" ? "Усе розкладено. Рішень не треба." : !M.nTx ? "Операцій ще немає. Додай виписку — кнопка нижче." : "Тут поки порожньо" }));
   var day = "", box = null, tot = null, daySum = 0;
   items.forEach(function (x) {
@@ -2239,9 +2576,9 @@ function pageOps() {
     }
     daySum += x.amt; tot.textContent = money(daySum, { plus: true, kop: true });
     // групу («Продукти», «Кафе»…) показуємо лише для покупок; переказ, який ти відніс у «Витрати», — «Витрати · Перекази»
-    var grp = x.cat === "spend" ? (x.kind === "shop" ? x.sub || "Інше" : "Витрати · Перекази") : "";
+    var grp = x.cat === "spend" ? (x.kind === "shop" ? x.sub || "Інше" : x.sub && x.sub !== "Перекази" ? x.sub : "Витрати · Перекази") : "";   // сама назва групи — щоб уміщалась і на вузькому екрані
     add(box, btn("row", [
-      h("div", { cls: "av" + (x.cat ? " k-" + (CAT_K[x.cat] || "ign") : " q") }, ic(x.cat ? (x.cat === "spend" && SUB_IC[x.kind === "shop" ? x.sub : "Перекази"]) || CAT_IC[x.cat] || "q" : "q", 22)),
+      h("div", { cls: "av" + (x.cat ? " k-" + (x.cat === "spend" ? subK(x.sub) : CAT_K[x.cat] || "ign") : " q") }, ic(x.cat ? (x.cat === "spend" ? subIc(x.sub || "Інше") : CAT_IC[x.cat] || "q") : "q", 22)),
       h("div", { cls: "mid" }, h("div", { cls: "t1 el", text: x.desc || "(без опису)" }),
         h("div", { cls: "t2 el" }, x.dt.slice(11, 16) + " · ", x.cat ? grp || catName(x.cat) : h("span", { cls: "amber", text: "без рішення" }))),
       h("div", { cls: "rt" }, h("div", { cls: "a1" + (x.amt > 0 ? " green" : "") }, moneyEl(x.amt, { kop: true, plus: true })))],
@@ -2332,6 +2669,7 @@ function pageMore() {
   add(p, h("div", { cls: "list" },
     look,
     row("acc", "rule", "Правила", M.rules.length ? "твоїх: " + M.rules.length + " · решта працює сама" : "операції розкладаються самі", function () { openSheet({ k: "rules", d: {} }); }),
+    row("spend", "tag", "Групи витрат", ownSubs().length ? "твоїх: " + ownSubs().length + " · готових: " + SUBS.length : "готових: " + SUBS.length + " · можна додати свою", function () { openSheet({ k: "subs", d: { name: "" } }); }),
     lim));
   add(p, h("div", { cls: "sec" }, "Застосунок"));
   add(p, h("div", { cls: "list", style: "padding-top:8px;padding-bottom:8px" },
@@ -2380,6 +2718,7 @@ function drawSheet(keep) {
   else if (sheet.k === "who") sheetWho(box, sheet.d);
   else if (sheet.k === "rules") sheetRules(box);
   else if (sheet.k === "rule") sheetRule(box, sheet.d);
+  else if (sheet.k === "subs") sheetSubs(box, sheet.d);
   else if (sheet.k === "cash") sheetCash(box, sheet.d);
   else if (sheet.k === "imp") sheetImp(box, sheet.d);
   else if (sheet.k === "struct") sheetStruct(box, sheet.d);
@@ -2392,7 +2731,7 @@ function drawSheet(keep) {
   else if (sheet.k === "fatal") sheetFatal(box, sheet.d);
   else sheetMsg(box, sheet.d);
   // якщо вікно вище за екран — унизу м'яка тінь зі стрілкою: видно, що нижче ще щось є
-  var more = sheet.k === "cash" ? null : h("div", { cls: "more", "aria-hidden": "true" }, ic("down", 18));
+  var more = sheet.k === "cash" || sheet.k === "who" ? null : h("div", { cls: "more", "aria-hidden": "true" }, ic("down", 18));      // у черзі внизу свій закріплений ряд
   add(box, more);
   add(root, box);
   fitOpts(box);
@@ -2441,13 +2780,22 @@ function sheetCat(box, x) {
   }
   var all = function () { return !gen && !!s.all; };
   // у режимі «Усі операції» підсвічено напрямок отримувача, у «Лише ця» — напрямок саме цієї операції
-  var grid = h("div", null), tip = h("div", { cls: "cl" });
-  var pick = function (cat) {
-    // торк по вже чинному напрямку нічого не змінює — просто закриваємо
-    if (all() ? cat === x.pcat && !x.man : cat === x.cat) { closeSheet(); return; }
-    if (act(all() ? { t: "rule", k: x.pk, cat: cat, all: true } : { t: "cat", id: x.id, cat: cat })) { if (all()) ruleSent = true; closeSheet(); }
+  var tip = h("div", { cls: "cl" });
+  // група, куди зараз ідуть усі операції цього отримувача: з правила, а без нього — визначена автоматично
+  var allSub = function () {
+    var r = M.rules.filter(function (y) { return y.k === x.pk; })[0];
+    return r && r.cat === "spend" && r.sub ? r.sub : x.kind === "shop" ? (x.man ? "" : x.sub) : "Перекази";
   };
-  var drawGrid = function () { grid.textContent = ""; add(grid, catGrid(all() ? x.pcat : x.cat, pick)); if (grid.parentNode) fitOpts(grid); };
+  var curSub = function () { return all() ? allSub() : x.sub; };
+  var pick = function (cat, sub) {
+    // торк по вже чинному напрямку (і чинній групі) нічого не змінює — просто закриваємо
+    if ((all() ? cat === x.pcat && !x.man : cat === x.cat) && (cat !== "spend" || sub === curSub())) { closeSheet(); return; }
+    var ev = all() ? { t: "rule", k: x.pk, cat: cat, all: true } : { t: "cat", id: x.id, cat: cat };
+    if (sub) ev.sub = sub;      // «Усі операції» + група = правило з групою; «Лише ця» + група = група саме цієї операції
+    if (act(ev)) { if (all()) ruleSent = true; closeSheet(); }
+  };
+  var pk = dirPicker({ cur: function () { return all() ? x.pcat : x.cat; }, sub: curSub, pick: pick, st: s, shop: x.kind === "shop" }), grid = pk.el;
+  var drawGrid = function () { pk.paint(false); };
   if (gen) tip.textContent = "За таким описом можуть бути різні люди — рішення лише для цієї операції";
   else {
     var bAll = btn("", [h("small", { text: "Усі операції:" }), h("span", { cls: "nm", text: x.pn })], function () { mode(true); });
@@ -2462,7 +2810,6 @@ function sheetCat(box, x) {
     add(box, h("div", { cls: "seg" }, bAll, bOne));
     mode(!!s.all);
   }
-  if (gen) drawGrid();
   add(box, tip);
   add(box, grid);
   if (x.man) add(box, btn("lnk", gen ? "Скасувати рішення для цієї операції" : "Повернути автоматичну категорію", function () { if (act({ t: "cat", id: x.id, cat: "auto" })) closeSheet(); }));
@@ -2476,7 +2823,7 @@ function sheetCat(box, x) {
 
 // ───────── Правила: твої (їх можна змінити чи видалити) і вбудовані ─────────
 var BUILTIN = [["Переказ із твого рахунку ФОП", "Дохід"], ["Банка з назвою про квартиру, комунальні чи авто", "туди ж"], ["Інші банки", "Накопичення"],
-  ["Доларова чи єврова картка", "Авто"], ["Між своїми картками", "Ігнор"], ["Покупка карткою", "Витрати"], ["Комунальний платіж", "Комунальні"], ["Зняття готівки", "Ігнор"],
+  ["Доларова чи єврова картка", "Авто"], ["Між своїми картками", "Ігнор"], ["Покупка карткою", "Витрати, група за продавцем", 1], ["Комунальний платіж", "Комунальні"], ["Зняття готівки", "Ігнор"],
   ["Кешбек і відсотки", "Дохід"], ["Переказ людині", "спитає один раз"]];
 function sheetRules(box) {
   sheetHead(box, "Правила");
@@ -2486,10 +2833,11 @@ function sheetRules(box) {
   else {
     var rows = h("div", { cls: "rules" });
     M.rules.forEach(function (r) {
+      var rs = r.cat === "spend" ? r.sub : "";      // правило з групою витрат: «→ Витрати · Подарунки»
       add(rows, btn("row", [
-        h("div", { cls: "av k-" + (CAT_K[r.cat] || "ign") }, ic(CAT_IC[r.cat] || "q", 22)),
+        h("div", { cls: "av k-" + (rs ? subK(rs) : CAT_K[r.cat] || "ign") }, ic(rs ? subIc(rs) : CAT_IC[r.cat] || "q", 22)),
         h("div", { cls: "mid" }, h("div", { cls: "t1 two", text: r.name }),
-          h("div", { cls: "t2 el" }, "→ ", h("b", { text: catName(r.cat) }), " · " + plural(r.n, "операція", "операції", "операцій"))),
+          h("div", { cls: "t2", style: "overflow-wrap:anywhere" }, "→ ", h("b", { text: catName(r.cat) + (rs ? " · " + rs : "") }), " · " + plural(r.n, "операція", "операції", "операцій"))),
         h("div", { cls: "rt dim" }, ic("right", 20))], function () {
           var sc = document.querySelector("#sheet .sh");      // запам'ятовуємо місце у списку: після зміни повернемось туди ж
           openSheet({ k: "rule", d: { k: r.k, del: 0, top: sc ? sc.scrollTop : 0 } });
@@ -2498,24 +2846,58 @@ function sheetRules(box) {
     add(box, rows);
   }
   add(box, h("h3", { text: "Працює само" }));
-  BUILTIN.forEach(function (b) { add(box, h("div", { cls: "kv" }, h("span", { text: b[0] }), h("b", { text: b[1] }))); });
-  add(box, h("div", { cls: "note", text: "Коли забираєш гроші з банки «Квартира», щоб заплатити, вдруге це не рахується; зняття з інших банок зменшує накопичене. «Ігнор» означає «не рахувати». Готівку записуєш сам — кнопкою «+».\n\nТвоє правило сильніше за вбудоване, а вибір «Лише ця» — сильніший за будь-яке правило." }));
+  BUILTIN.forEach(function (b) { add(box, h("div", { cls: "kv" }, h("span", { text: b[0] }), h("b", { cls: b[2] ? "w" : "", text: b[1] }))); });
+  add(box, h("div", { cls: "note", text: "Коли забираєш гроші з банки «Квартира», щоб заплатити, вдруге це не рахується; зняття з інших банок зменшує накопичене. «Ігнор» означає «не рахувати». Готівку записуєш сам — кнопкою «+».\n\nГрупу витрат («Продукти», «Подарунки»…) можна змінити торком по операції — для однієї покупки або для всіх операцій продавця чи людини.\n\nТвоє правило сильніше за вбудоване, а вибір «Лише ця» — сильніший за будь-яке правило." }));
 }
 function sheetRule(box, d) {
   var r = M.rules.filter(function (y) { return y.k === d.k; })[0];
   var back = function () { openSheet({ k: "rules", d: {}, top: d.top || 0 }); };
   if (!r) { sheetHead(box, "Правила"); add(box, h("div", { cls: "note", text: "Цього правила вже немає." })); add(box, btn("cta", "Назад", back)); return; }
   add(box, h("div", { cls: "shh" }, h("div", { cls: "h1 wrap", text: r.name }), btn("rb", ic("x"), back, "Закрити")));
-  add(box, h("div", { cls: "meta", text: "Зараз: " + catName(r.cat) + " · " + plural(r.n, "операція", "операції", "операцій") }));
-  add(box, h("div", { cls: "hint", text: "Обери інший напрямок — туди підуть усі ці операції, і майбутні теж." }));
-  add(box, catGrid(r.cat, function (cat) {
-    if (cat === r.cat) { back(); return; }
-    if (act({ t: "rule", k: r.k, cat: cat })) { ruleSent = true; back(); }
-  }));
+  var shop = r.k.slice(0, 2) === "m:", rsub = r.cat === "spend" ? r.sub || (shop ? "" : "Перекази") : "";
+  add(box, h("div", { cls: "meta", text: "Зараз: " + catName(r.cat) + (r.cat === "spend" && r.sub ? " · " + r.sub : "") + " · " + plural(r.n, "операція", "операції", "операцій") }));
+  add(box, h("div", { cls: "hint", text: "Обери інший напрямок або групу — туди підуть усі ці операції, і майбутні теж." }));
+  add(box, dirPicker({ cur: function () { return r.cat; }, sub: function () { return rsub; }, st: d, shop: shop, pick: function (cat, sub) {
+    if (cat === r.cat && (cat !== "spend" || sub === rsub)) { back(); return; }
+    var ev = { t: "rule", k: r.k, cat: cat };
+    if (sub) ev.sub = sub;
+    if (act(ev)) { ruleSent = true; back(); }
+  } }).el);
   add(box, btn("lnk red", d.del ? "Натисни ще раз — правило зникне" : "Видалити правило", function () {
     if (!d.del) { d.del = 1; drawSheet(true); return; }
     if (act({ t: "rule", k: r.k, cat: "del" })) back();
   }));
+}
+
+// ───────── Групи витрат: готові й твої власні (додати можна тут або чипом «Своя» під час вибору) ─────────
+function sheetSubs(box, d) {
+  var own = ownSubs();
+  sheetHead(box, "Групи витрат");
+  add(box, h("div", { cls: "note", text: "Група — це на що саме пішли «Витрати»: продукти, кафе, подарунки… Покупки карткою потрапляють у свою групу самі. Для переказу чи окремої покупки групу обираєш ти — торком по операції." }));
+  add(box, h("h3", { text: "Твої групи" }));
+  if (!own.length) add(box, h("div", { cls: "note", text: "Поки немає. Якщо серед готових бракує потрібної — додай свою, наприклад «Ремонт»." }));
+  else {
+    var rows = h("div", null);
+    own.forEach(function (n) { add(rows, h("div", { cls: "row own" }, h("div", { cls: "av k-spend" }, ic("tag", 22)), h("div", { cls: "mid" }, h("div", { cls: "t1 two", text: n })))); });
+    add(box, rows);
+  }
+  var inp = h("input", { cls: "inp", type: "text", value: d.name || "", placeholder: "Назва нової групи", maxlength: "24", autocomplete: "off", "aria-label": "Назва нової групи" });
+  var addIt = function () {
+    var name = inp.value.replace(/\s+/g, " ").trim(), low = name.toLowerCase();
+    if (!name) { toast("Напиши назву групи"); return; }
+    if (M.subs.some(function (n) { return n.toLowerCase() === low; })) { toast("Така група вже є"); return; }
+    act({ t: "subAdd", name: name });
+  };
+  inp.setAttribute("enterkeyhint", "done");
+  inp.addEventListener("input", function () { d.name = inp.value; });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); inp.blur(); addIt(); } });
+  add(box, h("div", { cls: "fld" }, inp));
+  add(box, btn("cta", [ic("plus", 22), "Додати групу"], addIt));
+  add(box, h("h3", { text: "Готові групи" }));
+  var all = h("div", { cls: "gcs k-spend" });
+  SUBS.forEach(function (n) { add(all, h("span", { cls: "gc ro" + (n === SUB_UNKNOWN ? " k-ign" : "") }, ic(subIc(n), 17), h("span", { text: n }))); });
+  add(box, all);
+  add(box, h("div", { cls: "note", style: "margin-top:12px", text: "«Не пам'ятаю» — для переказів, які не вдається згадати: гроші пораховано у «Витратах», а уточнити можна будь-коли." }));
 }
 
 // Готівка: сума → категорія одним дотиком → збережено. c — запис для зміни або null для нового.
@@ -2629,6 +3011,7 @@ function sheetImp(box, r) {
       : r.need ? plural(all, "операція", "операції", "операцій") + " від " + whoTxt + " — одне рішення на кожного"
       : who ? "Нових рішень не треба. Ще чекають рішення: " + plural(who, "отримувач", "отримувачі", "отримувачів") + " з попередніх виписок"
       : r.added ? "Усе розкладено само" : "Нового немає: ці операції вже були в застосунку") }));
+    if (who > 0) add(box, h("div", { cls: "note", text: "Якщо якийсь переказ не згадаєш, там є кнопка «Не пам'ятаю» — гроші все одно буде пораховано." }));
   }
   var t = "";
   if (r.first) t += "Період у файлі: " + dateUA(r.first) + " – " + dateUA(r.last);
@@ -2678,8 +3061,8 @@ function sheetStruct(box, d) {
   add(box, btn("lnk", "Назад", back));
 }
 function sheetMsg(box, m) {
-  sheetHead(box, m.title || "Повідомлення");
-  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: m.text || "" }));
+  sheetHead(box, m.title || "Повідомлення", undefined, true);      // довгий заголовок переноситься, а не обрізається
+  add(box, h("div", { cls: "note big2", text: m.text || "" }));
   if (m.struct) add(box, btn("cta g", "Показати структуру файлу", function () { openSheet({ k: "struct", d: { text: m.struct, back: null } }); }));
   var again = function () { closeSheet(); actSoon({ t: "retrySave" }, 20); };
   var reload = function () { window.location.reload(); };
@@ -2767,7 +3150,7 @@ function sheetInstall(box) {
 }
 function sheetCorrupt(box, d) {
   sheetHead(box, "Проблема з базою", false);
-  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: "Збережені дані пошкоджені й не читаються.\n\nМожу відкласти їх убік (нічого не видалю) і почати з порожньої бази. Якщо маєш резервну копію — потім віднови з неї." }));
+  add(box, h("div", { cls: "note big2", text: "Збережені дані пошкоджені й не читаються.\n\nМожу відкласти їх убік (нічого не видалю) і почати з порожньої бази. Якщо маєш резервну копію — потім віднови з неї." }));
   if (d.raw) add(box, btn("cta g", "Скопіювати пошкоджені дані", function () { copyText(d.raw, "Скопійовано — збережи текст у нотатку"); }));
   add(box, btn("cta", d.sure ? "Натисни ще раз, щоб почати з порожньої" : "Відкласти й почати з порожньої", function () {
     if (!d.sure) { d.sure = 1; drawSheet(true); return; }
@@ -2778,7 +3161,7 @@ function sheetCorrupt(box, d) {
 }
 function sheetFatal(box, d) {
   sheetHead(box, d.title || "Застосунок не може працювати", false);
-  add(box, h("div", { cls: "note", style: "font-size:16px;color:var(--tx)", text: d.text || "" }));
+  add(box, h("div", { cls: "note big2", text: d.text || "" }));
   add(box, btn("cta", "Спробувати ще раз", function () { window.location.reload(); }));
 }
 
@@ -2794,7 +3177,7 @@ function pageInstall() {
       h("div", { cls: "note", text: "Так застосунок відкривається з іконки, на весь екран і без інтернету, а дані надійно лежать на iPhone." })),
     btn("lnk", "Продовжити у браузері (лише щоб подивитись)", function () {
       try { window.sessionStorage.setItem("groshi-browser", "1"); } catch (e) { /* не критично */ }
-      inBrowser = true; boot();
+      inBrowser = true; window.scrollTo(0, 0); boot();
     }));
   app.appendChild(p);
 }
@@ -2886,6 +3269,7 @@ function startApp(res) {
 function boot() {
   store.init().then(function () { return openDB(); }).then(function (res) {
     if (res.problem) {
+      document.getElementById("app").textContent = "";
       if (res.problem.kind === "corrupt") openSheet({ k: "corrupt", d: res.problem });
       else openSheet({ k: "fatal", d: res.problem });
       return;
@@ -2895,6 +3279,7 @@ function boot() {
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(function () {}, function () {}); } catch (e) { /* не критично */ }
   }).then(null, function (e) {
     var why = "Сховище з даними зараз не відкрилось. Дані на місці, нічого не змінено.\n\nНатисни «Спробувати ще раз». Якщо не допоможе — закрий «Гроші» повністю (змахни застосунок угору) і відкрий знову.\n\nЯкщо відкриваєш у приватній вкладці браузера — відкрий «Гроші» з іконки на Початковому екрані.";
+    document.getElementById("app").textContent = "";
     openSheet({ k: "fatal", d: { title: "Дані не відкрились", text: why } });
   });
 }
